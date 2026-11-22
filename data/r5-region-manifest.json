@@ -1,0 +1,27 @@
+{
+  "pack_id": "seraph-geo-sw-oregon-r5-v1",
+  "bbox": [
+    -124.22,
+    41.95,
+    -122.05,
+    43.12
+  ],
+  "source": "OpenStreetMap via Geofabrik Oregon 2026-11-05",
+  "license": "ODbL",
+  "attribution": "OpenStreetMap contributors",
+  "warning": "Rectangular research extent, not legal access or complete topographic basemap",
+  "files": [
+    {
+      "url": "./data/osm_sw_oregon_roads.geojson",
+      "sha256": "8345008747d2392834f669cce41dc3ccc70d6a182e6e4bb61a6fd62420c92882",
+      "bytes": 39278420,
+      "features": 69018
+    },
+    {
+      "url": "./data/osm_sw_oregon_waterways.geojson",
+      "sha256": "9cbdf49caed7035e4ebddf265d760cf65e28b58816a29ab4fd68360e38baccd6",
+      "bytes": 26532939,
+      "features": 52258
+    }
+  ]
+}

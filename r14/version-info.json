@@ -1,0 +1,39 @@
+{
+  "schema": "SERAPH_GEO_BUILD_INFO_V1",
+  "product": "Seraph Geo",
+  "release": "R14.3.1 Web candidate",
+  "release_label": "R14.3.1 rev09 candidate: topo startup, grid removed and Mobile Safari modal focus",
+  "build_id": "SG-R14.3.1-WEB-2026-323-09-CANDIDATE",
+  "build_date": "2026-11-19",
+  "julian_date": "2026-323",
+  "julian_format": "YYYY-DDD (ordinal day of year; NOT astronomical Julian Day Number)",
+  "source_parent_sha": "a07ddc56136a169b50f480b95b85becb9f5375b4",
+  "scope": "Standalone browser-accessible static GIS atlas; public-source data, desktop only; legal access/title, field conditions and physical iPhone not certified",
+  "not_automatic_update": true,
+  "offline_supported": true,
+  "physical_iphone_validation": false,
+  "description": "USGS Topo on every startup, all historic overlay and missing-tile checkerboard visual grids removed, and iOS Safari Map & minerals opens with Close focused instead of automatically opening keyboard and shifting modal offscreen.",
+  "input_source_zip_sha256": "e80451b6f2a2e61906db17d6e43025f465a1ee8462109f83d66509ec6720b348",
+  "external_tiles_default_enabled": true,
+  "claims_always_on": true,
+  "source_stress_pr_head": "54c24253e8169b0d3d07d4996350c9b84bcada4a",
+  "hosting_security": "Static site, no Mac Studio server/backend/SSH ingress or private Mesh credentials",
+  "user_review_status": "ISOLATED_DRAFT_CANDIDATE_NOT_PUBLIC",
+  "council_review": "Prior rev02 Council receipts do NOT qualify this changed source. New exact-head five-seat review NOT RUN.",
+  "candidate_base_pages_head": "a9190744f7a472a21e14a2163b87196510f01424",
+  "mineral_catalog_categories": 334,
+  "release_gate": "DRAFT / NOT PUBLIC: five exact-source independent AAIC frontier reviews pending, physical iPhone/iPad acceptance not completed; owner controls protected deployment.",
+  "fossil_index": {
+    "source": "Paleobiology Database public API",
+    "collections": 18,
+    "occurrences": 99,
+    "state": "SOURCE_VERIFIED_IN_DRAFT / NOT PUBLIC"
+  },
+  "default_basemap": "topo",
+  "default_view_on_reload": "clean",
+  "visual_grids": {
+    "historic_evidence_grid": false,
+    "checkerboard_when_tiles_missing": false
+  },
+  "historical_grid_data": "Retained in source archive; not drawn or exposed in map layer controls"
+}

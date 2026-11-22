@@ -1,0 +1,161 @@
+/* Seraph Geo R20.3 laptop-only visual decluttering.
+   Preserves the R20.2D internal layers; no changes to the mobile index.html. */
+:root{
+  --desk-width:354px;
+  --desk-bg:#102826;
+  --desk-panel:#163835;
+  --desk-ink:#f0f5ed;
+  --desk-muted:#b9d1c4;
+}
+#desktopWorkbench{background:var(--desk-bg);box-shadow:3px 0 18px #0a252338;border-right:1px solid #31534b}
+.deskHeader{padding:16px 16px 14px;gap:11px;border-bottom:0;background:#0c2423}
+.deskHeader .deskMark{width:36px;height:36px;font-size:21px;border-radius:9px}
+.deskHeader strong{font:700 23px Georgia,serif;letter-spacing:-.02em}
+.deskHeader small{font-size:9px;letter-spacing:.115em}
+.deskViewStrip{padding:10px 12px 9px;background:#0c2423;border-bottom:1px solid #31534b}
+.deskViewLabel{font-size:10px;color:#9ab9ac;font-weight:800;letter-spacing:.15em}
+.deskViewButtons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.deskViewButtons button{min-width:0;padding:10px 1px;border:1px solid #3d6558;color:#d4e6d8;
+ background:#1a3e39;border-radius:9px;font-size:11px;font-weight:730;cursor:pointer}
+.deskViewButtons button[aria-pressed="true"]{color:#17382c;background:#d0e9d5;border-color:#d0e9d5}
+.deskViewButtons button:focus-visible,.deskTabs button:focus-visible,
+ #deskLegendToggle:focus-visible,.deskLegendPopoverTop button:focus-visible{
+ outline:2px solid #a8f3b5;outline-offset:2px
+}
+.deskTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:7px 7px 8px;background:#183733}
+.deskTabs button{font-size:10.5px;font-weight:740;min-width:0;padding:10px 0;border-radius:7px}
+.deskPanel{padding:18px 17px 20px}
+.deskPanel h2{font-size:23px;letter-spacing:-.02em;margin:0}
+.deskPanelHead{margin-bottom:14px}
+.deskPanelHead p{margin:7px 0 0}
+.deskPanel label{margin:13px 0 6px}
+.deskPanel select,.deskPanel input[type=search],.deskPanel input[type=number]{
+  background:#e4efe7;border:1px solid #a2c0b0;min-height:39px;max-width:100%;font-size:12px
+}
+.deskRow{gap:9px}
+.deskResult{padding:11px 12px;background:#1a3d38;border:1px solid #42665a;
+ border-radius:10px;box-shadow:none}
+.deskResult:hover,.deskResult:focus-visible{background:#265447;border-color:#9ac7ae}
+.deskResult strong{font-size:13px;line-height:1.4}
+.deskResult span{font-size:11px;line-height:1.35}
+.deskResult small{display:block;color:#91c9af;font-size:10px;line-height:1.35;margin-top:5px}
+.deskResults{gap:7px;margin-top:8px}
+.deskResultCount{color:#cbe6d6;font-size:12px;line-height:1.45;margin:6px 0 10px;font-weight:730}
+.deskResearchCaution{border-top:1px solid #34594d;margin-top:15px;padding-top:12px}
+.deskSearchActions{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ border-top:1px solid #31544a;padding:12px 0 8px;margin-top:12px}
+.deskSearchActions label{display:flex;align-items:center;gap:8px;margin:0;
+ font-size:12px;line-height:1.3;color:#dfefe0}
+.deskSearchActions input{width:16px;height:16px;accent-color:#a5dbbd}
+.deskTinyAction{border:1px solid #688f7e;background:#1b453d;color:#d8f2dc;padding:6px 10px;
+ font-size:11px;font-weight:750;border-radius:8px;cursor:pointer}
+.deskMoreFilters{border:1px solid #3b6255;border-radius:9px;background:#193b36;
+ margin-top:14px;overflow:hidden}
+.deskMoreFilters summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+ padding:12px;font-size:12px;color:#e2f4e4;font-weight:750;list-style:none}
+.deskMoreFilters summary::-webkit-details-marker{display:none}
+.deskMoreFilters summary::before{content:'+';font-size:15px;margin-right:8px}
+.deskMoreFilters[open] summary::before{content:'−'}
+.deskMoreFilters[open] summary{border-bottom:1px solid #3a6253;background:#214b42}
+.deskMoreFilters summary .deskMuted{font-size:10px;font-weight:400}
+.deskMoreContent{padding:2px 13px 13px}
+.deskLoadMore{width:100%;margin:11px 0 3px}
+#deskFooter{padding:10px 8px;font-size:9px;color:#b8d0c3}
+#topbar,#topStatus,#r5ExplorerMapKey,#r5MineralMapKey,#r5QuickAll,
+#r5MineralCycle,#r4LegendBtn,#r5CrystalCycle{display:none!important}
+#mapTools{top:18px;right:17px;gap:8px;z-index:27}
+#mapTools .mapTool{width:43px;height:43px;font-size:24px;border-radius:12px;box-shadow:0 3px 9px #0c252a35}
+#mapTools #homeBtn{font-size:21px}
+#deskMatchCanvas{
+ position:absolute;top:0;bottom:0;left:var(--desk-width);right:0;
+ width:calc(100% - var(--desk-width));height:100%;z-index:19;
+ pointer-events:none
+}
+#deskSketchLayer{z-index:20}
+#deskLegendDock{position:absolute;z-index:42;left:calc(var(--desk-width) + 17px);bottom:63px;
+ display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;pointer-events:none;
+ width:min(354px,calc(100% - var(--desk-width) - 30px));font-family:system-ui,sans-serif}
+#deskLegendDock>*{pointer-events:auto}
+#deskLegendToggle{display:flex;align-items:center;gap:8px;min-height:44px;
+ background:#102b29ed;color:#f0f9f1;border:1px solid #799b88;border-radius:11px;padding:8px 11px;
+ box-shadow:0 4px 14px #081e1e60;cursor:pointer}
+#deskLegendToggle span:nth-child(2){font-size:12px;font-weight:770}
+#deskLegendToggle small{font-size:10px;color:#bee4ce;margin-left:4px}
+.deskLegendButtonIcon{color:#bce8cb;font-size:21px}
+#deskLegendPopover{width:100%;background:#102b29f5;backdrop-filter:blur(8px);
+ color:#e6f2e9;border:1px solid #779a88;border-radius:13px;padding:11px 12px 12px;
+ box-shadow:0 9px 30px #0823227a;max-height:min(63vh,620px);overflow:auto}
+.deskLegendPopoverTop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
+.deskLegendPopoverTop strong{font-size:13px}
+.deskLegendPopoverTop button{border:1px solid #779a88;color:#f1f9f3;border-radius:7px;background:#214740;
+ font-size:20px;line-height:1;padding:3px 9px}
+#deskLegendCompact .legendRow{padding:5px 0;border-bottom:1px solid #37564b}
+#deskLegendFull{width:100%;margin-top:11px}
+.deskLegendCatalog{margin-top:15px}
+.deskLegendGroup{margin:0 0 12px;background:#173a36;border:1px solid #386054;border-radius:10px;
+ padding:12px 13px}
+.deskLegendGroup h3{font-size:14px;color:#e3f6e9;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.deskLegendGroup h3 span{color:#a9d0bb;font-size:10px;font-weight:650;white-space:nowrap}
+.deskLegendGroup>p{font-size:11px;color:#b5d0c1;line-height:1.52;margin:4px 0 9px}
+.legendRow{display:flex;gap:10px;align-items:center;min-height:25px;margin:3px 0;
+ font-size:11px;line-height:1.38;color:#e7f2e9}
+.legendRow .legendTitle{font-weight:650}
+.legendRow .legendDetail{color:#a8cbb8}
+.legendSample{width:19px;height:12px;flex:0 0 19px;display:inline-block;border:1px solid #ffffff77;
+ border-radius:3px;background:#8fb4a3}
+.legendSample.line{height:0;border:0;border-top:3px solid var(--swatch, #2a8199);border-radius:0}
+.legendSample.dashed{height:0;border:0;border-top:3px dashed var(--swatch,#bd5a9f)}
+.legendSample.dot{width:14px;height:14px;flex:0 0 14px;border-radius:50%;border:2px solid #d4f2c9;background:var(--swatch,#247a68)}
+.legendSample.diamond{width:13px;height:13px;flex:0 0 13px;transform:rotate(45deg);border:2px solid #eec47b;background:var(--swatch,#1b5044);margin-left:3px;margin-right:3px}
+.legendSample.num{height:18px;min-width:20px;width:20px;flex:0 0 20px;color:#f6f9ec;
+ border:2px solid #e7ce85;background:#274e42;font-size:10px;font-weight:800;
+ display:grid;place-items:center;border-radius:50%}
+.legendSample.hatched{background:linear-gradient(90deg,#b0bcc1 0 30%,#e5e6e3 30% 60%,#c0d1c5 60%)}
+.deskLegendNow{margin:14px 0;padding:10px 12px;border:1px solid #628477;
+ border-radius:10px;background:#23473f;font-size:12px;line-height:1.45}
+.deskLegendNow strong{color:#ecffef}
+#deskCompare{bottom:130px}
+@media(max-width:1200px){:root{--desk-width:326px}.deskPanel{padding:15px 12px}.deskViewStrip{padding-left:9px;padding-right:9px}}
+@media(max-width:900px){:root{--desk-width:292px}.deskTabs button{font-size:9px}
+ .deskViewButtons button{font-size:10px}.deskMoreFilters summary .deskMuted{display:none}}
+
+/* Show the verified OSM road canvas only when its independent layer switch
+   is ON, including Paths mode. Never override an explicit road-OFF choice. */
+body #r5RoadStreamCanvas{display:none!important}
+body.geo-laptop-osm-on #r5RoadStreamCanvas{display:block!important}
+.deskLayerCatalog h2{font-size:19px!important;margin:0 0 7px!important}
+.deskLayerCatalogHead{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:15px 0 16px}
+#deskLayerCounts{grid-column:1/-1;color:#c3e3cf;font-size:11px}
+.deskLayerCatalogHead button{font-size:11px;min-height:35px}
+.deskLayerGroup{border:1px solid #38685a;background:#173a36;margin:11px 0;border-radius:11px;padding:10px 10px 2px}
+.deskLayerGroup h3{font-size:14px;margin:2px 0 9px;color:#d4f1d9}
+.deskLayerRow{display:flex!important;align-items:flex-start;gap:10px;margin:0!important;padding:9px 2px!important;border-top:1px solid #335449;cursor:pointer}
+.deskLayerRow input{flex:0 0 17px;width:17px;height:17px;margin:3px 0 0;accent-color:#a8e2bd}
+.deskLayerWords{min-width:0;display:block}
+.deskLayerWords strong{display:block;font-size:12px;color:#e7f5e9}
+.deskLayerWords small{display:block;font-size:10px;color:#b4cfbd;line-height:1.45;margin-top:3px}
+.deskLayerAdvanced{margin:16px 0;border:1px solid #426a5a;border-radius:10px;background:#153831;overflow:hidden}
+.deskLayerAdvanced>summary{font-size:12px;color:#c9ebd2;font-weight:700;padding:12px;cursor:pointer}
+.deskLegacyLayerControls{padding:12px;border-top:1px solid #426a5a}
+.deskBLMResearchInspect{border:1px solid #a78451;background:#483b29;margin:10px 0;padding:12px;border-radius:9px;color:#f9e9c9;font-size:11px;line-height:1.55}
+.deskBLMResearchInspect p{margin:5px 0}
+
+.deskTabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+.deskTabs button{font-size:9.9px}
+#deskAccessCanvas{position:absolute;z-index:21;top:0;bottom:0;left:var(--desk-width);right:0;width:calc(100% - var(--desk-width));height:100%;pointer-events:none}
+#deskQuickPlan{position:absolute;z-index:36;right:16px;top:197px;padding:10px 13px;min-height:42px;
+ background:#123d36ef;color:#dff6e2;border:1px solid #87bea0;border-radius:10px;box-shadow:0 3px 9px #0829235e;font-size:12px;font-weight:750;cursor:pointer}
+#deskQuickPlan[aria-pressed="true"]{background:#c5ebcf;color:#153a29}
+.deskAccessActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 10px}
+.deskAccessActions button{font-size:11px;min-height:45px}
+#deskAccessResults{display:grid;gap:10px;margin-top:13px}
+.deskAccessResult{background:#1a413a;border:1px solid #4f7c68;border-radius:10px;padding:12px}
+.deskAccessResult h3{font-size:15px;margin:2px 0 6px!important}
+.deskAccessResult strong{font-size:12px;color:#e2f6e8}
+.deskAccessResult p{font-size:11px;line-height:1.55;color:#c5ddca}
+.deskAccessResult button{margin-top:6px}
+.deskBLMAccessStatus{padding:11px;border:1px solid #987741;background:#4a3727b8;border-radius:10px;margin-top:16px}
+.deskBLMAccessStatus h3{color:#f1daa9!important;margin:2px 0 8px!important}
+.deskBLMAccessStatus a{color:#ffdca6;text-decoration:underline;font-size:11px;line-height:1.45}
+body.geo-route-target-mode #map{cursor:crosshair!important}
+@media(max-width:900px){.deskTabs button{font-size:8.8px}#deskQuickPlan{right:15px;top:193px}}

@@ -1,0 +1,67 @@
+/* R14 offline specimen identification and conditional field tool guide.
+ * Original R13 lens controls, map glow, claim overlays and source panels remain.
+ * All thumbnails are schematic drawn with local inline SVG; no remote images.
+ */
+.r14FieldGuide{
+ margin:12px 0;padding:11px;border-radius:12px;
+ border:1px solid #7ea795;background:#103f39;color:#edfff4;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+ text-align:left;min-width:0;max-width:100%;
+ overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y
+}
+.r14FieldGuide h3{font-size:16px;line-height:1.35;margin:0 0 7px;color:#fff1c2}
+.r14FieldGuide h4{font-size:13px;line-height:1.35;margin:0 0 8px;color:#e4f0e8}
+.r14FieldGuide p{font-size:11px;line-height:1.55;margin:7px 0;color:inherit}
+.r14FieldGuide .r14SourceLabel{font-size:12px;font-weight:800;color:#dcefdc}
+.r14FieldGuide .r14Subtle{font-size:10px;color:#c5dfd5;line-height:1.5}
+.r14Permission{
+ border-left:4px solid #ffc46d;background:#233c35;
+ padding:8px 10px;border-radius:8px;margin:10px 0;color:#fff4dd
+}
+.r14Permission strong{display:block;font-size:12px}
+.r14FieldGuide .r14Permission p{font-size:11px;margin:5px 0;color:#f5edd9}
+.r14FieldGuide .r14Danger{
+ background:#62313b;color:#fff8f8;border:1px solid #f4acba;
+ border-radius:9px;padding:10px;font-weight:850;line-height:1.5
+}
+.r14MineralList{display:grid;gap:9px}
+.r14MineralCard{
+ min-width:0;border-radius:10px;border:1px solid #6e9c8c;background:#214e46;
+ padding:9px;margin:8px 0;color:#f0fff5;max-width:100%;
+}
+.r14CardTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.r14Visual{flex:0 0 96px;max-width:98px;display:flex;flex-direction:column;align-items:center}
+.r14Visual svg{width:76px;height:72px;display:block;border-radius:8px}
+.r14Visual small{font-size:8px;line-height:1.25;color:#cee5da;text-align:center;max-width:94px}
+.r14CardText{flex:1 1 120px;min-width:110px}
+.r14CardText strong{display:block;font-size:13px;color:#fff3c9;line-height:1.4}
+.r14CardText small{display:block;margin-top:4px;font-size:10px;color:#d1e4da;line-height:1.35}
+.r14Risk{display:block;margin-top:5px;font-size:10px;font-weight:800;
+ color:#fff6e8;background:#883947;border-radius:5px;padding:4px 6px;max-width:max-content}
+.r14MineralCard p{font-size:11px;line-height:1.45;margin:6px 0;color:#effff6}
+.r14MineralCard p strong{color:#f4e6c4}
+.r14ToolPanel{
+ border:1px solid #c5d0ac;border-radius:9px;padding:11px;
+ background:#254942;margin:10px 0;color:#f2ffe7
+}
+.r14ToolPanel ul{margin:7px 0 8px 21px;padding:0;display:grid;gap:5px}
+.r14ToolPanel li{font-size:11px;line-height:1.4}
+.r14FieldGuide .r14NoDig{font-weight:750;color:#ffdbbb}
+.r14FieldGuide details{margin:8px 0;padding:5px 8px;border:1px solid #5b8175;border-radius:8px;
+ background:#234a42;color:#e9fff1;font-size:11px}
+.r14FieldGuide details summary{cursor:pointer;font-size:11px;font-weight:800;padding:7px 0;color:#e7f1c9}
+.r14FieldGuide details a{font-size:10px;color:#bedcfd;text-decoration:underline}
+.r14FieldGuide details ul{padding-left:12px;margin:6px 0}
+.r14FieldGuide .r14Unspecified{background:#344a43;color:#eff6e5;padding:8px;border-radius:7px}
+.r14Loading{font-size:11px;border-left:3px solid #afbb88;padding:8px}
+#r5ExplorerCard:has(.r14FieldGuide){overflow-x:auto;overflow-y:auto;touch-action:pan-x pan-y;max-height:min(78vh,800px)}
+#detailBody:has(.r14FieldGuide){overflow-x:auto;overflow-y:auto;max-height:min(70vh,780px)}
+@media(max-width:640px){
+ .r14FieldGuide{padding:9px;border-radius:9px}
+ .r14FieldGuide h3{font-size:14px}
+ .r14CardTop{gap:8px}
+ .r14Visual{flex-basis:77px}
+ .r14Visual svg{width:65px;height:62px}
+ .r14MineralCard{padding:8px}
+ #r5ExplorerCard:has(.r14FieldGuide){max-height:min(74vh,690px)}
+}

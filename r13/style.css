@@ -1,0 +1,142 @@
+/* Seraph Geo R13 Classic / Map First — isolated new UI CSS.
+ * No inherited source canvas or scientific layer removed.
+ */
+.r13GlowCanvas,.r13ClaimOverviewCanvas{
+ position:absolute;pointer-events:none!important;z-index:18;touch-action:none;
+ display:block
+}
+.r13ClaimOverviewCanvas{z-index:15}
+.r13MapOnlyButton,.r13MapLensesButton{
+ position:absolute;z-index:95;top:calc(var(--sat,0px) + 14px);right:12px;
+ border:1px solid #9be8d6;border-radius:11px;min-height:41px;max-width:132px;
+ padding:7px 10px;background:#103937ed;color:#e3fff7;font-size:11px;font-weight:850;
+ box-shadow:0 3px 16px #0b242099
+}
+.r13MapLensesButton{right:143px}
+.r13MapOnlyButton[aria-pressed=true]{background:#ecf7d7;color:#174336}
+.r13GlowToggle{border:1px solid #eac476;background:#5b4225;color:#fff0aa;border-radius:12px;
+ height:47px;min-width:46px;font-size:27px;font-weight:850;box-shadow:0 2px 15px #7b512b78}
+.r13GlowToggle[aria-pressed=false]{opacity:.55;filter:grayscale(.8)}
+.r13GlowKey{position:absolute;z-index:27;top:calc(var(--sat,0px) + 120px);
+ left:calc(var(--desk-width,385px) + 15px);max-width:min(390px,calc(100vw - var(--desk-width,385px) - 90px));
+ background:#103532d7;color:#e0fff3;border:1px solid #e2b769;border-radius:13px;
+ padding:8px 12px;box-shadow:0 5px 16px #09271f66;pointer-events:auto;font-size:11px;
+ max-height:30vh;overflow-x:auto;overflow-y:auto}
+.r13GlowKey strong{display:block;font-size:12px;color:#ffe6a5;margin:2px 0 5px}
+.r13GlowKey small{display:block;opacity:.95;line-height:1.45}
+.r13GlowKey p{font-size:11px;margin:6px 0}
+.r13GlowKey button{padding:7px 9px;border-radius:8px;border:1px solid #88b4a8;
+ background:#dbf4dd;color:#184437;min-height:34px;font-weight:750;font-size:11px}
+.r13EvidenceDetails{margin:10px 0;padding:9px;border:1px solid #d0b067;
+ border-radius:10px;background:#1c4b44;color:#eafff0;line-height:1.4}
+.r13EvidenceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:9px 0}
+.r13EvidenceFactor{display:flex;align-items:center;justify-content:space-between;gap:5px;
+ padding:6px;background:#356052;border-radius:6px;font-size:11px}
+.r13EvidenceFactor b{font-size:13px;color:#f6dfa8}
+.r13Caveat{font-size:11px;line-height:1.5;border-left:3px solid #dca35b;
+ padding:8px;background:#6444251f;color:inherit;margin:8px 0}
+.r13LensBox{padding:12px;border:1px solid #75b8a1;border-radius:12px;margin-bottom:20px;
+ background:#123a35;color:#e7fff2}
+.r13LensBox h2{font-size:19px;margin:0 0 8px;font-family:ui-sans-serif,system-ui}
+.r13LensBox h3,.r13LensBox h4{color:#c8efd8}
+.r13LensBox h3{font-size:15px;margin:20px 0 10px}
+.r13LensBox h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:13px 0 7px;
+ border-bottom:1px solid #517e73;padding-bottom:6px}
+.r13Muted{font-size:11px;line-height:1.4;color:#b7d6cc;margin:7px 0}
+.r13QuickActions{display:flex;flex-wrap:wrap;gap:6px}
+.r13QuickActions button,.r13LensBox button{background:#d6eddf;color:#153d35;
+ border:1px solid #8fbaac;border-radius:8px;min-height:38px;padding:8px 10px;
+ font-weight:750;font-size:11px;flex:1 1 auto}
+.r13LensCount,.r13LensStatus{font-size:11px;padding:8px;background:#204b42;border-radius:8px;
+ line-height:1.4}
+.r13AllLenses{max-height:54vh;overflow-x:auto;overflow-y:auto;border:1px solid #507d70;
+ border-radius:10px;padding:7px 9px;touch-action:pan-x pan-y}
+.r13LensRow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #335a53;cursor:pointer}
+.r13LensRow input{width:21px;height:21px;accent-color:#e4bb64;flex-shrink:0}
+.r13LensWords{min-width:0}
+.r13LensWords strong,.r13LensWords small{display:block}
+.r13LensWords strong{font-size:12px;line-height:1.35}
+.r13LensWords small{font-size:10px;color:#b8d5c7;line-height:1.35;margin:2px 0}
+.r13SavePanel{margin:14px 0;padding:9px;border:1px solid #6ca69a;border-radius:10px}
+.r13SavePanel input,.r13SavePanel select{background:#effaf3;color:#1f4037;
+ border:1px solid #96c9bb;border-radius:8px;width:100%;font-size:13px;min-height:43px;
+ padding:9px;margin:7px 0}
+.r13ClaimIndicator{position:absolute;z-index:30;bottom:calc(var(--sab,0px) + 100px);
+ right:13px;max-width:300px;background:#331729e8;border:1px solid #ef86c8;
+ border-radius:11px;box-shadow:0 5px 19px #1b0c1866;padding:5px 7px;
+ color:#ffe6f6;font-size:10px}
+.r13ClaimToggle{background:#f8c6e0;border-radius:7px;border:0;color:#5a1a44;
+ font-weight:850;font-size:11px;min-height:34px;padding:6px 9px}
+.r13ClaimToggle[aria-pressed=false]{background:#ded5d6;color:#553b45}
+.r13ClaimStatus{max-width:280px;font-size:10px;line-height:1.45;
+ max-height:75px;overflow-x:auto;overflow-y:auto;margin:5px}
+.r13ClaimPOINote{margin:10px 0;padding:9px;border-left:4px solid #ea6dac;background:#4d2a3d;color:#fff3f9;border-radius:7px}
+.r13ClaimPOINote strong{font-size:12px}
+.r13WindowBar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:6px;margin-bottom:5px;border-bottom:1px solid #8eac9f;background:#1d463a}
+.r13WindowBar strong{font-size:11px}
+.r13Window .r13Minimize{font-size:18px;font-weight:900;border:1px solid #96baaa;
+ border-radius:6px;background:#f4faf0;color:#284b3b;min-width:30px;min-height:29px;
+ line-height:1.2;padding:0 6px;margin-left:7px;flex-shrink:0;cursor:pointer}
+.r13Minimized{display:none!important}
+.r13RestoreDock{position:absolute;z-index:96;bottom:8px;left:10px;right:10px;
+ display:none;max-height:100px;overflow:auto;padding:6px;background:#1c413bec;
+ border:1px solid #91c8b6;border-radius:10px;gap:7px;flex-wrap:wrap}
+.r13RestoreDock.visible{display:flex}
+.r13Restore{background:#e8f6dc;color:#1a4434;min-height:34px;
+ border:1px solid #b0d6bf;border-radius:8px;font-weight:750;padding:7px 11px;font-size:11px}
+.r13Window :is(.panelContent,#easyInfoContent,#easySpotContent,#r5ExplorerCard,#deskSourceDossier){
+ overflow-x:auto;overflow-y:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.r13Window table{min-width:max-content}
+body.r13MapOnly #desktopWorkbench,body.r13MapOnly #topbar,body.r13MapOnly #topStatus,
+body.r13MapOnly #bottomControls,body.r13MapOnly #footline,body.r13MapOnly #r5ExplorerMapKey,
+body.r13MapOnly #r5MineralMapKey,body.r13MapOnly #r13GlowKey,
+body.r13MapOnly #r5ExplorerCard,body.r13MapOnly #r4CandidateDetail,
+body.r13MapOnly #deskLegendPopover,body.r13MapOnly #deskCompare,
+body.r13MapOnly #r4Legend,body.r13MapOnly #detail,
+body.r13MapOnly #r19Legend{display:none!important}
+body.r13MapOnly #app #map{left:0!important;right:0!important;width:100%!important}
+body.r13MapOnly #app :is(.r4Overlay,.r5ExplorerPaths,.r5ExplorerPoints,
+ #r5CrystalLayer,#r5DirectedUpstreamCanvas,#deskSketchLayer,
+ #deskMatchCanvas,#deskAccessCanvas){left:0!important;right:0!important;width:100%!important}
+body.r13MapOnly .r13GlowCanvas,body.r13MapOnly .r13ClaimOverviewCanvas{
+ left:0!important;top:0!important;width:100%!important;height:100%!important}
+body.r13MapOnly .r13ClaimIndicator{bottom:calc(var(--sab,0px) + 12px)}
+/* Keep legend/panels scrollable in both axes, but not every popup always open. */
+#r5ExplorerCard,#r4CandidateDetail,#deskLegendPopover,#deskCompare,
+#deskSourceDossier{overflow-x:auto!important;overflow-y:auto!important;
+ touch-action:pan-x pan-y;overscroll-behavior:contain}
+@media(max-width:680px){
+ .r13MapOnlyButton{top:calc(var(--sat,0px) + 7px);right:5px;max-width:112px;font-size:10px}
+ .r13MapLensesButton{top:calc(var(--sat,0px) + 7px);right:126px}
+ .r13ClaimIndicator{right:6px;bottom:calc(var(--sab,0px) + 82px);max-width:180px}
+ .r13ClaimStatus{display:none}
+ .r13GlowKey{left:6px;right:6px;top:calc(var(--sat,0px) + 73px);max-width:none}
+ .r13LensBox{padding:9px}
+ .r13AllLenses{max-height:44vh}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .r13ClaimIndicator{bottom:8px}
+ .r13MapOnlyButton,.r13MapLensesButton{top:4px}
+}
+
+.r13OfflineBox{padding:9px;background:#20473d;border:1px solid #6fa99a;border-radius:9px;margin:11px 0}
+.r13OfflineBox h3{margin:4px 0;font-size:14px}
+.r13OfflineBox .r13QuickActions button{line-height:1.4;white-space:normal}
+
+/* Classic overview: hide large explanation cards until the user asks for them. */
+.r13GlowKey.r13Collapsed{width:max-content;max-width:220px;display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 8px}
+.r13GlowKey.r13Collapsed > :not(strong):not(.r13GlowExpand){display:none!important}
+.r13GlowKey.r13Collapsed strong{display:inline-block;font-size:11px;margin:0}
+.r13GlowKey .r13GlowExpand{min-height:26px;padding:3px 7px;font-size:10px}
+.r13ClaimIndicator{display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:310px}
+.r13ClaimInfo{min-height:32px;min-width:28px;padding:2px 7px;border:1px solid #dcb0cc;border-radius:7px;background:#603049;color:#fff4fa;font-weight:850}
+.r13ClaimStatus{display:none;flex-basis:100%}
+.r13ClaimIndicator.r13ShowClaimInfo .r13ClaimStatus{display:block}
+@media(max-width:680px){.r13ClaimIndicator.r13ShowClaimInfo .r13ClaimStatus{display:block;max-height:33vh;max-width:190px}}
+/* Map-only mode keeps essential map/zoom + claim caution; hides optional planning popovers. */
+body.r13MapOnly #deskQuickPlan,body.r13MapOnly #deskLegendDock,
+body.r13MapOnly #deskCompareToggle,body.r13MapOnly #r5ExplorerMapKey{display:none!important}
+body.r13MapOnly .attribution{left:6px!important;right:auto!important;bottom:calc(var(--sab,0px) + 4px)!important;
+ max-width:min(240px,calc(100vw - 150px))!important;font-size:8px!important;line-height:1.15!important;
+ overflow-x:auto;overflow-y:auto;max-height:38px}

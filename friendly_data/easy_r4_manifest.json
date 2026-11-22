@@ -1,0 +1,74 @@
+{
+  "schema": "SERAPH_GEO_EASY_R4_SOURCE_MANIFEST",
+  "generated_utc": "2026-11-09T06:19:43.742222+00:00",
+  "data": "Public/locally cached official and OSM records; no artificial road or trail construction",
+  "files": {
+    "highways": {
+      "name": "easy_highways_r4.json",
+      "bytes": 1241518,
+      "sha256": "80812b6dba9759ee2857d0041f7692147546eeca30d3f7af3fcc39c49e06fc12"
+    },
+    "local_roads": {
+      "name": "easy_local_roads_r4.json",
+      "bytes": 2903569,
+      "sha256": "6724dae0a971c2d768bd6b2f017df3864a5020dda04061a73b2ab417729c8e43"
+    },
+    "service_roads": {
+      "name": "easy_service_roads_r4.json",
+      "bytes": 3299779,
+      "sha256": "b95bce66de1aea11966bc08f875b1ac8c6cfb416d68640d5774fc87ed62ea976"
+    },
+    "forest_tracks": {
+      "name": "easy_forest_tracks_r4.json",
+      "bytes": 9041355,
+      "sha256": "270086e1ad06c12090440d217353c1d7de9e013b6d22c945cbe649b41e69a0e2"
+    },
+    "mapped_footpaths": {
+      "name": "easy_mapped_footpaths_r4.json",
+      "bytes": 2277306,
+      "sha256": "0db2508758118a33d4ac6a3e2e79d1dd65a8213890d38ac743e1797e8700ebb3"
+    },
+    "possible_paths": {
+      "name": "easy_possible_paths_r4.json",
+      "bytes": 185624,
+      "sha256": "3ca96f6ae8262f179ab3e86668924ad3ac4d72b1022cb78f0406ef65ed8d241b"
+    },
+    "railways": {
+      "name": "easy_railways_r4.json",
+      "bytes": 121327,
+      "sha256": "a633b41553e82da5d452ab630de4ac4ec5976231743a3b6410843093c38d2319"
+    },
+    "minerals": {
+      "name": "easy_mineral_records_r4.json",
+      "bytes": 637699,
+      "sha256": "f75b469ff79b1ebeb7c7d71056b43d0af65e630a9a5e428f651ea285e1233eaf"
+    }
+  },
+  "source_sha256": {
+    "osm_sw_oregon_roads.geojson": "8345008747d2392834f669cce41dc3ccc70d6a182e6e4bb61a6fd62420c92882",
+    "milo4_josephine_jackson_source.geojson": "2f27e9d0ec3a938a85d64cda609e2b51f0d1a0a0a88150cbd660e0567aca96e1",
+    "r5-crystal-interest.json": "9d11af76fc614c4e12817a76d32d4cd34b6bb681189ebadafa8e32053faaddc3",
+    "county_boundaries_2025.geojson": "2795baba43494c9312cad9256549710dd97e57b565d27187fff0e2b9de117cb6",
+    "ODOT_RAIL_SOURCE_20261108_RAW.json": "d4d981aac90f29cf9cd856587a06843d87296dd998e18149b4925168c10e7d59"
+  },
+  "roads_source_features": 69018,
+  "rail_source_features_region_bbox": 439,
+  "rail_active_county_line_parts": 261,
+  "mineral_record_count": 3131,
+  "crystal_association_source": "R5 published local research clues, not measured crystal pockets",
+  "mineral_counts": {
+    "quartz": 16,
+    "crystals": 750,
+    "gold": 1174,
+    "silver": 390,
+    "chromite": 461,
+    "platinum": 65
+  },
+  "limitations": [
+    "ODOT active rail listing only; abandoned routes not in this source.",
+    "OSM unverified paths are EXISTING crowdsourced line traces, not AI-found or surveyed trails.",
+    "USFS road and trail overlays remain separate in original offline source; legal entry and current closure unknown.",
+    "Regional map detail may omit features until zoomed in to reduce clutter.",
+    "Agate/Jasper historical MILO name match is zero; show geology context, not invented pins."
+  ]
+}

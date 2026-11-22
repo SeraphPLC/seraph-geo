@@ -1,0 +1,45 @@
+/* R14.1 operator-visible, keyboard-accessible stamp, independent of the map
+   and all floating panels. Keep visible in Clear map / map-only mode. */
+.sgBuildWidget{position:fixed;z-index:2147483000;right:10px;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 37px);
+ font:11px/1.4 system-ui,-apple-system,sans-serif;color:#f5fae6;
+ pointer-events:none;max-width:min(94vw,344px)}
+.sgBuildWidget .sgBuildPill{
+ pointer-events:auto;display:block;margin-left:auto;
+ padding:5px 9px;border:1px solid #c4dfb3;border-radius:7px;
+ box-shadow:0 2px 7px #071f1b88;background:#153936f2;
+ color:#f3ebc6;font:800 10px/1.3 system-ui,-apple-system,sans-serif;
+ white-space:nowrap;letter-spacing:.04em;min-height:30px;cursor:pointer}
+.sgBuildWidget .sgBuildPill:focus-visible,.sgBuildDialog button:focus-visible{
+ outline:3px solid #f8d47a;outline-offset:2px}
+.sgBuildDialog[hidden]{display:none!important}
+.sgBuildDialog{pointer-events:auto;position:absolute;right:0;bottom:39px;
+ width:min(332px,calc(100vw - 18px));max-height:min(78vh,630px);
+ box-sizing:border-box;overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;
+ touch-action:pan-x pan-y;background:#123c35;border:1px solid #c4d9b8;
+ border-radius:12px;padding:12px;box-shadow:0 8px 26px #071f1bd9;
+ color:#eef8e8}
+.sgBuildHeader{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sgBuildHeader strong{font-size:15px;line-height:1.3;color:#f7eac6}
+.sgBuildClose{width:31px;height:30px;line-height:1;background:#d9e7d4;
+ border:0;border-radius:8px;color:#173b33;font-size:22px;cursor:pointer}
+.sgBuildRow{margin:7px 0;word-break:break-word;line-height:1.45}
+.sgBuildRow strong{color:#f5e5b4}
+.sgBuildHelp{font-size:11px;line-height:1.5;color:#c9dfd6;margin:9px 0}
+.sgBuildRuntime{font-size:10px;color:#d8f1dc;overflow-wrap:anywhere}
+.sgBuildActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:11px 0}
+.sgBuildActions button{padding:8px 6px;min-height:38px;border:1px solid #9ac5b4;
+ border-radius:7px;color:#123a30;background:#e3f3dc;
+ font:750 10px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}
+.sgBuildStatus{border-left:3px solid #97b5ac;background:#2a5449;
+ padding:6px 8px;border-radius:5px;font-size:11px;line-height:1.4;margin:8px 0 0;
+ overflow-wrap:anywhere;color:#f2ffec}
+.sgBuildStatus[data-tone=good]{border-color:#a8dba9}
+.sgBuildStatus[data-tone=warn]{border-color:#ffc178;color:#fff0dd}
+@media(max-width:600px){
+ /* On a phone the lower-right corner belongs to Claims ON and the scale.
+    Move this small identity pill to the unused upper-left map corner. */
+ .sgBuildWidget{left:6px;right:auto;top:calc(env(safe-area-inset-top,0px) + 7px);bottom:auto}
+ .sgBuildWidget .sgBuildPill{font-size:9px;min-height:28px;padding:4px 7px;margin-left:0}
+ .sgBuildDialog{left:0;right:auto;top:36px;bottom:auto;max-height:70vh;padding:10px}
+}

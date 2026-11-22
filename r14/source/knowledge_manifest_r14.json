@@ -1,0 +1,68 @@
+{
+  "schema": "SERAPH_GEO_R14_FIELD_KNOWLEDGE_MANIFEST_V1",
+  "as_of": "2026-11-12",
+  "max_chars_per_location": 8000,
+  "counts": {
+    "poi": 117,
+    "milo": 3131,
+    "atlas": 23
+  },
+  "total_location_entries": 3271,
+  "files": {
+    "r14/source/mineral_field_cards_r14.json": {
+      "bytes": 31870,
+      "sha256": "18e5c496df73b617a11b34950e50cd3dbed5da7dc0e36d84c7103c17a70df882"
+    },
+    "r14/source/dossiers_poi_r14.json": {
+      "bytes": 313756,
+      "sha256": "94a686e2c9fe78ef1dc6260ce0900df6e0e85ab0b71c0084c04f9a3e9b626896"
+    },
+    "r14/source/dossiers_milo_r14.json": {
+      "bytes": 7832684,
+      "sha256": "3a7c8ee3b51556f1882a1353243edcfa08307d253d0fde2aea1988d63d21280b"
+    },
+    "r14/source/dossiers_atlas_r14.json": {
+      "bytes": 67462,
+      "sha256": "c8def338925ff28b5f6b43cc8ee174d1adb58234f16b904a15c0f621aa5116fc"
+    },
+    "r14/source/original_source_library_r14.json": {
+      "bytes": 3746,
+      "sha256": "006f1d36c5b26a346e562e13b95c22343c09cf91cbe7eff3435ab4d357b160e0"
+    }
+  },
+  "original_source_files": {
+    "data/r5-research-pois.json": {
+      "bytes": 105129,
+      "sha256": "d91a22c3e1570da5079050a4d550e3a2c42a3bfd1d476099570f056febf15497"
+    },
+    "data/milo4_josephine_jackson_source.geojson": {
+      "bytes": 1723877,
+      "sha256": "2f27e9d0ec3a938a85d64cda609e2b51f0d1a0a0a88150cbd660e0567aca96e1"
+    },
+    "data/atlas.geojson": {
+      "bytes": 32299,
+      "sha256": "804e8c00403193886458ec10e5430d1ac0e122fde8ac4205e5c0b2ed63fb5d84"
+    },
+    "data/r18/ogdc8_counties_units_display.geojson": {
+      "bytes": 20780872,
+      "sha256": "7fc7e2f63b8bfa9920a4fdb53aff42cb065bf5b076076bbd42e7527ab26460a5"
+    },
+    "data/r20/blm_mlrs_active_claim_screen_r20.geojson": {
+      "bytes": 939663,
+      "sha256": "833efadec36da650eebb5f1435622eaa9c0187c93680bec03a2d0c78ce6f672f"
+    },
+    "data/r20/blm_or_withdrawals_screen_r204.geojson": {
+      "bytes": 165655,
+      "sha256": "6961192d860f7e77988278024ecb5fbeb9a0fb271315b4e8dbbe19e16d404b94"
+    },
+    "data/osm_sw_oregon_roads.geojson": {
+      "bytes": 39278420,
+      "sha256": "8345008747d2392834f669cce41dc3ccc70d6a182e6e4bb61a6fd62420c92882"
+    },
+    "data/osm_sw_oregon_waterways.geojson": {
+      "bytes": 26532939,
+      "sha256": "9cbdf49caed7035e4ebddf265d760cf65e28b58816a29ab4fd68360e38baccd6"
+    }
+  },
+  "original_source_pdf_scans_cached": false
+}

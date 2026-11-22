@@ -1,0 +1,14 @@
+.r5UpstreamCanvas{position:absolute;inset:0;z-index:14;pointer-events:none;width:100%;height:100%}
+.r5UpstreamPanel{margin:13px 0;padding:12px;border:1px solid #69c9cb;background:#1b3f46;border-radius:12px;font-size:13px}
+.r5UpstreamPanel h3{margin:0 0 9px;color:#e4fffb;font-size:16px}
+.r5UpstreamPanel p{line-height:1.45}
+.r5UpstreamPanel .fieldLabel{margin-top:12px}
+.r5UpstreamPanel select{min-height:49px;padding:7px;max-width:100%;background:#e4f0eb;color:#1b3437}
+.r5UpstreamPanel a{color:#a1eee6}
+.r5UpstreamJump{min-height:48px;width:100%;margin:8px 0}
+#r5UpstreamClear{min-height:44px;width:100%;margin:8px 0}
+.r5UpstreamKey{position:absolute;top:calc(var(--sat) + 189px);left:12px;z-index:19;max-width:calc(100vw - 85px);background:#103c48f0;border:1px solid #80d5dd;border-radius:8px;padding:6px 9px;color:#e4fcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font-size:10px}
+.r5UpstreamInfo{position:absolute;bottom:calc(var(--sab) + 121px);left:10px;right:10px;max-width:540px;margin:auto;z-index:29;max-height:38vh;overflow:auto;background:#113c48ed;color:#ecffff;border:1px solid #84dadd;border-radius:10px;padding:11px 13px;font-size:12px;box-shadow:0 5px 16px #0006}
+.r5UpstreamInfo p{margin:7px 0}
+.r5UpstreamInfo button{min-height:39px;padding:7px 14px}
+@media(max-width:390px){.r5UpstreamPanel{padding:9px}.r5UpstreamKey{top:calc(var(--sat) + 190px)}}

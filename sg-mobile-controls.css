@@ -1,0 +1,140 @@
+/* R14.3.1 mobile field-map action consolidation. Desktop CSS remains untouched.
+ * The original controls still own all map/layer/claim behavior.
+ */
+#sgMobileActionsRoot,#sgMobileMaterialsClose{display:none}
+#sgMobileMaterialsBackdrop[hidden],#sgMobileActionsMenu[hidden]{display:none!important}
+@media(max-width:720px),(max-width:980px) and (max-height:500px){
+ #sgMobileActionsRoot{
+  display:block!important;position:fixed;z-index:140;
+  top:calc(var(--sat,0px) + 7px);right:calc(env(safe-area-inset-right,0px) + 115px);
+  width:42px;max-width:42px
+ }
+ #sgMobileActionsToggle{
+  display:block;width:42px;height:45px;min-height:44px;
+  border:1px solid #8cbda9;border-radius:12px;background:#17443b;color:#f0fff0;
+  box-shadow:0 3px 12px #07251966;font:900 24px system-ui;cursor:pointer
+ }
+ #sgMobileActionsToggle[aria-expanded=true]{background:#c4edd6;color:#153b2e}
+ #sgMobileActionsMenu{
+  display:flex;flex-direction:column;gap:6px;position:absolute;
+  top:51px;right:-100px;width:min(238px,calc(100vw - 18px));
+  max-height:min(70dvh,490px);overflow-x:hidden;overflow-y:auto;
+  padding:10px;border:1px solid #8cbda9;border-radius:12px;
+  background:#0c2d32f7;box-shadow:0 12px 30px #031113aa;color:#fff;
+  box-sizing:border-box;overscroll-behavior:contain
+ }
+ #sgMobileActionsMenu .sgMobileActionItem{
+  display:block;width:100%;min-height:41px;text-align:left;
+  background:#1b4a5b;border:1px solid #649ea4;color:#edffff;
+  border-radius:8px;font:750 12px system-ui;padding:9px 11px;cursor:pointer
+ }
+ #sgMobileActionsMenu .sgMobileActionsStatus{font:11px/1.4 system-ui;color:#ffdda8}
+ #sgMobileActionsMenu .sgMobileVersionLabel{font:10px/1.3 system-ui;color:#bdd5da;padding:6px 3px 0}
+ #sgMobileActionsToggle:focus-visible,#sgMobileActionsMenu button:focus-visible,
+ #sgMobileMaterialsClose:focus-visible{outline:3px solid #fff1b3;outline-offset:2px}
+ /* Version and alternative action launchers are available via More, leaving
+    one obvious header row with Seraph Geo, More and Layers. */
+ #sg-build-pill,#r13MapLensesButton,.sg142MapQuickButton,
+ #r13MapOnlyButton,#r14AnchorJump,#deskQuickPlan{display:none!important}
+ /* Compress Map status to a single live line instead of an 80px floating card.
+    The existing status DOM/aria-live remains present and receives updates. */
+ #topStatus{
+  top:calc(var(--sat,0px) + 67px)!important;left:8px!important;right:auto!important;
+  width:min(190px,calc(100vw - 125px))!important;max-width:min(190px,calc(100vw - 125px))!important;
+  min-height:33px!important;max-height:37px!important;height:auto!important;
+  margin:0!important;padding:8px!important;
+  overflow:hidden!important;white-space:nowrap;text-overflow:ellipsis;
+  font-size:10px!important;line-height:1.5!important
+ }
+ #topStatus>.r13WindowBar{display:none!important}
+ /* Move the compact legend down, clear of status. Popovers open only on demand. */
+ .r13GlowKey,#r13GlowKey{top:calc(var(--sat,0px) + 119px)!important}
+ /* The claim warning is mandatory but may not cover navigation buttons. */
+ #r13ClaimIndicator,.r13ClaimIndicator{
+  position:absolute!important;right:8px!important;top:auto!important;
+  bottom:calc(var(--sab,0px) + 176px)!important;max-width:190px!important
+ }
+ /* If user expands the long map notice, it becomes a bounded, scrollable
+    disclosure above the map; the existing compact launcher remains available. */
+ #r143SafetyStrip:not(.sgSafetyCompact){
+  position:absolute!important;left:8px!important;right:62px!important;
+  top:calc(var(--sat,0px) + 164px)!important;bottom:auto!important;
+  max-width:none!important;max-height:min(37dvh,295px)!important;
+  overflow:auto!important;z-index:140!important
+ }
+ /* Modal mobile access to the existing 334 mineral controls and PBDB fossils.
+    No duplicate filter logic, source loader or map controller is created. */
+ body.sgMobileMineralsOpen #sgMobileMaterialsBackdrop{
+  display:block!important;position:fixed;inset:0;
+  background:#051423b8;z-index:175;backdrop-filter:blur(2px)
+ }
+ body.sgMobileMineralsOpen #sgMineralDock,
+ body.sgMobileMineralsOpen #sgMineralDock.sgDockCollapsed{
+  display:block!important;position:fixed!important;
+  top:calc(var(--sat,0px) + 8px)!important;bottom:calc(var(--sab,0px) + 8px)!important;
+  left:8px!important;right:8px!important;
+  width:auto!important;min-width:0!important;max-width:520px!important;
+  margin:0 auto!important;z-index:185!important;
+  overflow:hidden!important;border-radius:14px!important
+ }
+ body.sgMobileMineralsOpen #sgMineralDock #sgDockContents{
+  display:block!important;max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 100px)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain
+ }
+ body.sgMobileMineralsOpen #sgMineralDock .sgDockFold{display:none!important}
+ body.sgMobileMineralsOpen #sgMobileMaterialsClose{
+  display:block!important;min-height:44px;min-width:62px;
+  border:1px solid #b6d8f4;background:#23547e;color:#fff;
+  border-radius:9px;padding:8px 10px;font:750 12px system-ui;cursor:pointer
+ }
+ /* Map-only mode hides the top bar; retain the existing Restore action as
+    a touch-accessible escape from map-only mode. */
+ body.r13MapOnly #sgMobileActionsRoot{display:none!important}
+ body.r13MapOnly #r13MapOnlyButton{
+  display:block!important;position:fixed!important;
+  top:calc(var(--sat,0px) + 10px)!important;right:10px!important;left:auto!important;
+  min-width:118px!important;min-height:44px!important;z-index:190!important
+ }
+}
+@media(max-width:375px){
+ #r13ClaimIndicator,.r13ClaimIndicator{bottom:calc(var(--sab,0px) + 240px)!important}
+ #topStatus{max-width:180px!important}
+ #sgMobileActionsRoot{right:calc(env(safe-area-inset-right,0px) + 111px)}
+ #sgMobileActionsToggle{width:40px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:980px){
+ #r13ClaimIndicator,.r13ClaimIndicator{bottom:calc(var(--sab,0px) + 100px)!important;max-width:178px!important}
+ #r143SafetyStrip:not(.sgSafetyCompact){top:calc(var(--sat,0px) + 76px)!important;max-height:53dvh!important}
+ #topStatus{max-height:31px!important;min-height:31px!important;padding:4px 7px!important}
+ .r13GlowKey,#r13GlowKey{top:calc(var(--sat,0px) + 104px)!important}
+}
+
+/* Browser QA revealed an inherited BLM badge over the live Map status.
+ * Preserve the always-visible BLM distinction, park it above Map notices.
+ * Its optional detailed legend opens ABOVE the badge, not off the screen.
+ */
+@media(max-width:720px),(max-width:980px) and (max-height:500px){
+ .sg142BLMWidget,#sg142BLMWidget{
+  position:absolute!important;top:auto!important;
+  bottom:calc(var(--sab,0px) + 340px)!important;
+  left:8px!important;right:auto!important;z-index:105!important
+ }
+ .sg142BLMLegend,#sg142BLMLegend{
+  position:fixed!important;top:auto!important;
+  bottom:calc(var(--sab,0px) + 381px)!important;
+  left:8px!important;right:auto!important;
+  width:min(272px,calc(100vw - 16px))!important;
+  max-height:min(36dvh,270px)!important;
+  overflow:auto!important
+ }
+ .r13GlowKey,#r13GlowKey{top:calc(var(--sat,0px) + 108px)!important}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:980px){
+ #r143SafetyStrip.sgSafetyCompact{
+  top:auto!important;bottom:calc(var(--sab,0px) + 183px)!important
+ }
+ .sg142BLMWidget,#sg142BLMWidget{bottom:calc(var(--sab,0px) + 133px)!important}
+ .sg142BLMLegend,#sg142BLMLegend{
+  bottom:calc(var(--sab,0px) + 176px)!important;max-height:48dvh!important
+ }
+}

@@ -1,0 +1,34 @@
+/* Verified PBDB fossil collections — dedicated data-class and details window. */
+.sgFossilDetails{position:absolute;z-index:94;right:calc(var(--sg-right-space,309px) + 12px);
+ bottom:calc(var(--sab,0px) + 115px);width:min(425px,calc(100vw - var(--desk-width,354px) - var(--sg-right-space,309px) - 34px));
+ max-height:55vh;overflow:auto;padding:13px;border:2px solid #ddbd6f;border-radius:12px;
+ background:#1a3029;color:#fff4df;box-shadow:0 11px 34px #0018}
+.sgFossilDetails.hidden{display:none!important}
+.sgFossilHead{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sgFossilHead strong{font-size:15px}
+.sgFossilHead button{border:1px solid #ebdfbb;border-radius:8px;background:#403a2f;color:#fff;
+ padding:8px 12px;min-height:38px;cursor:pointer}
+.sgFossilDetails p{margin:9px 0;font-size:12px;line-height:1.45}
+.sgFossilDetails ul{font-size:12px;line-height:1.4;margin:6px 0;padding-left:20px}
+.sgFossilDetails a{color:#b6eafa;font-size:12px}
+.sgDockFossils{display:flex;flex-direction:column;gap:5px;padding:12px 8px;
+ margin:10px 0;border:1px solid #ae9c6c;border-radius:9px;background:#21364a}
+.sgDockFossils label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;cursor:pointer}
+.sgDockFossils input{width:19px;height:19px;flex:0 0 19px;accent-color:#e0c76d}
+.sgDockFossils .sgFossilSource{font-size:10px;line-height:1.4;color:#d0dfeb}
+@media(max-width:720px){.sgFossilDetails{position:absolute;left:10px!important;right:10px!important;
+ width:auto!important;bottom:145px;max-height:45vh}}
+
+/* Source-anchored 22px target with 40px click area, map-local offset in JS. */
+.sgFossilPin{position:absolute;z-index:46;transform:translate(-50%,-50%);
+ width:38px;height:38px;border:0;background:transparent;color:#ffe9a7;
+ display:flex;align-items:center;justify-content:center;
+ font:800 12px system-ui;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.sgFossilPin::before{content:'';position:absolute;inset:8px;border-radius:50%;
+ background:#563e19;border:2px solid #fff2cd;box-shadow:0 1px 5px #0009;z-index:-1}
+.sgFossilPin[hidden]{display:none!important}
+.sgFossilPin:focus-visible{outline:3px solid #ffeea3;outline-offset:1px;border-radius:50%}
+
+.sgDockFossils select{width:100%;min-height:38px;max-width:100%;border-radius:8px;border:1px solid #7895ad;
+ background:#102d42;color:#e8f5ff;padding:7px;font:600 11px system-ui;cursor:pointer}
+.sgDockFossils select:focus-visible{outline:2px solid #c8e3ff;outline-offset:2px}

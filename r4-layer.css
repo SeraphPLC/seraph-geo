@@ -1,0 +1,28 @@
+.r4Overlay{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:5;pointer-events:none;touch-action:none}
+.r4LegendBtn{font-size:14px;font-weight:850;color:#ffe6a0;letter-spacing:.02em}
+.r4Legend{position:absolute;z-index:23;right:72px;top:calc(var(--sat) + 78px);width:min(335px,calc(100vw - 84px));max-height:calc(100dvh - var(--sat) - 120px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:rgba(13,36,41,.97);color:#fff;border:1px solid #94b8b6;box-shadow:0 12px 30px #0d222b66;border-radius:14px;padding:12px}
+.r4Legend>strong{font-size:16px;display:block;margin-bottom:5px}
+.r4LegendMinor{font-size:11px;line-height:1.4;color:#d4e3dc;margin:10px 0}
+.r4LegendGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 9px}
+.r4LegendGrid>div{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;line-height:1.25}
+.r4LegendGrid i{display:inline-block;flex:0 0 14px;width:14px;height:14px;border:1px solid #f2faf4aa;border-radius:3px}
+.r4LegendGrid .r4ClaimSwatch{border:2px solid #ed38bd;background:#df2cb51a}
+.r4LegendGrid .r4ClaimDotted{border:2px dashed #ed38bd;background:transparent}
+.r4LegendGrid .r4CandidateSwatch{border-radius:50%;border:2px solid #70f4ff;background:#2a6070}
+.r4LegendGrid .r4FaultSwatch{border:0;border-top:3px solid #aa4839;height:0;border-radius:0}
+.r4LegendGrid .r4BedrockSwatch{background:linear-gradient(90deg,#368a61 0%,#aa84a7 45%,#c8b178 100%)}
+.r4CandidateDetail{position:absolute;z-index:38;left:12px;right:12px;bottom:calc(var(--sab) + 55px);max-width:560px;margin:0 auto;max-height:min(70dvh,690px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 16px;background:rgba(11,41,45,.98);color:#fff;border:1px solid #76d5dc;border-radius:16px;box-shadow:0 12px 38px #0d252ddd;font-size:13px;line-height:1.5}
+.r4DetailHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.r4DetailHead strong{font-size:17px}
+.r4CandidateDetail p{margin:9px 0}
+.r4CandidateDetail ol{padding-left:21px;margin:6px 0}
+.r4CandidateDetail li{margin-bottom:7px}
+.r4CandidateDetail h3{font-size:14px;color:#aef4e4;margin:14px 0 5px}
+.r4Close{background:#215459;color:#fff;border:1px solid #9de5e8;border-radius:9px;padding:8px;min-height:42px;min-width:58px;font-weight:700}
+.r4Warning{border-left:3px solid #ffe1a0;background:#593f3566;padding:8px 10px;border-radius:3px;color:#ffebb9}
+.r4Links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.r4Links a{display:flex;align-items:center;color:#003a41;background:#baf6f5;text-decoration:none;border-radius:10px;font-size:12px;line-height:1.2;font-weight:700;padding:12px;min-height:48px}
+@media(max-width:380px){.r4Legend{right:66px;width:calc(100vw - 79px)}.r4Links{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:500px){.r4Legend{top:calc(var(--sat) + 55px);max-height:calc(100dvh - 60px)}.r4CandidateDetail{bottom:calc(var(--sab) + 12px);max-height:calc(100dvh - 25px)}}
+
+.r4RoadStreamCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;touch-action:none}

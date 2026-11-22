@@ -1,0 +1,995 @@
+{
+  "type": "FeatureCollection",
+  "name": "Seraph_SW_Oregon_Research_R1",
+  "metadata": {
+    "generated": "2026-11-04",
+    "source_data": "See atlas_data.json and sources in README",
+    "note": "no legal access verified"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.6611,
+          42.2389
+        ]
+      },
+      "properties": {
+        "id": "1A",
+        "tour": 1,
+        "tourName": "Illinois Valley / Eight Dollar Mountain",
+        "name": "Little Falls / Eight Dollar Mountain",
+        "roadDistanceM": 312,
+        "nearestRoad": "unlabeled local road",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Josephine ophiolite / ultramafic",
+        "atlasHypotheses": [
+          "josephinite/awaruite",
+          "chromite/chrome ore",
+          "magnetite/black sand",
+          "placer gold"
+        ],
+        "commonNames": [
+          "magnetic nickel-iron pebble",
+          "chrome ore",
+          "black sand",
+          "gold flake"
+        ],
+        "miloRecords5km": 79,
+        "miloTopCommodities": [
+          "gold + platinum + nickel (20)",
+          "nickel (14)",
+          "chromium (7)"
+        ],
+        "note": "DOGAMI MILO reports nearby Ni/Cr-bearing occurrences; river-bar accessibility and individual specimens are unverified.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.7042,
+          42.2083
+        ]
+      },
+      "properties": {
+        "id": "1B",
+        "tour": 1,
+        "tourName": "Illinois Valley / Eight Dollar Mountain",
+        "name": "Josephine Creek (regional type-locality area)",
+        "roadDistanceM": 536,
+        "nearestRoad": "unlabeled local road",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Josephinite-bearing Josephine Creek region",
+        "atlasHypotheses": [
+          "josephinite/awaruite",
+          "oregonite",
+          "chromite",
+          "placer gold",
+          "hydrogrossular / californite (unverified at pin)"
+        ],
+        "commonNames": [
+          "nickel-iron pebble",
+          "chrome ore",
+          "gold flake",
+          "green garnet / California jade (hypothesis)"
+        ],
+        "miloRecords5km": 115,
+        "miloTopCommodities": [
+          "chromium (34)",
+          "gold + platinum + nickel (23)",
+          "gold (23)"
+        ],
+        "note": "DOGAMI Bulletin 100 documents josephinite and oregonite in a short stretch of Josephine/Mendenhall creeks; supplied waypoint is NOT a verified specimen coordinate.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.6653,
+          42.1592
+        ]
+      },
+      "properties": {
+        "id": "1C",
+        "tour": 1,
+        "tourName": "Illinois Valley / Eight Dollar Mountain",
+        "name": "Illinois River Forks (Cave Junction)",
+        "roadDistanceM": 428,
+        "nearestRoad": "Westside Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Illinois River gravel and ultramafic tributaries",
+        "atlasHypotheses": [
+          "chromite",
+          "magnetite",
+          "chalcedony/agate (candidate)",
+          "calcite (candidate)"
+        ],
+        "commonNames": [
+          "chrome ore",
+          "black sand",
+          "agate",
+          "quartz pebble"
+        ],
+        "miloRecords5km": 67,
+        "miloTopCommodities": [
+          "chromium (24)",
+          "sand and gravel (13)",
+          "nickel + chromium + cobalt + iron (4)"
+        ],
+        "note": "Regional Cr/Ni associations supported; exceptionally bright green UV chalcedony at this stop is NOT independently established.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.6186,
+          42.0736
+        ]
+      },
+      "properties": {
+        "id": "1D",
+        "tour": 1,
+        "tourName": "Illinois Valley / Eight Dollar Mountain",
+        "name": "French Flat / Waldo bench",
+        "roadDistanceM": 59,
+        "nearestRoad": "unlabeled local road",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historic placer benches and older gravel deposits",
+        "atlasHypotheses": [
+          "placer gold",
+          "chromite",
+          "platinum-group minerals (regional only)",
+          "quartz"
+        ],
+        "commonNames": [
+          "gold nugget",
+          "black sand",
+          "chrome ore",
+          "white quartz"
+        ],
+        "miloRecords5km": 96,
+        "miloTopCommodities": [
+          "gold + chromium (30)",
+          "gold (10)",
+          "gold + platinum (7)"
+        ],
+        "note": "Older gravel/placer interpretation is plausible; 50-million-year numeric age and richest bench location are not verified.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.5622,
+          42.1011
+        ]
+      },
+      "properties": {
+        "id": "1E",
+        "tour": 1,
+        "tourName": "Illinois Valley / Eight Dollar Mountain",
+        "name": "Sucker Creek gravel corridor",
+        "roadDistanceM": 282,
+        "nearestRoad": "unlabeled vehicular trail",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Sucker Creek and tributary gravels",
+        "atlasHypotheses": [
+          "placer gold",
+          "chromite (regional)",
+          "rhodonite (unverified)"
+        ],
+        "commonNames": [
+          "gold flake",
+          "chrome ore",
+          "pink manganese stone (hypothesis)"
+        ],
+        "miloRecords5km": 39,
+        "miloTopCommodities": [
+          "gold + silver (12)",
+          "gold (12)",
+          "chromium (6)"
+        ],
+        "note": "Gold-bearing mining history supported; pink gem rhodonite at the pin remains unverified.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.4385,
+          42.4542
+        ]
+      },
+      "properties": {
+        "id": "2A",
+        "tour": 2,
+        "tourName": "Galice / Grave Creek / Rogue River",
+        "name": "Griffin Park / Rogue River gravel context",
+        "roadDistanceM": 96,
+        "nearestRoad": "Stewart Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Rogue River coarse river gravels",
+        "atlasHypotheses": [
+          "chalcedony/agate (candidate)",
+          "jasper (candidate)",
+          "magnetite (candidate)"
+        ],
+        "commonNames": [
+          "agate",
+          "red jasper",
+          "black sand"
+        ],
+        "miloRecords5km": 21,
+        "miloTopCommodities": [
+          "sand and gravel (15)",
+          "stone, crushed (5)"
+        ],
+        "note": "MILO nearby mostly records aggregate, not UV agate. Park rules and collecting restrictions must be independently checked.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.5934,
+          42.5681
+        ]
+      },
+      "properties": {
+        "id": "2B",
+        "tour": 2,
+        "tourName": "Galice / Grave Creek / Rogue River",
+        "name": "Galice Creek / Old Channel district",
+        "roadDistanceM": 162,
+        "nearestRoad": "Merlin-Galice Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historic placer-gold district and possible higher benches",
+        "atlasHypotheses": [
+          "placer gold",
+          "quartz vein material",
+          "chromite (regional)"
+        ],
+        "commonNames": [
+          "coarse gold",
+          "gold flake",
+          "milky quartz"
+        ],
+        "miloRecords5km": 63,
+        "miloTopCommodities": [
+          "gold (32)",
+          "gold + silver + copper (6)",
+          "gold + platinum (2)"
+        ],
+        "note": "Gold occurrence strong regionally; specific 400-ft perched paleochannel and access remain interpretive.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.5755,
+          42.5969
+        ]
+      },
+      "properties": {
+        "id": "2C",
+        "tour": 2,
+        "tourName": "Galice / Grave Creek / Rogue River",
+        "name": "Almeda district / lode corridor",
+        "roadDistanceM": 789,
+        "nearestRoad": "BLM Rd 35-8-13",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Volcanogenic massive sulfide and gold-base-metal mining history",
+        "atlasHypotheses": [
+          "barite",
+          "sulfides (pyrite/chalcopyrite/sphalerite candidates)",
+          "gold"
+        ],
+        "commonNames": [
+          "heavy white barite",
+          "fool's gold",
+          "coppery sulfide ore"
+        ],
+        "miloRecords5km": 50,
+        "miloTopCommodities": [
+          "gold (22)",
+          "gold + silver + copper (5)",
+          "polymetallic gold + Cu + Pb + Zn + Ba (4)"
+        ],
+        "note": "DOGAMI Bulletin 100 confirms barite in Almeda ore; UV fluorescence behavior needs sample-specific testing. Abandoned mines are hazards.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.5791,
+          42.6472
+        ]
+      },
+      "properties": {
+        "id": "2D",
+        "tour": 2,
+        "tourName": "Galice / Grave Creek / Rogue River",
+        "name": "Grave Creek confluence area",
+        "roadDistanceM": 253,
+        "nearestRoad": "Lower Graves Creek Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Gold-rich tributary and lode mining district",
+        "atlasHypotheses": [
+          "placer gold",
+          "quartz vein fragments",
+          "cinnabar/mercury ore (candidate)"
+        ],
+        "commonNames": [
+          "gold flake",
+          "milky quartz",
+          "red cinnabar (hypothesis; toxic)"
+        ],
+        "miloRecords5km": 69,
+        "miloTopCommodities": [
+          "gold + silver + copper (23)",
+          "gold (16)",
+          "gold + copper (13)"
+        ],
+        "note": "Gold/copper records common. Bright red HgS pebbles at this exact confluence are NOT independently established; avoid handling unknown red minerals.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.076,
+          42.465
+        ]
+      },
+      "properties": {
+        "id": "3A",
+        "tour": 3,
+        "tourName": "Gold Hill / Sams Valley / Agate Desert",
+        "name": "Sardine Creek, Gold Hill",
+        "roadDistanceM": 94,
+        "nearestRoad": "Sardine Creek Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historic placer and possible skarn association",
+        "atlasHypotheses": [
+          "placer gold",
+          "scheelite/tungsten (unverified at pin)",
+          "quartz"
+        ],
+        "commonNames": [
+          "gold flake",
+          "heavy pale scheelite (hypothesis)",
+          "quartz vein"
+        ],
+        "miloRecords5km": 69,
+        "miloTopCommodities": [
+          "metal (19; unspecified)",
+          "gold (18)",
+          "manganese ore (3)"
+        ],
+        "note": "DOGAMI includes nearby Sardine Creek placers. No site-specific 254nm scheelite evidence established in this pass.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.1055,
+          42.4083
+        ]
+      },
+      "properties": {
+        "id": "3B",
+        "tour": 3,
+        "tourName": "Gold Hill / Sams Valley / Agate Desert",
+        "name": "Foots / Galls Creek corridor",
+        "roadDistanceM": 560,
+        "nearestRoad": "unlabeled local road",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historic gold-bearing south Rogue tributaries",
+        "atlasHypotheses": [
+          "placer gold",
+          "quartz",
+          "scheelite (candidate)"
+        ],
+        "commonNames": [
+          "pocket gold",
+          "gold flake",
+          "milky quartz"
+        ],
+        "miloRecords5km": 93,
+        "miloTopCommodities": [
+          "gold (28)",
+          "metal (23; unspecified)",
+          "gold + silver (7)"
+        ],
+        "note": "Gold associations regionally supported; provided point is a corridor locator, not a geologically surveyed skarn exposure.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.0101,
+          42.4685
+        ]
+      },
+      "properties": {
+        "id": "3C",
+        "tour": 3,
+        "tourName": "Gold Hill / Sams Valley / Agate Desert",
+        "name": "Sam's Valley historic meteorite area",
+        "roadDistanceM": 29,
+        "nearestRoad": "Sams Creek Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historic 1894 meteorite find \u2014 actual discovery point UNKNOWN",
+        "atlasHypotheses": [
+          "iron meteorite (historical record only)"
+        ],
+        "commonNames": [
+          "iron meteorite",
+          "nickel-iron metal"
+        ],
+        "miloRecords5km": 68,
+        "miloTopCommodities": [
+          "metal (18; unspecified)",
+          "gold + silver (16)",
+          "gold (12)"
+        ],
+        "note": "Official Meteoritical Bulletin: 1894 find, 6.92 kg, IIIAB iron, NOT observed fall. 1967 DOGAMI report describes multiple historical pieces; coordinate here is a supplied approximation, not the proven find site.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.9875,
+          42.5088
+        ]
+      },
+      "properties": {
+        "id": "3D",
+        "tour": 3,
+        "tourName": "Gold Hill / Sams Valley / Agate Desert",
+        "name": "Sam's Valley proposed north search area",
+        "roadDistanceM": 76,
+        "nearestRoad": "unlabeled local road",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Speculative north-apex hypothesis; no trajectory proven",
+        "atlasHypotheses": [
+          "iron meteorite (speculative search idea)"
+        ],
+        "commonNames": [
+          "iron meteorite (unverified)"
+        ],
+        "miloRecords5km": 14,
+        "miloTopCommodities": [
+          "gold (9)",
+          "gold + silver (2)",
+          "mercury (1)"
+        ],
+        "note": "This location was produced by earlier AI as an inferred strewn-field apex. No vetted meteorite find, BLM ownership or collecting authorization at the point has been established.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.8906,
+          42.4578
+        ]
+      },
+      "properties": {
+        "id": "3E",
+        "tour": 3,
+        "tourName": "Gold Hill / Sams Valley / Agate Desert",
+        "name": "Upper Table Rock / Agate Desert",
+        "roadDistanceM": 116,
+        "nearestRoad": "Modoc Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Table Rock gravels and basaltic terrain",
+        "atlasHypotheses": [
+          "agate/chalcedony (candidate)",
+          "carnelian (candidate)",
+          "jasper (candidate)"
+        ],
+        "commonNames": [
+          "agate",
+          "red carnelian",
+          "red jasper"
+        ],
+        "miloRecords5km": 36,
+        "miloTopCommodities": [
+          "sand and gravel (27)",
+          "stone, crushed (7)"
+        ],
+        "note": "MILO corroborates aggregate geology, not fluorescent gemstone claims. Protected area and park rules require review.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.0182,
+          42.1755
+        ]
+      },
+      "properties": {
+        "id": "4A",
+        "tour": 4,
+        "tourName": "Sterling / Applegate / Jacksonville",
+        "name": "Sterling Mine Ditch / Sterling Creek",
+        "roadDistanceM": 932,
+        "nearestRoad": "Little Applegate Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historical hydraulic-mining and placer-gold terrain",
+        "atlasHypotheses": [
+          "placer gold",
+          "quartz"
+        ],
+        "commonNames": [
+          "gold flake",
+          "bench gravel",
+          "milky quartz"
+        ],
+        "miloRecords5km": 16,
+        "miloTopCommodities": [
+          "gold (5)",
+          "stone, crushed (5)",
+          "metal (4; unspecified)"
+        ],
+        "note": "Historical placer context; supplied coordinate measures about 0.93 km from Census road centerline. Verify actual trailhead and legal access independently.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.0725,
+          42.1292
+        ]
+      },
+      "properties": {
+        "id": "4B",
+        "tour": 4,
+        "tourName": "Sterling / Applegate / Jacksonville",
+        "name": "McKee Bridge / Upper Applegate",
+        "roadDistanceM": 135,
+        "nearestRoad": "Upper Applegate Rd",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Applegate river bars and nearby metamorphic rock",
+        "atlasHypotheses": [
+          "placer gold",
+          "rhodonite (unverified)",
+          "carbonate rock (candidate)"
+        ],
+        "commonNames": [
+          "gold flake",
+          "pink manganese stone (hypothesis)",
+          "white marble (hypothesis)"
+        ],
+        "miloRecords5km": 13,
+        "miloTopCommodities": [
+          "gold (6)",
+          "stone, crushed (2)",
+          "gold + silver + aggregate (1)"
+        ],
+        "note": "Rhodonite and fluorescent marble specifically at McKee Bridge remain unverified; do not infer permission from mapped road.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.9735,
+          42.308
+        ]
+      },
+      "properties": {
+        "id": "4C",
+        "tour": 4,
+        "tourName": "Sterling / Applegate / Jacksonville",
+        "name": "Jacksonville historic gulches",
+        "roadDistanceM": 7,
+        "nearestRoad": "Graham St",
+        "roadMethod": "2026 Census TIGER/Line All Roads; straight-line to mapped centerline, rounded to nearest meter; includes roads/paths of varying status",
+        "setting": "Historic Jacksonville placer/lode mining district",
+        "atlasHypotheses": [
+          "placer gold",
+          "quartz",
+          "calcite (candidate)"
+        ],
+        "commonNames": [
+          "gold flake",
+          "milky quartz",
+          "white calcite (hypothesis)"
+        ],
+        "miloRecords5km": 71,
+        "miloTopCommodities": [
+          "stone, crushed (27)",
+          "metal (15; unspecified)",
+          "gold (13)"
+        ],
+        "note": "Gold district context well established, but this pin may fall in urban or park/restricted land; public access does not imply mineral collection rights.",
+        "accessStatus": "NOT VERIFIED",
+        "recordStatus": "COORDINATES FROM PRIOR ATLAS (NOT SURVEYED)",
+        "evidence_class": "earlier-AI-atlas waypoint; proximity context only"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.995,
+              42.515
+            ],
+            [
+              -122.975,
+              42.505
+            ],
+            [
+              -122.998,
+              42.462
+            ],
+            [
+              -123.025,
+              42.472
+            ],
+            [
+              -122.995,
+              42.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z1",
+        "name": "Sams Valley historic meteorite research area",
+        "centerRoadDistanceM": 286,
+        "centerNearestRoad": "Holcomb Springs Rd",
+        "species": [
+          "iron meteorite (IIIAB; historical find)",
+          "other iron fragments (reported in 1967)"
+        ],
+        "common": [
+          "iron meteorite",
+          "nickel-iron metal"
+        ],
+        "status": "HISTORICAL REGION / PROPOSED GEOMETRY",
+        "evidence": "DOGAMI 1967 documents multiple pieces and no measured flight trajectory. This polygon and north-apex prediction are NOT a calculated strewn field.",
+        "evidence_class": "schematic research hypothesis, not measured mineral boundary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -123.655,
+              42.248
+            ],
+            [
+              -123.735,
+              42.235
+            ],
+            [
+              -123.72,
+              42.175
+            ],
+            [
+              -123.645,
+              42.195
+            ],
+            [
+              -123.655,
+              42.248
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z2",
+        "name": "Josephine ophiolite / nickel-chromite regional association",
+        "centerRoadDistanceM": 250,
+        "centerNearestRoad": "unlabeled local road",
+        "species": [
+          "josephinite/awaruite",
+          "oregonite",
+          "chromite",
+          "magnetite",
+          "gold",
+          "hydrogrossular/californite (not confirmed for polygon)"
+        ],
+        "common": [
+          "nickel-iron pebbles",
+          "chrome ore",
+          "black sand",
+          "gold flake",
+          "green garnet / jade lookalike"
+        ],
+        "status": "REGIONAL GEOLOGY / SCHEMATIC POLYGON",
+        "evidence": "DOGAMI Bulletin 100 supports rare Ni-Fe alloy occurrences in short Josephine/Mendenhall Creek segments; entire polygon is not a deposit footprint.",
+        "evidence_class": "schematic research hypothesis, not measured mineral boundary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -123.38,
+              42.66
+            ],
+            [
+              -123.595,
+              42.652
+            ],
+            [
+              -123.605,
+              42.555
+            ],
+            [
+              -123.53,
+              42.58
+            ],
+            [
+              -123.38,
+              42.66
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z3",
+        "name": "Galice / Grave Creek historic gold and polymetallic belt",
+        "centerRoadDistanceM": 368,
+        "centerNearestRoad": "BLM Rd 35-7-11",
+        "species": [
+          "placer gold",
+          "vein gold",
+          "copper-bearing sulfides",
+          "barite",
+          "cinnabar (location-specific unverified)"
+        ],
+        "common": [
+          "gold flakes",
+          "milky quartz",
+          "fool's gold",
+          "red mercury ore (hypothesis)"
+        ],
+        "status": "REGIONAL MINING DISTRICT / SCHEMATIC POLYGON",
+        "evidence": "Regional gold and Almeda sulfide/barite documented; cinnabar and UV sphalerite at named riverbars unverified.",
+        "evidence_class": "schematic research hypothesis, not measured mineral boundary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -123.09,
+              42.485
+            ],
+            [
+              -123.04,
+              42.48
+            ],
+            [
+              -123.07,
+              42.395
+            ],
+            [
+              -123.125,
+              42.405
+            ],
+            [
+              -123.09,
+              42.485
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z4",
+        "name": "Gold Hill / Sardine Creek gold and possible skarn",
+        "centerRoadDistanceM": 157,
+        "centerNearestRoad": "Sardine Creek Rd",
+        "species": [
+          "placer/pocket gold",
+          "quartz",
+          "scheelite (not validated for zone)"
+        ],
+        "common": [
+          "gold",
+          "quartz vein",
+          "tungsten mineral (hypothesis)"
+        ],
+        "status": "REGIONAL GOLD / SKARN HYPOTHESIS",
+        "evidence": "DOGAMI MILO supports historic gold; scheelite and 254nm fluorescence require independently located specimens.",
+        "evidence_class": "schematic research hypothesis, not measured mineral boundary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -123.005,
+              42.21
+            ],
+            [
+              -123.01,
+              42.15
+            ],
+            [
+              -123.085,
+              42.115
+            ],
+            [
+              -123.075,
+              42.195
+            ],
+            [
+              -123.005,
+              42.21
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z5",
+        "name": "Sterling / Applegate older-gravel and manganese hypotheses",
+        "centerRoadDistanceM": 271,
+        "centerNearestRoad": "Eastside Rd",
+        "species": [
+          "placer gold",
+          "quartz",
+          "rhodonite (unverified)",
+          "calcite (unverified)"
+        ],
+        "common": [
+          "gold flakes",
+          "bench gravel",
+          "pink manganese stone (hypothesis)",
+          "white calcite"
+        ],
+        "status": "OLDER GRAVEL / MINERAL HYPOTHESES",
+        "evidence": "Historic hydraulic/placer gold, but exact Eocene age, pink rhodonite occurrence and fluorescent calcite are not established for geometry.",
+        "evidence_class": "schematic research hypothesis, not measured mineral boundary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -123.455,
+              42.468
+            ],
+            [
+              -123.41,
+              42.44
+            ],
+            [
+              -122.86,
+              42.42
+            ],
+            [
+              -122.88,
+              42.46
+            ],
+            [
+              -123.455,
+              42.468
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z6",
+        "name": "Rogue River / Agate Desert agate and river-gravel hypotheses",
+        "centerRoadDistanceM": 123,
+        "centerNearestRoad": "Tenney Dr",
+        "species": [
+          "chalcedony/agate",
+          "jasper",
+          "carnelian",
+          "magnetite (regional hypothesis)",
+          "green fluorescent chalcedony (UV unverified)"
+        ],
+        "common": [
+          "agate",
+          "red jasper",
+          "carnelian",
+          "black sand"
+        ],
+        "status": "RIVER-GRAVEL / GEM HYPOTHESES",
+        "evidence": "Aggregate and rock types may occur in region but neon-green UV activation is not verified at these coordinates.",
+        "evidence_class": "schematic research hypothesis, not measured mineral boundary"
+      }
+    }
+  ]
+}

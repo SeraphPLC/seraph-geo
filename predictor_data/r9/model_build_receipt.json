@@ -1,0 +1,58 @@
+{
+  "schema": "SERAPH_GEO_R9_MODEL_BUILD_RECEIPT",
+  "file": "predictor_data/r9/oregon_commodity_priority_r9.json",
+  "sha256": "f07421a077d3b1e4a7683cd1fc1b073e421ef0609f2e81529fa8cb185ac52482",
+  "bytes": 280519,
+  "historical_records": 24664,
+  "candidate_cells": 2817,
+  "vocab": 103,
+  "rankable": 57,
+  "example_gold": [
+    {
+      "lat": 44.75,
+      "lon": -122.05,
+      "score": 84,
+      "near_km": 6.1,
+      "nearby25": 543,
+      "regional60": 780,
+      "rock": "volcaniclastic rocks",
+      "geologic_age": "Oligocene/Miocene",
+      "rock_lift": 1.61,
+      "evidence": "moderate",
+      "nearest_source_id": "ID_05570",
+      "nearest_source_county": "Marion",
+      "screen_cell_deg": 0.1
+    },
+    {
+      "lat": 44.95,
+      "lon": -118.55,
+      "score": 84,
+      "near_km": 6.3,
+      "nearby25": 438,
+      "regional60": 1200,
+      "rock": "intrusive rocks",
+      "geologic_age": "Paleozoic/Mesozoic",
+      "rock_lift": 1.52,
+      "evidence": "moderate",
+      "nearest_source_id": "ID_15868",
+      "nearest_source_county": "Grant",
+      "screen_cell_deg": 0.1
+    },
+    {
+      "lat": 44.65,
+      "lon": -118.85,
+      "score": 84,
+      "near_km": 6.2,
+      "nearby25": 239,
+      "regional60": 1206,
+      "rock": "volcaniclastic rocks",
+      "geologic_age": "Eocene/Oligocene",
+      "rock_lift": 1.61,
+      "evidence": "moderate",
+      "nearest_source_id": "ID_03205",
+      "nearest_source_county": "Grant",
+      "screen_cell_deg": 0.1
+    }
+  ],
+  "no_calibrated_probability": true
+}

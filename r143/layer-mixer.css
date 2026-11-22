@@ -1,0 +1,65 @@
+/* R14.3 mobile-friendly additive multi-layer control surface. */
+#r143LayerMixer{color:#eaf5ef;background:linear-gradient(150deg,#173c36,#132a30);border:1px solid #6e9d8e;border-radius:15px;padding:13px 12px;margin:0 0 20px;box-shadow:0 4px 16px rgba(0,0,0,.23);max-width:100%;box-sizing:border-box}
+#r143LayerMixer .r143Title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+#r143LayerMixer .r143Title h3{font-size:1.03rem;line-height:1.25;margin:2px 0 4px;color:#ebffec}
+#r143LayerMixer .r143Count{font-size:.72rem;color:#bce7d3;background:#246154;padding:4px 7px;border-radius:10px;margin:2px 0}
+#r143LayerMixer .r143Intro{font-size:.82rem;line-height:1.42;margin:7px 0 12px;color:#d1e6dd}
+#r143LayerMixer .r143LayerGroup{border:1px solid rgba(179,228,213,.28);border-radius:10px;padding:8px;margin:0 0 11px;min-width:0;background:rgba(6,19,23,.17)}
+#r143LayerMixer .r143LayerGroup legend{font-size:.87rem;font-weight:750;padding:0 5px;color:#f7df95}
+#r143LayerMixer .r143Help{font-size:.71rem;line-height:1.42;margin:4px 0 7px;color:#c4d7d1}
+#r143LayerMixer .r143MixerRow{display:flex;align-items:flex-start;gap:9px;cursor:pointer;min-width:0;border-bottom:1px solid rgba(195,220,216,.12);padding:8px 3px 7px;margin:0}
+#r143LayerMixer .r143MixerRow:last-child{border-bottom:none}
+#r143LayerMixer .r143MixerRow input[type=checkbox]{width:19px;height:19px;flex:0 0 19px;margin:0;accent-color:#b3f0b5;cursor:pointer}
+#r143LayerMixer .r143MixerRow input:disabled{cursor:default;opacity:1;accent-color:#f1d36f}
+#r143LayerMixer .r143MixerRow span{display:flex;flex-direction:column;gap:3px;min-width:0}
+#r143LayerMixer .r143MixerRow strong{font-size:.81rem;font-weight:670;color:#f3fff5}
+#r143LayerMixer .r143MixerRow small{font-size:.69rem;line-height:1.32;color:#b9d0c9}
+#r143LayerMixer .r143MixerSelect{margin:5px 2px 10px;display:grid;gap:5px}
+#r143LayerMixer .r143MixerSelect label{font-size:.77rem;font-weight:660;color:#f3fff5}
+#r143LayerMixer select{width:100%;max-width:100%;color:#152b26;background:#e9f5eb;border-radius:8px;border:1px solid #93baa7;padding:8px;font-size:16px}
+#r143LayerMixer input[type=range]{width:100%;accent-color:#f1d36f}
+#r143LayerMixer .r143Readiness{font-size:.72rem;color:#a6e6d3;margin:9px 2px 5px}
+#r143LayerMixer .r143Progress{font-size:.74rem;color:#f4da93;margin:5px 2px 10px}
+#r143LayerMixer .r143Inspect{border-top:1px solid rgba(195,220,216,.21);padding-top:10px}
+#r143LayerMixer .r143Inspect button{font-size:.78rem;padding:8px 12px;border-radius:9px;max-width:100%}
+#mapTools .r143MapButton{font-size:.7rem;padding:4px;letter-spacing:-.02em;line-height:1.1;min-width:46px}
+.deskViewButtons .r143DesktopButton{border:1px solid #a0cbb8;border-radius:7px}
+@media(max-width:560px){#r143LayerMixer{padding:10px 9px;border-radius:11px}#r143LayerMixer .r143Title h3{font-size:.96rem}#r143LayerMixer .r143LayerGroup{padding:7px 6px}#r143LayerMixer .r143MixerRow{padding:9px 2px}}
+
+/* On a phone the inherited laptop workstation would occupy the entire display.
+ * Restore true field-map UI and the Layers button, keeping the desktop layout intact.
+ */
+@media(max-width:720px), (max-width:980px) and (max-height:500px){
+  #desktopWorkbench{display:none!important}
+  #map{left:0!important;right:0!important;width:100%!important}
+  #topbar{display:flex!important;left:0!important;right:0!important;z-index:26!important;padding:calc(var(--sat) + 7px) 10px 7px!important}
+  #topbar .brand strong{font-size:17px}
+  #topbar .brand small{display:none}
+  #topStatus{display:block!important;left:10px!important;max-width:calc(100vw - 94px)!important;top:calc(var(--sat) + 68px)!important}
+  #mapTools{right:9px!important;top:calc(var(--sat) + 70px)!important;z-index:27!important;gap:6px!important}
+  #mapTools .mapTool{min-width:44px!important;min-height:44px!important}
+  #bottomControls{display:flex!important;left:10px!important;right:10px!important;width:auto!important}
+  #footline{left:10px!important;right:10px!important;bottom:calc(var(--sab) + 27px)!important}
+  .attribution{left:8px!important;right:8px!important;max-width:none!important;bottom:calc(var(--sab) + 3px)!important}
+  #deskMatchCanvas,#deskSketchLayer{display:none!important}
+  .r5ExplorerPaths,.r5ExplorerPoints{left:0!important;right:0!important;width:100%!important}
+  .r5ExplorerCard{left:8px!important;right:8px!important;max-height:45vh!important;bottom:92px!important}
+  .drawer{width:min(100%,440px)!important}
+}
+/* Mobile touch collision correction. Source R13 floating widget/pill formerly
+ * intercepted the 46px Layers control despite a visually visible top bar.
+ * Keep real tap targets above floating notes, but below the open drawer. */
+@media(max-width:720px), (max-width:980px) and (max-height:500px){
+  #topbar{z-index:120!important}
+  #backdrop{z-index:145!important}
+  #drawer,#places{z-index:155!important}
+  #r13MapOnlyButton,#sg-build-pill{top:calc(var(--sat) + 118px)!important}
+}
+
+/* Always-visible, user-dismissable map privacy notice and research coverage caveat.
+ * OFF button avoids needing to open any side panel in the field. */
+#r143SafetyStrip{position:absolute;left:calc(var(--desk-width,340px) + 14px);right:84px;top:68px;z-index:28;display:flex;align-items:center;gap:8px;max-width:640px;min-width:0;padding:6px 8px;border:1px solid #b1a06b;border-radius:9px;background:rgba(20,41,42,.92);color:#fff2c5;box-shadow:0 3px 10px rgba(1,13,15,.2);box-sizing:border-box}
+#r143SafetyStrip .r143SafetyText{flex:1;min-width:0;font-size:10px;line-height:1.4;font-weight:630}
+#r143SafetyStrip #r143SafetyOff{flex:0 0 auto;padding:6px 8px;font-size:11px;font-weight:760;white-space:nowrap;min-height:32px;border-radius:6px;border:1px solid #ffc17f;background:#57362d;color:#fff}
+#r143SafetyStrip #r143SafetyOff[hidden]{display:none!important}
+@media(max-width:720px), (max-width:980px) and (max-height:500px){#r143SafetyStrip{left:9px!important;right:64px!important;top:calc(var(--sat) + 116px)!important;max-width:none!important;z-index:35!important;padding:5px 7px}#r143SafetyStrip .r143SafetyText{font-size:9.5px}#r143SafetyStrip #r143SafetyOff{min-height:44px;padding:7px}}

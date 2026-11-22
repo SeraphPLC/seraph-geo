@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102526">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Seraph Geo">
+  <meta name="description" content="Private-first Southwest Oregon geological field atlas with live GPS and zoomable maps.">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./r4-layer.css">
+  <link rel="stylesheet" href="./r5-mineral-evidence.css">
+  <link rel="stylesheet" href="./r5-mineral-filter.css">
+  <link rel="stylesheet" href="./r5-crystal-stream.css">
+  <link rel="stylesheet" href="./r5-directed-upstream.css">
+  <link rel="stylesheet" href="./r5-explorer.css">
+  <title>Seraph Geo — Field Atlas</title>
+<style id="seraph-geo-public-preview-style">
+#seraphPublicPreview{position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:min(480px,calc(100vw - 16px));box-sizing:border-box;padding:8px 11px;border:1px solid #c7a55a;border-radius:9px;background:rgba(18,30,38,.94);color:#fff;font:600 12px/1.36 system-ui,-apple-system,sans-serif;box-shadow:0 2px 14px #0009;pointer-events:none}
+#seraphPublicPreview span{color:#f5dc91}
+@media (max-width:600px){#seraphPublicPreview{font-size:10px;padding:5px 7px;left:4px;bottom:4px;max-width:calc(100vw - 8px)}}
+</style>
+</head>
+<body>
+  <div id="seraphPublicPreview" role="note" aria-label="Research preview and field safety warning"><span>PUBLIC RESEARCH PREVIEW</span> — Map data and claims may be outdated or incomplete. No property, mineral, access, road or GPS certification. Verify official sources before field decisions.</div>
+  <main id="app">
+    <canvas id="map" aria-label="Interactive Southwest Oregon mineral map, draggable and pinch-zoomable" role="img"></canvas>
+    <div id="topbar">
+      <div class="brand"><span class="mark" aria-hidden="true">S</span><div><strong>Seraph Geo</strong><small>Southwest Oregon · Field atlas</small></div></div>
+      <button id="layersBtn" class="topButton" type="button" aria-haspopup="dialog" aria-controls="drawer">Layers <span aria-hidden="true">☷</span></button>
+    </div>
+    <div id="topStatus" class="status" role="status" aria-live="polite">Field map ready · GPS off</div>
+    <div id="mapTools" aria-label="Map controls">
+      <button id="zoomIn" class="mapTool" type="button" aria-label="Zoom in">+</button>
+      <button id="zoomOut" class="mapTool" type="button" aria-label="Zoom out">−</button>
+      <button id="homeBtn" class="mapTool smallTool" type="button" aria-label="Return to home base" title="Home base">⌂</button>
+    </div>
+    <div id="bottomControls">
+      <button id="gpsBtn" class="major primary" type="button" aria-pressed="false"><span aria-hidden="true">◎</span><span id="gpsLabel">Find me</span></button>
+      <button id="placesBtn" class="major" type="button">Sites <span id="placesCount">17</span></button>
+      <button id="markBtn" class="major" type="button">Mark spot</button>
+    </div>
+    <div id="footline"><span id="coords" aria-live="off">Drag to explore · pinch to zoom</span><span id="scale">—</span></div>
+    <div class="attribution">Land context © <a href="https://www.blm.gov/services/geospatial/GISData" target="_blank" rel="noopener noreferrer">BLM</a> · Imagery © <a href="https://www.oregon.gov/dogami/lidar/pages/index.aspx" target="_blank" rel="noopener noreferrer">DOGAMI</a> · Tiles © <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener noreferrer">USGS</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OSM</a> · <span>Research map, not an access permit · offline shaded relief USGS 3DEP pilot</span></div>
+    <section id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="sheethead"><div><h2 id="drawerTitle">Map layers</h2><p>Keep the field map simple</p></div><button type="button" id="closeDrawer" class="close" aria-label="Close menu">×</button></div>
+      <div class="panelContent">
+        <label class="fieldLabel" for="baseSelect">Basemap</label>
+        <select id="baseSelect"><option value="topo">USGS topographic (online opt-in)</option><option value="street">OpenStreetMap streets (online opt-in)</option><option value="aerial">USGS aerial imagery (online opt-in)</option></select>
+        <label class="fieldLabel" for="r19LidarMode">Oregon high-resolution lidar (online / consent only)</label>
+        <select id="r19LidarMode"><option value="none">Off</option><option value="bare-earth">Bare-earth lidar hillshade (see ground under trees)</option><option value="canopy">Canopy-height lidar hillshade</option><option value="slope-detail">Lidar bare-earth steepness shading</option></select>
+        <p id="r19LidarStatus" class="subtle">DOGAMI imagery online only. Source coverage, dates, resolution and route safety vary. Not cached offline.</p>
+        <label class="fieldLabel" for="r19TerrainMode">Offline 3DEP terrain</label>
+        <select id="r19TerrainMode"><option value="hillshade">Full-county hillshade</option><option value="slope">Steepness screening (yellow / orange / red)</option><option value="none">Off</option></select>
+        <p id="r19TerrainStatus" class="subtle" role="status">Verifying 30m-class USGS 3DEP countywide offline terrain pack. Not trail-grade or navigation certified.</p>
+        <label class="switchrow"><input id="r19SMAToggle" type="checkbox"><span>BLM surface management overview (regional only, not property ownership)</span></label>
+        <p id="r19SMAStatus" class="subtle">Administrative agency outlines may be outdated or generalized; blank land means UNKNOWN, not private. Never infer access permission.</p>
+        <label class="switchrow"><input id="r19RoadToggle" type="checkbox" checked><span>Official USFS MVUM designated road segments</span></label>
+        <label class="switchrow"><input id="r19TrailToggle" type="checkbox" checked><span>Official National Forest System trail segments</span></label>
+        <p id="r19AccessStatus" class="subtle" role="status">Verifying USFS access inventory. Routes are not a legal-access, seasonal-opening, closure or passability guarantee.</p>
+        <p class="subtle">For a historical mineral point, the site details show straight-line distance to the nearest catalogued Forest Service road and trail—not a verified route or access permission. Keep the land-management and building overlays visible when checking obstructions.</p>
+        <label class="switchrow"><input id="grayToggle" type="checkbox" checked><span>Grayscale map</span></label>
+        <label class="switchrow"><input id="reliefToggle" type="checkbox" checked><span>Legacy USGS shaded relief fallback (one-degree pilot)</span></label>
+        <p id="reliefStatus" class="subtle" role="status">Verifying bundled USGS 3DEP relief. Coverage approximately 42–43°N, 124–123°W only; not a full regional terrain map.</p>
+        <label class="switchrow"><input id="stopsToggle" type="checkbox" checked><span>17 research sites</span></label>
+        <label class="switchrow"><input id="zonesToggle" type="checkbox"><span>6 illustrative mineral zones</span></label>
+        <label class="switchrow"><input id="geologyToggle" type="checkbox" checked><span>Mapped rock units · DOGAMI OGDC-8 (both counties)</span></label>
+        <label class="switchrow"><input id="contactsToggle" type="checkbox" checked><span>Geologic contacts and faults · DOGAMI OGDC-8</span></label>
+        <label class="switchrow"><input id="buildingsToggle" type="checkbox" checked><span>Historical building outlines · DOGAMI SBFO-1.1 (zoom 15+)</span></label>
+        <p id="buildingStatus" class="subtle">Loading source-backed historic building footprint index. Outlines may be outdated; absence of an outline does not mean no structure.</p>
+        <p id="geologyStatus" class="subtle">Loading mapped geology for Josephine and Jackson counties. Source map scale and location accuracy vary.</p>
+        <p class="subtle">Geology key: green serpentinite/ultramafic; blue-gray mafic; tan sediments; purple metamorphic; orange felsic; dark red fault traces. Unit colors are interpretive display categories, not an assay or land-access determination.</p>
+        <label class="switchrow"><input id="miloToggle" type="checkbox"><span>DOGAMI MILO-4: 3,131 records (offline)</span></label>
+        <p id="miloStatus" class="subtle">Official archive stored in app. Toggle to show grouped historical occurrences; no collecting rights.</p>
+        <div class="sheetActions"><button type="button" id="regionBtn" class="secondary">Show all field sites</button><button type="button" id="stopGpsBtn" class="secondary">Stop GPS</button></div>
+        <h3>Field tools</h3>
+        <div class="sheetActions"><button type="button" id="setHomeBtn" class="secondary">Set home from GPS</button><button type="button" id="resetHomeBtn" class="secondary">Reset home</button></div>
+        <div class="sheetActions"><button type="button" id="copyGpsBtn" class="secondary">Copy GPS coordinates</button><button type="button" id="exportSpotsBtn" class="secondary">Export spots (GPX)</button></div>
+        <h3>Saved on this phone</h3><p id="savedCount" class="subtle">0 marked spots</p><button type="button" id="clearSavedBtn" class="secondary danger">Clear saved spots</button>
+        <h3>Field essentials</h3>
+        <p class="subtle">Locations are research references, not surveyed collecting sites. Verify property, claims, restrictions, weather and road access before traveling. Keep an offline map backup. GPS can be inaccurate in canyons and under trees.</p>
+        <p class="subtle">Home base: starts at central Grants Pass unless you load your personal private preset. Set a precise home base from GPS on the phone itself; it is stored only in browser storage.
+        </p><p class="subtle">Privacy: GPS stays in the browser; this app has no account, analytics or location-upload API. External tile imagery is OFF until you opt in for this session; closing/reopening resets that permission. If you turn it on, tile providers can infer the viewed area and may receive location-related browsing information. DOGAMI receives map-view bounds only when you enable its layer. Saved marks remain on this device.</p>
+        <p class="subtle">Offline: the app interface and 23 atlas features are saved after first online visit. A small SHA-verified OSM regional road/river overview is included; the separate 63 MiB detailed OSM region pack is optional. R19 supplies a countywide 30m-class offline 3DEP pack; legacy relief remains a one-degree fallback; iOS may evict storage. Aerial imagery currently requires explicit per-session online map consent and is not a complete offline aerial pack. Image capture dates vary; a visible track does not establish a public trail, passable route, wildlife usage, or lawful access.</p>
+        <div class="sheetActions"><button type="button" id="sourceBtn" class="secondary">Sources and evidence</button><button type="button" id="installBtn" class="secondary">Install instructions</button></div>
+        <p class="version">Seraph Geo R19 isolated county terrain + USFS route research candidate · Not released or iPhone accepted</p>
+      </div>
+    </section>
+    <section id="places" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="placesTitle">
+      <div class="sheethead"><div><h2 id="placesTitle">Field sites</h2><p>Historical research waypoints</p></div><button type="button" id="closePlaces" class="close" aria-label="Close sites">×</button></div>
+      <div class="panelContent">
+        <label class="fieldLabel" for="siteSearch">Find a mineral or place</label>
+        <input id="siteSearch" type="search" autocomplete="off" placeholder="Gold, josephinite, Galice…" spellcheck="false">
+        <p class="subtle">Source-backed regional context ≠ verified specimen at the pin.</p>
+        <div id="siteList" class="siteList"></div>
+      </div>
+    </section>
+    <section id="detail" class="detail hidden" role="dialog" aria-modal="false" aria-labelledby="detailTitle">
+      <div class="sheethead"><h2 id="detailTitle">Site</h2><button id="closeDetail" class="close" type="button" aria-label="Close site details">×</button></div>
+      <div id="detailBody"></div>
+    </section>
+    <div id="backdrop" class="backdrop hidden"></div>
+    <div id="toast" class="toast hidden" role="alert"></div>
+  </main>
+  <script src="./r5-mineral-filter.js" defer></script>
+  <script src="./r19-terrain.js" defer></script>
+  <script src="./r19-lidar.js" defer></script>
+  <script src="./r19-sma.js" defer></script>
+  <script src="./r19-access.js" defer></script>
+  <script src="./r19-proximity.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./r4-layer.js" defer></script>
+  <script src="./r5-offline-roads.js" defer></script>
+  <script src="./r5-offline-pack.js" defer></script>
+  <script src="./r5-mineral-evidence.js" defer></script>
+  <script src="./r5-crystal-stream.js" defer></script>
+  <script src="./r5-upstream-core.js" defer></script>
+  <script src="./r5-directed-upstream.js" defer></script>
+  <script src="./r5-explorer-core.js" defer></script>
+  <script src="./r5-explorer.js" defer></script>
+</body>
+</html>

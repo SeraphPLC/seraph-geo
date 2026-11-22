@@ -1,0 +1,103 @@
+/* R14.3.1 isolated candidate: layout rails preserve source map and claim cautions. */
+body{--sg-right-space:309px}
+body.sgRightCollapsed{--sg-right-space:76px}
+body.sgNoRightDock,body.r13MapOnly{--sg-right-space:12px}
+body.sgLeftCollapsed{--desk-width:54px}
+#sgLeftToggle{margin-left:auto;flex:0 0 38px;min-width:38px;min-height:38px;
+ border:1px solid #79a9cd;border-radius:9px;background:#174d73;color:#edf7ff;
+ font:800 26px/1 system-ui;cursor:pointer}
+body.sgLeftCollapsed #desktopWorkbench{width:54px!important;min-width:54px;box-sizing:border-box}
+body.sgLeftCollapsed #desktopWorkbench .deskHeader{padding:11px 7px;justify-content:center;min-height:59px}
+body.sgLeftCollapsed #desktopWorkbench .deskHeader>:not(#sgLeftToggle),
+body.sgLeftCollapsed #desktopWorkbench>.deskViewStrip,
+body.sgLeftCollapsed #desktopWorkbench>.deskTabs,
+body.sgLeftCollapsed #desktopWorkbench>.deskScroll,
+body.sgLeftCollapsed #desktopWorkbench>#deskFooter{display:none!important}
+body.sgLeftCollapsed #sgLeftToggle{margin:0;flex:0 0 39px}
+#sgLeftToggle:focus-visible,#sgPanelRestoreBar button:focus-visible,
+#sgSafetyFold:focus-visible,.sgPanelMinimize:focus-visible{outline:3px solid #b6d9fc;outline-offset:2px}
+#sgMineralDock.sgDockCollapsed{width:53px!important;min-width:53px}
+#sgMineralDock.sgDockCollapsed .sgDockTitle{display:none!important}
+#sgMineralDock.sgDockCollapsed .sgDockHead{padding:7px;justify-content:center}
+#sgMineralDock.sgDockCollapsed .sgDockFold{min-height:39px;min-width:38px;padding:4px;font-size:13px}
+#sgMineralDock{max-height:calc(100dvh - 95px);max-width:calc(100vw - var(--desk-width,354px) - 24px)}
+#sgDockContents{max-height:calc(100dvh - 158px)!important}
+#sgMineralDock .sgDockItem[data-saved=true]{border-left:2px dotted #8ca7b6}
+/* All map navigation shifts with dock state; optional panes cannot claim the same space. */
+#mapTools,#deskQuickPlan{right:calc(var(--sg-right-space) + 5px)!important}
+#r143SafetyStrip{left:calc(var(--desk-width,354px) + 14px)!important;
+ right:calc(var(--sg-right-space) + 67px)!important;top:130px!important;
+ width:auto!important;max-width:none!important;min-width:0!important}
+/* Collapse the disclosure to a small, visible restore control on view choice.
+ * The warning is not destroyed; expanding restores the full current message.
+ */
+#r143SafetyStrip.sgSafetyCompact{
+ left:calc(var(--desk-width,354px) + 14px)!important;
+ right:auto!important;top:130px!important;min-width:0!important;
+ width:max-content!important;max-width:calc(100vw - var(--desk-width,354px) - 90px)!important;
+ padding:4px!important;min-height:0!important;gap:0!important
+}
+#r143SafetyStrip.sgSafetyCompact .r143SafetyText,
+#r143SafetyStrip.sgSafetyCompact #r143SafetyOff{display:none!important}
+#sgSafetyFold{border:1px solid #baa57d;background:#423930;color:#ffe6c0;
+ border-radius:6px;min-height:32px;padding:4px 9px;font:750 11px system-ui;cursor:pointer}
+#r143SafetyStrip.sgSafetyCompact #sgSafetyFold{min-height:30px;white-space:nowrap}
+#deskCompare{right:calc(var(--sg-right-space) + 10px)!important;
+ width:min(450px,calc(100vw - var(--desk-width,354px) - var(--sg-right-space) - 32px))!important;
+ max-width:calc(100vw - var(--desk-width,354px) - var(--sg-right-space) - 32px)}
+#deskLegendDock{max-width:calc(100vw - var(--desk-width,354px) - var(--sg-right-space) - 33px)!important}
+.r13RestoreDock.visible{right:calc(var(--sg-right-space) + 14px)!important}
+#detail{right:calc(var(--sg-right-space) + 8px)!important;
+ width:min(440px,calc(100vw - var(--desk-width,354px) - var(--sg-right-space) - 22px))!important;
+ max-width:calc(100vw - var(--desk-width,354px) - var(--sg-right-space) - 22px)}
+#detail.sgPanelSuspended{display:none!important}
+.sgPanelMinimize{background:#21496a;color:#fff;border:1px solid #86b2da;border-radius:7px;
+ font-size:20px;line-height:1;min-height:34px;min-width:34px;cursor:pointer;margin-left:auto}
+.sgPanelRestoreBar{position:absolute;z-index:92;
+ left:calc(var(--desk-width,354px) + 15px);bottom:113px;display:flex;gap:7px}
+.sgPanelRestoreBar button[hidden]{display:none!important}
+.sgPanelRestore{padding:9px 11px;background:#12395b;border:1px solid #85badb;color:#fff;
+ border-radius:9px;cursor:pointer;box-shadow:0 6px 18px #081b32a3}
+.sg142QuickGrid button[data-active=partial]{background:#a6c8e5;color:#11304c;border-color:#fff9b2}
+.sg142QuickGrid button[data-active=unknown]{background:#516078;color:#fff}
+body.r13MapOnly #sgMineralDock{display:none!important}
+body.r13MapOnly #r143SafetyStrip{left:12px!important;right:78px!important}
+@media(max-width:1100px){body{--sg-right-space:264px}
+ body.sgRightCollapsed{--sg-right-space:76px}
+ #r143SafetyStrip{top:136px!important}}
+@media(max-width:900px){body:not(.sgLeftCollapsed){--desk-width:292px}
+ #r143SafetyStrip{top:141px!important}}
+@media(max-width:720px), (max-width:980px) and (max-height:500px){
+ #sgMineralDock{display:none!important}
+ #mapTools{right:9px!important}
+ #deskQuickPlan{right:9px!important}
+ #r143SafetyStrip{left:9px!important;right:64px!important;top:calc(var(--sat,0px) + 116px)!important}
+ #detail{right:9px!important;left:9px!important;width:auto!important;max-width:none!important}
+ #deskCompare{right:9px!important;width:min(90vw,400px)!important;max-width:90vw!important}
+ .sgPanelRestoreBar{left:9px;bottom:110px}
+}
+/* Compact warning launcher must remain in view when map-only or mobile. */
+body.r13MapOnly #r143SafetyStrip.sgSafetyCompact{left:12px!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 80px)!important}
+@media(max-width:720px),(max-width:980px) and (max-height:500px){
+ #r143SafetyStrip.sgSafetyCompact{left:9px!important;right:auto!important;top:calc(var(--sat,0px) + 116px)!important;
+  max-width:calc(100vw - 75px)!important}
+}
+
+/* R14.3.1 rev04 visual QA correction: compact notices previously obscured
+   Research spots / Details under the top map rail. Park them in the quiet
+   lower-left map margin, above (not on) the separate Map key and actions. */
+#r143SafetyStrip.sgSafetyCompact{
+ top:auto!important;bottom:calc(var(--sab,0px) + 164px)!important;
+}
+body.r13MapOnly #r143SafetyStrip.sgSafetyCompact{
+ top:auto!important;bottom:calc(var(--sab,0px) + 164px)!important;
+}
+@media(max-width:720px),(max-width:980px) and (max-height:500px){
+ #r143SafetyStrip.sgSafetyCompact{
+  top:auto!important;bottom:calc(var(--sab,0px) + 275px)!important;
+  left:10px!important;right:auto!important;
+ }
+ body.r13MapOnly #r143SafetyStrip.sgSafetyCompact{
+  top:auto!important;bottom:calc(var(--sab,0px) + 275px)!important;
+ }
+}

@@ -1,0 +1,1951 @@
+{
+  "schema": "SERAPH_GEO_R143_BLM_OR_NHD_HYDRO_FLOW_OFFLINE_R0",
+  "source": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_OR_Hydrography_Flowline_Arc_Hub/FeatureServer/1",
+  "source_organization": "BLM Oregon/Washington, NHD HR hydrography with BLM event attributes",
+  "source_last_edit_utc": "2026-11-16T20:11:55Z",
+  "acquired_utc": "2026-11-18T04:24:10Z",
+  "license": "Public domain U.S. federal GIS context; retain attribution",
+  "county_source": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip",
+  "county_source_sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763",
+  "county_fips": [
+    "41029",
+    "41033"
+  ],
+  "bbox": [
+    -124.05,
+    41.99,
+    -122.27,
+    43.01
+  ],
+  "source_bbox_feature_count": 213565,
+  "all_ids_unique": true,
+  "clipped_category_counts": {
+    "Not Applicable": 725,
+    "Intermittent": 73289,
+    "Perennial": 44182,
+    "Ephemeral": 21710,
+    "Unknown": 41
+  },
+  "tile_count": 158,
+  "tile_total_bytes": 397847797,
+  "tiles": [
+    {
+      "path": "data/r143/hydrography/tile_00_00_1.geojson",
+      "bbox": [
+        -123.925,
+        41.99,
+        -123.8,
+        42.115
+      ],
+      "bytes": 72723,
+      "sha256": "abdcb67abd193e9237ff0dffa502a77db30eecb8c89969d658352682354c60bb",
+      "count": 124
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_00_3.geojson",
+      "bbox": [
+        -123.925,
+        42.115,
+        -123.8,
+        42.24
+      ],
+      "bytes": 50873,
+      "sha256": "9026e0942674240b96a4e5ae53cbd60c0902907f691cd6acb300f3b161d1268b",
+      "count": 160
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_01_0.geojson",
+      "bbox": [
+        -123.8,
+        41.99,
+        -123.675,
+        42.115
+      ],
+      "bytes": 847691,
+      "sha256": "61176ed5fdf030a76f00df6ac4610258c56abda8297d1119d3be0158fead94ca",
+      "count": 1432
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_01_1.geojson",
+      "bbox": [
+        -123.675,
+        41.99,
+        -123.55,
+        42.115
+      ],
+      "bytes": 1665893,
+      "sha256": "a3946fc253ab727d7352e01303b7a2a4f0ac712e1e148c2705c301c01693f9b1",
+      "count": 1506
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_01_2.geojson",
+      "bbox": [
+        -123.8,
+        42.115,
+        -123.675,
+        42.24
+      ],
+      "bytes": 619506,
+      "sha256": "90f7c36fbfd9ad9b0fe6bdf149095824ffd2f28e2f6bd67470e723cf06175bcc",
+      "count": 1072
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_01_3.geojson",
+      "bbox": [
+        -123.675,
+        42.115,
+        -123.55,
+        42.24
+      ],
+      "bytes": 3485527,
+      "sha256": "89cb5c08ad2d75bf0670fc847ef8eb9c7f32f8c1a2e69affe4936bc8d23122ca",
+      "count": 2448
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_0.geojson",
+      "bbox": [
+        -123.55,
+        41.99,
+        -123.425,
+        42.115
+      ],
+      "bytes": 3618026,
+      "sha256": "4f2d7270eb6cd95759920357a8af3ccfafcb1df8fcf9b229df576f443d6be6f2",
+      "count": 1440
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_1.geojson",
+      "bbox": [
+        -123.425,
+        41.99,
+        -123.3,
+        42.115
+      ],
+      "bytes": 1580190,
+      "sha256": "1bf5b6caef0d96f1af539c957c58840f4c15f5929e88f5475a07f4931a76758e",
+      "count": 763
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_2.geojson",
+      "bbox": [
+        -123.55,
+        42.115,
+        -123.425,
+        42.24
+      ],
+      "bytes": 5092537,
+      "sha256": "9e23118eae79c6bf8100979bf5c55ebe8e69af75c0efe30f193499a26251f4af",
+      "count": 1632
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_3_0.geojson",
+      "bbox": [
+        -123.425,
+        42.115,
+        -123.3625,
+        42.1775
+      ],
+      "bytes": 1535886,
+      "sha256": "a17462cbf30e5dacd9f6c094847ac7bdb745b4af66ce7add307dcc1750d7a30d",
+      "count": 263
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_3_1.geojson",
+      "bbox": [
+        -123.3625,
+        42.115,
+        -123.3,
+        42.1775
+      ],
+      "bytes": 2155363,
+      "sha256": "07087196ad2cf10ec5ac9d09d1328e3e641ec6be143fbd862f7cb2a6a8c330d2",
+      "count": 471
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_3_2.geojson",
+      "bbox": [
+        -123.425,
+        42.1775,
+        -123.3625,
+        42.24
+      ],
+      "bytes": 1732151,
+      "sha256": "12509ebd1f034ebba4d90806fd7826eab6976439c7b38b2bef808a25f5bc72a6",
+      "count": 369
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_02_3_3.geojson",
+      "bbox": [
+        -123.3625,
+        42.1775,
+        -123.3,
+        42.24
+      ],
+      "bytes": 4059269,
+      "sha256": "d42677baf517b4d9bca1c8b9d7bc67a40b9a73abf721d15b8cdbeba26d37cb84",
+      "count": 862
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_0.geojson",
+      "bbox": [
+        -123.3,
+        41.99,
+        -123.175,
+        42.115
+      ],
+      "bytes": 344672,
+      "sha256": "a479aeb84f99be492d61531f1a384610c5a60857ca8ad784a40b11bc6dccc4d7",
+      "count": 416
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_1.geojson",
+      "bbox": [
+        -123.175,
+        41.99,
+        -123.05,
+        42.115
+      ],
+      "bytes": 317866,
+      "sha256": "42ce064826f3f58654b580aa855aefaabedb8586816619d32d8b891e50f61d00",
+      "count": 722
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_2_0.geojson",
+      "bbox": [
+        -123.3,
+        42.115,
+        -123.2375,
+        42.1775
+      ],
+      "bytes": 4243969,
+      "sha256": "498a1c2b890bef261f064964431cd1ddf53b9e349fa2ef0afd20ec714d986ef6",
+      "count": 1129
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_2_1.geojson",
+      "bbox": [
+        -123.2375,
+        42.115,
+        -123.175,
+        42.1775
+      ],
+      "bytes": 1570345,
+      "sha256": "e320f5eeff506604dc473dc41b06325950326249c95b5d7b91636561b89cb08a",
+      "count": 336
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_2_2.geojson",
+      "bbox": [
+        -123.3,
+        42.1775,
+        -123.2375,
+        42.24
+      ],
+      "bytes": 4429483,
+      "sha256": "7f8df73be14708cdb97c9a1fe0d73a724fe1254764c4f93d841d045461ca8890",
+      "count": 995
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_2_3.geojson",
+      "bbox": [
+        -123.2375,
+        42.1775,
+        -123.175,
+        42.24
+      ],
+      "bytes": 2463874,
+      "sha256": "4bd91ceea72764ec5de477e884532a1ae57ccd00bc7efa6d39d03b93da55ef64",
+      "count": 568
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_03_3.geojson",
+      "bbox": [
+        -123.175,
+        42.115,
+        -123.05,
+        42.24
+      ],
+      "bytes": 4886079,
+      "sha256": "8beb85585b2364b9d3251cd025e6c2d08226cdfb6035aaea2e13dac0f0be77c8",
+      "count": 1236
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_04_0.geojson",
+      "bbox": [
+        -123.05,
+        41.99,
+        -122.925,
+        42.115
+      ],
+      "bytes": 607765,
+      "sha256": "78fff8080fa07ec0948d9ad8d9a8b0eeb9a2bc85aa19ce191eb2c0e2a97e5268",
+      "count": 1495
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_04_1.geojson",
+      "bbox": [
+        -122.925,
+        41.99,
+        -122.8,
+        42.115
+      ],
+      "bytes": 396451,
+      "sha256": "c93940b0952657f70b3007855fa661d18287b4516aa6bdfb8324d4600f6623d1",
+      "count": 678
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_04_2.geojson",
+      "bbox": [
+        -123.05,
+        42.115,
+        -122.925,
+        42.24
+      ],
+      "bytes": 5861401,
+      "sha256": "4232adb0077639dbc62fbd2df29189228c4452fbf8b989a879093401c664be75",
+      "count": 2193
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_04_3.geojson",
+      "bbox": [
+        -122.925,
+        42.115,
+        -122.8,
+        42.24
+      ],
+      "bytes": 3375492,
+      "sha256": "ae4c3aedbb36336c96c20188ba75f76bc50100ae09e67291ca145699f5836815",
+      "count": 3010
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_0.geojson",
+      "bbox": [
+        -122.8,
+        41.99,
+        -122.675,
+        42.115
+      ],
+      "bytes": 3289295,
+      "sha256": "dc33213a33658225a84a33ca6734c215c4af3ba7d59c4e291aa25e7702971c32",
+      "count": 1230
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_1.geojson",
+      "bbox": [
+        -122.675,
+        41.99,
+        -122.55,
+        42.115
+      ],
+      "bytes": 4266857,
+      "sha256": "c9894fd527fbf927fe0519680eba633ec6adef5c04c01b3efc43e2316c7143e2",
+      "count": 1881
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_2_0.geojson",
+      "bbox": [
+        -122.8,
+        42.115,
+        -122.7375,
+        42.1775
+      ],
+      "bytes": 3487473,
+      "sha256": "63b4de74ce01074c5a5b238bdcae8665d9a4e164efa02d2192825161b8b202d5",
+      "count": 391
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_2_1.geojson",
+      "bbox": [
+        -122.7375,
+        42.115,
+        -122.675,
+        42.1775
+      ],
+      "bytes": 4381713,
+      "sha256": "d48e9dcb8e0f2454dc400e7964396ca3fb20639da18efb76fe4f215696665fa8",
+      "count": 731
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_2_2.geojson",
+      "bbox": [
+        -122.8,
+        42.1775,
+        -122.7375,
+        42.24
+      ],
+      "bytes": 2018945,
+      "sha256": "01494d8fd537d49c64a1408f7d77d29995a43c48af7504e09a3ff746a748e3c7",
+      "count": 676
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_2_3.geojson",
+      "bbox": [
+        -122.7375,
+        42.1775,
+        -122.675,
+        42.24
+      ],
+      "bytes": 733425,
+      "sha256": "899ceaf7ac7c993bd6c827d4b88480c3830bdbaf63ce5bc9d3451cccb3ec6ca2",
+      "count": 297
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_3_0.geojson",
+      "bbox": [
+        -122.675,
+        42.115,
+        -122.6125,
+        42.1775
+      ],
+      "bytes": 4544015,
+      "sha256": "9e2e29807098a4f2aee3e3f6753d76276cc1109a5d6f0a2b588c2bf87ca66e28",
+      "count": 547
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_3_1.geojson",
+      "bbox": [
+        -122.6125,
+        42.115,
+        -122.55,
+        42.1775
+      ],
+      "bytes": 2009321,
+      "sha256": "3c7b3fc7e9a7b9dfca2ddb2b0206ba10694393de5fa16672c6b57b9b5a842d20",
+      "count": 380
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_3_2.geojson",
+      "bbox": [
+        -122.675,
+        42.1775,
+        -122.6125,
+        42.24
+      ],
+      "bytes": 1055781,
+      "sha256": "c103c5e6db9b69ca0ad7eafb610a44b5756baf5853b97b738c3c5bc253d1176e",
+      "count": 222
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_05_3_3.geojson",
+      "bbox": [
+        -122.6125,
+        42.1775,
+        -122.55,
+        42.24
+      ],
+      "bytes": 1723151,
+      "sha256": "45c5368560c8efadb69c299d5ea1af58f0ed10f1077f8dcef5459e93228307fb",
+      "count": 231
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_06_0.geojson",
+      "bbox": [
+        -122.55,
+        41.99,
+        -122.425,
+        42.115
+      ],
+      "bytes": 3102321,
+      "sha256": "2a06b16d28884276523d48c052b82aea5667bbd3c888fa7052b44eafe7a9800d",
+      "count": 1807
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_06_1.geojson",
+      "bbox": [
+        -122.425,
+        41.99,
+        -122.3,
+        42.115
+      ],
+      "bytes": 2295698,
+      "sha256": "f14e0a656ee8345a7191e13f4bb539f86f8606cb86dffcb7d21af57dcca4fa83",
+      "count": 491
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_06_2.geojson",
+      "bbox": [
+        -122.55,
+        42.115,
+        -122.425,
+        42.24
+      ],
+      "bytes": 5097410,
+      "sha256": "117cb625d86fd8c6186c5ed25ad7975ec87d608089f3a8b15d54def43bf37fe3",
+      "count": 844
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_06_3.geojson",
+      "bbox": [
+        -122.425,
+        42.115,
+        -122.3,
+        42.24
+      ],
+      "bytes": 3997722,
+      "sha256": "d7215249fe5fbc77600179873e56fbb997e0406ef5a798614327680dfda0417f",
+      "count": 665
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_07_0.geojson",
+      "bbox": [
+        -122.3,
+        41.99,
+        -122.285,
+        42.115
+      ],
+      "bytes": 19704,
+      "sha256": "663fc2431bb5245d5dbb383578160b706dcd00b36177b0ea1155132ea099e42f",
+      "count": 39
+    },
+    {
+      "path": "data/r143/hydrography/tile_00_07_2.geojson",
+      "bbox": [
+        -122.3,
+        42.115,
+        -122.285,
+        42.24
+      ],
+      "bytes": 542592,
+      "sha256": "90e2256f4901563e0d46ce43e7acb2d98c27f4a4655aef55437b19a7047e1920",
+      "count": 45
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_00_0.geojson",
+      "bbox": [
+        -124.05,
+        42.24,
+        -123.925,
+        42.365
+      ],
+      "bytes": 22872,
+      "sha256": "856d918277bb0558aef8d9d058c4afc914bbec4d7e0328f6499a2043da11aea2",
+      "count": 44
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_00_1.geojson",
+      "bbox": [
+        -123.925,
+        42.24,
+        -123.8,
+        42.365
+      ],
+      "bytes": 174823,
+      "sha256": "54572f962d633c8547f724e44a1d80d61bf7f7f77d951a3d37340b5cdb81e82f",
+      "count": 328
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_00_2.geojson",
+      "bbox": [
+        -124.05,
+        42.365,
+        -123.925,
+        42.49
+      ],
+      "bytes": 447900,
+      "sha256": "81e2b272125e9404dc28a535739adba50f68e78262fc318b259c044b94251a65",
+      "count": 786
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_00_3.geojson",
+      "bbox": [
+        -123.925,
+        42.365,
+        -123.8,
+        42.49
+      ],
+      "bytes": 522480,
+      "sha256": "fe3dc7628c7738df78a937a58c4d767bf4a6b052c70e17b917f4aed9d80af351",
+      "count": 981
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_01_0.geojson",
+      "bbox": [
+        -123.8,
+        42.24,
+        -123.675,
+        42.365
+      ],
+      "bytes": 400372,
+      "sha256": "c11be1697fec8d864edb99ddc5b48c98cf5376be7525e9780b8650df65a635be",
+      "count": 848
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_01_1.geojson",
+      "bbox": [
+        -123.675,
+        42.24,
+        -123.55,
+        42.365
+      ],
+      "bytes": 3802280,
+      "sha256": "ba259239eed7a7ee79df56e74da7d13c0b9287ac11f11edc6214d4910f350263",
+      "count": 2374
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_01_2.geojson",
+      "bbox": [
+        -123.8,
+        42.365,
+        -123.675,
+        42.49
+      ],
+      "bytes": 335626,
+      "sha256": "611d66a2529ee6f39ec687bbb3afbda6131af67e15987236e676a391d35a4574",
+      "count": 861
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_01_3.geojson",
+      "bbox": [
+        -123.675,
+        42.365,
+        -123.55,
+        42.49
+      ],
+      "bytes": 636118,
+      "sha256": "d5d4dfe4881ae639252c2b44f1055006e54f09a2fe0dbac73638866aed70f50a",
+      "count": 1527
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_0_0.geojson",
+      "bbox": [
+        -123.55,
+        42.24,
+        -123.4875,
+        42.3025
+      ],
+      "bytes": 3226044,
+      "sha256": "6c57d9cb7eb856eb55a7a1bdf6ef08b18694112bc6fd6e39ee98fc0a0ee372af",
+      "count": 545
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_0_1.geojson",
+      "bbox": [
+        -123.4875,
+        42.24,
+        -123.425,
+        42.3025
+      ],
+      "bytes": 2623101,
+      "sha256": "3509d9ccf4a0d7d7e480e54e27b6b154d238987368e285e912ddd25cbbc0e012",
+      "count": 460
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_0_2.geojson",
+      "bbox": [
+        -123.55,
+        42.3025,
+        -123.4875,
+        42.365
+      ],
+      "bytes": 1825950,
+      "sha256": "f933c997da38cc27bac6a6ae4789dbd31f55e701e6fe0c1a3519fc5c9a78ddd7",
+      "count": 887
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_0_3.geojson",
+      "bbox": [
+        -123.4875,
+        42.3025,
+        -123.425,
+        42.365
+      ],
+      "bytes": 2098488,
+      "sha256": "a9bbee57bdf9ad9502ab830ce9f7e430e94401301bb01a7fb83190fabda14c22",
+      "count": 427
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_1.geojson",
+      "bbox": [
+        -123.425,
+        42.24,
+        -123.3,
+        42.365
+      ],
+      "bytes": 7976173,
+      "sha256": "39e87cfba64156fc0616b0fed7060d0e5a331b1f2b5950672cd42caaef2af25d",
+      "count": 1478
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_2.geojson",
+      "bbox": [
+        -123.55,
+        42.365,
+        -123.425,
+        42.49
+      ],
+      "bytes": 3092296,
+      "sha256": "710935e2f5f75d4aa314e89b380b093dbd7ec5ee0a62563993588157cc444db4",
+      "count": 2867
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_02_3.geojson",
+      "bbox": [
+        -123.425,
+        42.365,
+        -123.3,
+        42.49
+      ],
+      "bytes": 3290955,
+      "sha256": "b0216d17a28b023a09763dde407b9a819b8f40aab05ad0137d546b429a408e81",
+      "count": 1715
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_0_0.geojson",
+      "bbox": [
+        -123.3,
+        42.24,
+        -123.2375,
+        42.3025
+      ],
+      "bytes": 3046884,
+      "sha256": "28deff5611ee02e68b9449186cc9304778b124907e19d7abf5d10e0b43039c9a",
+      "count": 590
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_0_1.geojson",
+      "bbox": [
+        -123.2375,
+        42.24,
+        -123.175,
+        42.3025
+      ],
+      "bytes": 1251326,
+      "sha256": "c48406ee3a43cfdc32b4c829f02432ee5195327608f72942eeec5f3a55a5fd16",
+      "count": 1051
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_0_2.geojson",
+      "bbox": [
+        -123.3,
+        42.3025,
+        -123.2375,
+        42.365
+      ],
+      "bytes": 2798604,
+      "sha256": "13747563c67a7067b545e9af905904cb3e3ae633f5c3b8dfc21efa4272c65bb1",
+      "count": 588
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_0_3.geojson",
+      "bbox": [
+        -123.2375,
+        42.3025,
+        -123.175,
+        42.365
+      ],
+      "bytes": 2155882,
+      "sha256": "c6501a341ab9c8e1c3d9ad94d61910e325091a2db00faacfd9ed0979f1caf891",
+      "count": 966
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_1.geojson",
+      "bbox": [
+        -123.175,
+        42.24,
+        -123.05,
+        42.365
+      ],
+      "bytes": 6025808,
+      "sha256": "425f4bca54bbd9ac429a5768f40b56896619398919029f629cee0d0b931143c2",
+      "count": 3100
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_2.geojson",
+      "bbox": [
+        -123.3,
+        42.365,
+        -123.175,
+        42.49
+      ],
+      "bytes": 3542787,
+      "sha256": "6cf9ba5999e59bf0f5b7631fdeb065e7fea46439a0c363dc6f6c5e9acee25f22",
+      "count": 2839
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_03_3.geojson",
+      "bbox": [
+        -123.175,
+        42.365,
+        -123.05,
+        42.49
+      ],
+      "bytes": 2887870,
+      "sha256": "63ad5c8a309e5c5789669e5e435909ef7eea59785ee3d8075043b3738838175b",
+      "count": 4640
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_04_0.geojson",
+      "bbox": [
+        -123.05,
+        42.24,
+        -122.925,
+        42.365
+      ],
+      "bytes": 4743658,
+      "sha256": "85fa79c517d751bb5a1e55e8d55a6fbfa518d28b117d63625000ff0ed1ded113",
+      "count": 3315
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_04_1.geojson",
+      "bbox": [
+        -122.925,
+        42.24,
+        -122.8,
+        42.365
+      ],
+      "bytes": 800802,
+      "sha256": "48c4bd211594054c09cf234f458e2c1c84a99a6ecc0d461daf64c3c8305bd51e",
+      "count": 1713
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_04_2.geojson",
+      "bbox": [
+        -123.05,
+        42.365,
+        -122.925,
+        42.49
+      ],
+      "bytes": 1482877,
+      "sha256": "8d1641a856187b0e3679f884de04969ad5c103e0d7c65d9275e839cb0934cdb8",
+      "count": 3315
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_04_3.geojson",
+      "bbox": [
+        -122.925,
+        42.365,
+        -122.8,
+        42.49
+      ],
+      "bytes": 530479,
+      "sha256": "1e6ff849ce7aeaa5e0a739b181b321545ac0e5dbfdcc1d0a5e0a2b9cd4caabb5",
+      "count": 949
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_05_0.geojson",
+      "bbox": [
+        -122.8,
+        42.24,
+        -122.675,
+        42.365
+      ],
+      "bytes": 832703,
+      "sha256": "ed63d30931b859c3dcda97c19f6e9dcb0ed40b424f9f20d3a23ce12805d69503",
+      "count": 1860
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_05_1.geojson",
+      "bbox": [
+        -122.675,
+        42.24,
+        -122.55,
+        42.365
+      ],
+      "bytes": 2559821,
+      "sha256": "20af5461188fc3781653e2b16075ecccde79ac4b5b99d844b9b99daa45a0e475",
+      "count": 2409
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_05_2.geojson",
+      "bbox": [
+        -122.8,
+        42.365,
+        -122.675,
+        42.49
+      ],
+      "bytes": 955908,
+      "sha256": "a974b3955a0ef9b3c6d8a2192266e1822e9d8047e96944235b97a481802eecc0",
+      "count": 1975
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_05_3.geojson",
+      "bbox": [
+        -122.675,
+        42.365,
+        -122.55,
+        42.49
+      ],
+      "bytes": 2107577,
+      "sha256": "fb910be4bde6c55180322251175f0d2f0f28e8ae22c42896f6a9d950a7831db7",
+      "count": 2616
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_06_0.geojson",
+      "bbox": [
+        -122.55,
+        42.24,
+        -122.425,
+        42.365
+      ],
+      "bytes": 4263641,
+      "sha256": "1ebcaccca776dc6c8790b7755ee26f0af74a5ab4299c91e52dba5fd949bd5dff",
+      "count": 1641
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_06_1.geojson",
+      "bbox": [
+        -122.425,
+        42.24,
+        -122.3,
+        42.365
+      ],
+      "bytes": 1417797,
+      "sha256": "b3a1f8b46bd0d71e5877d692a6e18e059d05b0e36a4dc8b3ab31fe6715135eaf",
+      "count": 273
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_06_2.geojson",
+      "bbox": [
+        -122.55,
+        42.365,
+        -122.425,
+        42.49
+      ],
+      "bytes": 5845903,
+      "sha256": "71ad60235dc51e2f05132def83f72c2bc2d9b57dfceb6465f4fb0e359d7c0c9b",
+      "count": 693
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_06_3.geojson",
+      "bbox": [
+        -122.425,
+        42.365,
+        -122.3,
+        42.49
+      ],
+      "bytes": 3851075,
+      "sha256": "e35f2cab10b54a4608704335696c5bb1ff7a8a7d25b70abd0f5a833896723898",
+      "count": 125
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_07_0.geojson",
+      "bbox": [
+        -122.3,
+        42.24,
+        -122.285,
+        42.365
+      ],
+      "bytes": 12494,
+      "sha256": "cf273513afb860c5fd3adbac6e634a695bf588b830271bd0d000a4e19b1c649d",
+      "count": 24
+    },
+    {
+      "path": "data/r143/hydrography/tile_01_07_2.geojson",
+      "bbox": [
+        -122.3,
+        42.365,
+        -122.285,
+        42.49
+      ],
+      "bytes": 206096,
+      "sha256": "4fcda6f1323e5a43499e60d9ff4f0b2887bc7173f633d5a1e03a2ecb77749068",
+      "count": 14
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_00_0.geojson",
+      "bbox": [
+        -124.05,
+        42.49,
+        -123.925,
+        42.615
+      ],
+      "bytes": 24522,
+      "sha256": "6419e7481399dd28187470ad7fed56f302cab9768cfe54db45b0c34ba9a88c40",
+      "count": 38
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_00_1.geojson",
+      "bbox": [
+        -123.925,
+        42.49,
+        -123.8,
+        42.615
+      ],
+      "bytes": 288427,
+      "sha256": "d229b94cab514be86a0e35cd97179ea43779d98bf43b3bb9b1939b272131a441",
+      "count": 570
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_00_3.geojson",
+      "bbox": [
+        -123.925,
+        42.615,
+        -123.8,
+        42.74
+      ],
+      "bytes": 484873,
+      "sha256": "d49ec78f62818bf7a90d1da148453b5865dbea503da98635ecf6b27ce17517d7",
+      "count": 116
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_0.geojson",
+      "bbox": [
+        -123.8,
+        42.49,
+        -123.675,
+        42.615
+      ],
+      "bytes": 3353247,
+      "sha256": "7b4e4d6f9995b760ce887ce57d0fbad0f4af79e23a3b775da133d6b79504cda1",
+      "count": 1961
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_1.geojson",
+      "bbox": [
+        -123.675,
+        42.49,
+        -123.55,
+        42.615
+      ],
+      "bytes": 1678493,
+      "sha256": "20d2c7a8f0e4c6a7e254281b65f5d3fbda4e70befeb4bd054d13d26864cdb226",
+      "count": 2103
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_2_0.geojson",
+      "bbox": [
+        -123.8,
+        42.615,
+        -123.7375,
+        42.6775
+      ],
+      "bytes": 2564830,
+      "sha256": "3592fa6322bfa26c4e2dd43efc633d0e7991dc4125a690a170c9872a52240814",
+      "count": 526
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_2_1.geojson",
+      "bbox": [
+        -123.7375,
+        42.615,
+        -123.675,
+        42.6775
+      ],
+      "bytes": 2400771,
+      "sha256": "b2fd4af3c4a68ae255568223c32fae5ebaba80a90535b0e2240dfeee499246e3",
+      "count": 590
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_2_2.geojson",
+      "bbox": [
+        -123.8,
+        42.6775,
+        -123.7375,
+        42.74
+      ],
+      "bytes": 1368460,
+      "sha256": "6a83d89461886d4eedac238d2351ef57c79840a295155e63f83ae876c2c4437c",
+      "count": 288
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_2_3.geojson",
+      "bbox": [
+        -123.7375,
+        42.6775,
+        -123.675,
+        42.74
+      ],
+      "bytes": 2723992,
+      "sha256": "20bb36eb619c890cada1b2c54a0ece9190e594bd1ce56a1eea05eae490ba5528",
+      "count": 710
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_3_0.geojson",
+      "bbox": [
+        -123.675,
+        42.615,
+        -123.6125,
+        42.6775
+      ],
+      "bytes": 2492059,
+      "sha256": "369d83f32007b11d757be9b9c385b50ee33134fb0d4f0068c79bf26cd0929478",
+      "count": 652
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_3_1.geojson",
+      "bbox": [
+        -123.6125,
+        42.615,
+        -123.55,
+        42.6775
+      ],
+      "bytes": 2107214,
+      "sha256": "2bb3317395a7e5f2537d41c1018dd73d40b6b208d4ede04cf2abab3be157def5",
+      "count": 772
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_3_2.geojson",
+      "bbox": [
+        -123.675,
+        42.6775,
+        -123.6125,
+        42.74
+      ],
+      "bytes": 3078936,
+      "sha256": "cf46130611c71493eb666521c2678d2d266e53f73dce3e2874f618bffbb0fc28",
+      "count": 846
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_01_3_3.geojson",
+      "bbox": [
+        -123.6125,
+        42.6775,
+        -123.55,
+        42.74
+      ],
+      "bytes": 2937546,
+      "sha256": "221183f5f626e9828818cab9f98ef723e5beeeb71572c8751916466de7d6a000",
+      "count": 872
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_0.geojson",
+      "bbox": [
+        -123.55,
+        42.49,
+        -123.425,
+        42.615
+      ],
+      "bytes": 2935396,
+      "sha256": "d5d1f3ffb7a3f75cb353d4bc967005f465e82b744171d4f8e91aaef152c7d53d",
+      "count": 2327
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_1.geojson",
+      "bbox": [
+        -123.425,
+        42.49,
+        -123.3,
+        42.615
+      ],
+      "bytes": 4381581,
+      "sha256": "fc9e7b38074df820e673bc14baa516c81f24539f0a52eace3e3c732c45d7a43e",
+      "count": 1454
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_2_0.geojson",
+      "bbox": [
+        -123.55,
+        42.615,
+        -123.4875,
+        42.6775
+      ],
+      "bytes": 3485233,
+      "sha256": "01a9e5c819d5ced5102ec6d9aac34af2acc5a66eb67efbe42eafed5a9791ee5c",
+      "count": 999
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_2_1.geojson",
+      "bbox": [
+        -123.4875,
+        42.615,
+        -123.425,
+        42.6775
+      ],
+      "bytes": 2689350,
+      "sha256": "49ce1b1a45b9e1a51a1ccc4f9ef91325c7a1e1448d867eb752de1a1059beb9ce",
+      "count": 557
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_2_2.geojson",
+      "bbox": [
+        -123.55,
+        42.6775,
+        -123.4875,
+        42.74
+      ],
+      "bytes": 1925403,
+      "sha256": "e5814eef806870d52316f4537b35050bef49a775f0f3f95d7456605b76750286",
+      "count": 583
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_2_3.geojson",
+      "bbox": [
+        -123.4875,
+        42.6775,
+        -123.425,
+        42.74
+      ],
+      "bytes": 1215590,
+      "sha256": "e81efcc507f6750409b9fb3ac68da04de7470e27a4ac82601c91124115d6005a",
+      "count": 310
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_3_0.geojson",
+      "bbox": [
+        -123.425,
+        42.615,
+        -123.3625,
+        42.6775
+      ],
+      "bytes": 2460059,
+      "sha256": "bf3e1ab652806b20663910660d6c2b181ca17085534c53ae688a35f2e6cd4cb5",
+      "count": 508
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_3_1.geojson",
+      "bbox": [
+        -123.3625,
+        42.615,
+        -123.3,
+        42.6775
+      ],
+      "bytes": 2532985,
+      "sha256": "a06cb4ebe2c878d83bf8f6148665094a57e334a7265c5695ea786bac077de928",
+      "count": 555
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_3_2.geojson",
+      "bbox": [
+        -123.425,
+        42.6775,
+        -123.3625,
+        42.74
+      ],
+      "bytes": 2177945,
+      "sha256": "c3f97f419b7dd76dae58c414b186d8f11b6c8118dcd0604d226189d7c6480262",
+      "count": 529
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_02_3_3.geojson",
+      "bbox": [
+        -123.3625,
+        42.6775,
+        -123.3,
+        42.74
+      ],
+      "bytes": 2181748,
+      "sha256": "728a8d7bc4449d471c6f56c77ca4caac084dd49bd32bb9edc67b05e6647ff3b1",
+      "count": 526
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_0.geojson",
+      "bbox": [
+        -123.3,
+        42.49,
+        -123.175,
+        42.615
+      ],
+      "bytes": 7853872,
+      "sha256": "2d3e3de36a1cf40067e12f191dca52b0034fe11b35ef2cdcb49121dec8040fa6",
+      "count": 2362
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_1_0.geojson",
+      "bbox": [
+        -123.175,
+        42.49,
+        -123.1125,
+        42.5525
+      ],
+      "bytes": 2913970,
+      "sha256": "490a2598b526a28da4fbcc5648dd8533e06551d40284eeb368a92862b177a9db",
+      "count": 1287
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_1_1.geojson",
+      "bbox": [
+        -123.1125,
+        42.49,
+        -123.05,
+        42.5525
+      ],
+      "bytes": 1797969,
+      "sha256": "a73353c61001193bed04baf453e4f0ba318c2df302fa817662e78e0ae6464b7a",
+      "count": 1161
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_1_2.geojson",
+      "bbox": [
+        -123.175,
+        42.5525,
+        -123.1125,
+        42.615
+      ],
+      "bytes": 3877692,
+      "sha256": "790aa962c9ef97733feddce43a946239c6c0f24a0fc66750128c89b0d60e67ac",
+      "count": 1223
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_1_3.geojson",
+      "bbox": [
+        -123.1125,
+        42.5525,
+        -123.05,
+        42.615
+      ],
+      "bytes": 3730488,
+      "sha256": "449143fc9ce6bbc66871bf74b98e81782cdb733f772947f6f523c58a999fed8b",
+      "count": 851
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_2.geojson",
+      "bbox": [
+        -123.3,
+        42.615,
+        -123.175,
+        42.74
+      ],
+      "bytes": 5745639,
+      "sha256": "87bcb93a81ba5828ab0cf29cef64338ceb6a472e781be77f0fecaa662e990238",
+      "count": 1715
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_3_0.geojson",
+      "bbox": [
+        -123.175,
+        42.615,
+        -123.1125,
+        42.6775
+      ],
+      "bytes": 2492025,
+      "sha256": "a4d0e17ce66c146e91653052c59799bac02890f081c9289e7253d7b2c6c6cf34",
+      "count": 929
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_3_1.geojson",
+      "bbox": [
+        -123.1125,
+        42.615,
+        -123.05,
+        42.6775
+      ],
+      "bytes": 3882661,
+      "sha256": "1a2259b0069aeda0601e26db1d3a0e6fbde87101a8fd02c4ceb362819a5a865b",
+      "count": 990
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_3_2.geojson",
+      "bbox": [
+        -123.175,
+        42.6775,
+        -123.1125,
+        42.74
+      ],
+      "bytes": 2535096,
+      "sha256": "583a57ae1ba65cf6450a2bc3eae85f5fbbadc4272f886c943b1b6fd6a25c955b",
+      "count": 795
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_03_3_3.geojson",
+      "bbox": [
+        -123.1125,
+        42.6775,
+        -123.05,
+        42.74
+      ],
+      "bytes": 3772040,
+      "sha256": "0c707570b0fa92385b1242a447a32be28ab14db30ea0a97f5633ac1765b1c548",
+      "count": 1000
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_0.geojson",
+      "bbox": [
+        -123.05,
+        42.49,
+        -122.925,
+        42.615
+      ],
+      "bytes": 7022336,
+      "sha256": "f35b9d9c0d707c0b6b7104226d909c43fd74801d0f34915bd54da62acf663308",
+      "count": 3009
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_1.geojson",
+      "bbox": [
+        -122.925,
+        42.49,
+        -122.8,
+        42.615
+      ],
+      "bytes": 1030683,
+      "sha256": "3c8f5a8f7e71b2e7556f7d3b41a086b779219422dfe28f5dcdb8010d6a5c3bdc",
+      "count": 1451
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_2_0.geojson",
+      "bbox": [
+        -123.05,
+        42.615,
+        -122.9875,
+        42.6775
+      ],
+      "bytes": 3135388,
+      "sha256": "196470282b3e1a6db362b341effab8ce1a88c29d4aceb3e1079da02c5c1b6ce0",
+      "count": 907
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_2_1.geojson",
+      "bbox": [
+        -122.9875,
+        42.615,
+        -122.925,
+        42.6775
+      ],
+      "bytes": 2371854,
+      "sha256": "0e19bf17a1b11833393721a1a6a544d291708fd72af12f71f63872158ed71fa3",
+      "count": 480
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_2_2.geojson",
+      "bbox": [
+        -123.05,
+        42.6775,
+        -122.9875,
+        42.74
+      ],
+      "bytes": 2417562,
+      "sha256": "711670ba06078a6e5abfea7527425d90adbfdb6c07c85406f6d84e9bd9fee217",
+      "count": 544
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_2_3.geojson",
+      "bbox": [
+        -122.9875,
+        42.6775,
+        -122.925,
+        42.74
+      ],
+      "bytes": 1982633,
+      "sha256": "55b438762199da4096ce979d651a6773b4ef67f343ecad94cc24be364c714e4e",
+      "count": 428
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_04_3.geojson",
+      "bbox": [
+        -122.925,
+        42.615,
+        -122.8,
+        42.74
+      ],
+      "bytes": 7260495,
+      "sha256": "50ecd8e9ace7f929ec1930ebec692b263fe5007fca07286bfb1faebfb8314fbd",
+      "count": 1832
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_0.geojson",
+      "bbox": [
+        -122.8,
+        42.49,
+        -122.675,
+        42.615
+      ],
+      "bytes": 1830271,
+      "sha256": "8295fade8775c0bdc207ad39acf8891f70707adb8243dfeab9c2f0354ecfc5eb",
+      "count": 1756
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_1.geojson",
+      "bbox": [
+        -122.675,
+        42.49,
+        -122.55,
+        42.615
+      ],
+      "bytes": 4126071,
+      "sha256": "c549483f291cfd794954502567c1acfed24a3d30acd1a6e1d14e0eb748f79648",
+      "count": 800
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_2_0.geojson",
+      "bbox": [
+        -122.8,
+        42.615,
+        -122.7375,
+        42.6775
+      ],
+      "bytes": 1885337,
+      "sha256": "b99506b5e5cee76cb79c9e2147e4dc2912f3059dde7200d566bfad11130fbc71",
+      "count": 600
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_2_1.geojson",
+      "bbox": [
+        -122.7375,
+        42.615,
+        -122.675,
+        42.6775
+      ],
+      "bytes": 1950055,
+      "sha256": "b4657ec0c4fe19d1f2bde63b9d69ccf35972f94faaa0a9d233c9776bdfafad21",
+      "count": 391
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_2_2.geojson",
+      "bbox": [
+        -122.8,
+        42.6775,
+        -122.7375,
+        42.74
+      ],
+      "bytes": 3106570,
+      "sha256": "c3c80d9d5cb435752976382a6433ef0f2dd70590e5c7f540517848bfdbbbfec6",
+      "count": 730
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_2_3.geojson",
+      "bbox": [
+        -122.7375,
+        42.6775,
+        -122.675,
+        42.74
+      ],
+      "bytes": 2714914,
+      "sha256": "2befda58be02e339af36259e894762134bffe400430239a8c624dfe48b44ef74",
+      "count": 542
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_05_3.geojson",
+      "bbox": [
+        -122.675,
+        42.615,
+        -122.55,
+        42.74
+      ],
+      "bytes": 5141425,
+      "sha256": "e59e39e3aff61ca6f04060de0a9a6950a0a9a65df947ab168b4c8dfafc359328",
+      "count": 616
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_06_0.geojson",
+      "bbox": [
+        -122.55,
+        42.49,
+        -122.425,
+        42.615
+      ],
+      "bytes": 6794838,
+      "sha256": "e3d79ce57902945b148472f4369bfcd17c8228fbb1f3c9c70fcf71c193453313",
+      "count": 788
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_06_1.geojson",
+      "bbox": [
+        -122.425,
+        42.49,
+        -122.3,
+        42.615
+      ],
+      "bytes": 6231594,
+      "sha256": "eb759979d97773afdc6c378d2d933ba7a077064788e3be3b9ae31d9240aeff43",
+      "count": 313
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_06_2.geojson",
+      "bbox": [
+        -122.55,
+        42.615,
+        -122.425,
+        42.74
+      ],
+      "bytes": 3730964,
+      "sha256": "89c7d4b6451da4a84a65817247016f69bb6b41b4afcf3e355aa8f30f2b1774cf",
+      "count": 1033
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_06_3.geojson",
+      "bbox": [
+        -122.425,
+        42.615,
+        -122.3,
+        42.74
+      ],
+      "bytes": 871057,
+      "sha256": "a417611e0c120f064f80bce73fce8ccf94cd7532e437cc7971d975375495dd11",
+      "count": 418
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_07_0.geojson",
+      "bbox": [
+        -122.3,
+        42.49,
+        -122.285,
+        42.615
+      ],
+      "bytes": 7242,
+      "sha256": "6f27a80d18aba5dceb6d6cda6e77d1a5f401a014f1e70d8834948467dfa82bea",
+      "count": 15
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_07_1.geojson",
+      "bbox": [
+        -122.285,
+        42.49,
+        -122.27,
+        42.615
+      ],
+      "bytes": 1325,
+      "sha256": "fce5f1ed6127e53506e12d182bdb95c87cec2c9bd1c6d9635c19ef9d0d11d707",
+      "count": 5
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_07_2.geojson",
+      "bbox": [
+        -122.3,
+        42.615,
+        -122.285,
+        42.74
+      ],
+      "bytes": 23482,
+      "sha256": "f65c31e4ef17e8eef626acaca2f3267088a13d8b7826c9319cdaad6ec70f6909",
+      "count": 51
+    },
+    {
+      "path": "data/r143/hydrography/tile_02_07_3.geojson",
+      "bbox": [
+        -122.285,
+        42.615,
+        -122.27,
+        42.74
+      ],
+      "bytes": 6308,
+      "sha256": "dcc2fa1edd900fae3c6ff779d0aa6b25b3c70cf3a4f2dd9ed3d25a713d0d40e1",
+      "count": 22
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_01_0.geojson",
+      "bbox": [
+        -123.8,
+        42.74,
+        -123.675,
+        42.865
+      ],
+      "bytes": 700046,
+      "sha256": "ae184a65ec5e3fcabbb5dbaa773177a44df8b3d8c260f73f1393f769df1b9ecd",
+      "count": 226
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_03_1.geojson",
+      "bbox": [
+        -123.175,
+        42.74,
+        -123.05,
+        42.865
+      ],
+      "bytes": 1096822,
+      "sha256": "5af8f2196dd6db550021a583a0347f4be8415deb61d3999b9e085dc570d796c6",
+      "count": 193
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_04_0.geojson",
+      "bbox": [
+        -123.05,
+        42.74,
+        -122.925,
+        42.865
+      ],
+      "bytes": 2268142,
+      "sha256": "eaa60449d2d4cff2af202ecebf284fde35d5fd100bc4b51c18227937f9ad5986",
+      "count": 276
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_04_1.geojson",
+      "bbox": [
+        -122.925,
+        42.74,
+        -122.8,
+        42.865
+      ],
+      "bytes": 3053300,
+      "sha256": "a32e7f6ed84046940422da9c1939b63b285316da88a78742b153384a5cf8daae",
+      "count": 640
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_0_0.geojson",
+      "bbox": [
+        -122.8,
+        42.74,
+        -122.7375,
+        42.8025
+      ],
+      "bytes": 2273879,
+      "sha256": "e50185a0e86adfdc3788b9b755f06c08ed4c5888e01fbf4e4153e333f0f62e77",
+      "count": 510
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_0_1.geojson",
+      "bbox": [
+        -122.7375,
+        42.74,
+        -122.675,
+        42.8025
+      ],
+      "bytes": 2935224,
+      "sha256": "858904b6c55081eb16b63f0acca60c90711a65cc223107e40f14c7dc96d70cb2",
+      "count": 628
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_0_2.geojson",
+      "bbox": [
+        -122.8,
+        42.8025,
+        -122.7375,
+        42.865
+      ],
+      "bytes": 743421,
+      "sha256": "62795ab8d92f43587dc7886042e5cad11eb262adae0884abd4474d9e711695b2",
+      "count": 180
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_0_3.geojson",
+      "bbox": [
+        -122.7375,
+        42.8025,
+        -122.675,
+        42.865
+      ],
+      "bytes": 4352939,
+      "sha256": "3b971148e7f09890201963a8e576c4fa32283076ee5552b9bea869eaaaf67b0d",
+      "count": 679
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_1_0.geojson",
+      "bbox": [
+        -122.675,
+        42.74,
+        -122.6125,
+        42.8025
+      ],
+      "bytes": 2364373,
+      "sha256": "79c5caabc42f656a6f50d756004397cdf8c585d7e789abe72ea4e8b1d342f1e5",
+      "count": 391
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_1_1.geojson",
+      "bbox": [
+        -122.6125,
+        42.74,
+        -122.55,
+        42.8025
+      ],
+      "bytes": 1373935,
+      "sha256": "bcb51b2dfef26e739c70c006427fdf65590d4e03f2d225df59bb8f79e1cf620b",
+      "count": 240
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_1_2.geojson",
+      "bbox": [
+        -122.675,
+        42.8025,
+        -122.6125,
+        42.865
+      ],
+      "bytes": 4700523,
+      "sha256": "a8215e4f2b8ff804773caa2acf994dfca5a37e614f3784cefe1a393724141de3",
+      "count": 517
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_1_3.geojson",
+      "bbox": [
+        -122.6125,
+        42.8025,
+        -122.55,
+        42.865
+      ],
+      "bytes": 5280348,
+      "sha256": "fa6eeea172093d3bbd0d684baa8fadfa682aaa20f694f304cd9409d0bf24ba64",
+      "count": 543
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_2.geojson",
+      "bbox": [
+        -122.8,
+        42.865,
+        -122.675,
+        42.99
+      ],
+      "bytes": 117082,
+      "sha256": "c473f463d3e569e8accd0d5136126466381c64691b74a2b7cb73a6459f84055e",
+      "count": 23
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_05_3.geojson",
+      "bbox": [
+        -122.675,
+        42.865,
+        -122.55,
+        42.99
+      ],
+      "bytes": 6516081,
+      "sha256": "30c56f333a94dcbdccbf037402b4c829b20be44cea9ed4b49b4d5b04ec8f95c3",
+      "count": 663
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_0.geojson",
+      "bbox": [
+        -122.55,
+        42.74,
+        -122.425,
+        42.865
+      ],
+      "bytes": 6669262,
+      "sha256": "9b420f670aa2d705417a58d6d47bfefecb8cd632a03bba6b3f19c33f4e922ef4",
+      "count": 1204
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_1.geojson",
+      "bbox": [
+        -122.425,
+        42.74,
+        -122.3,
+        42.865
+      ],
+      "bytes": 383722,
+      "sha256": "2cc373f633e55de790816e2720aed92f46deeab8a0ff42da35cf31acce8da904",
+      "count": 1002
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_2_0.geojson",
+      "bbox": [
+        -122.55,
+        42.865,
+        -122.4875,
+        42.9275
+      ],
+      "bytes": 8287227,
+      "sha256": "b0448059b906acaae9012421e96b7b435fb4b14e43947e09c035a8146055d9e6",
+      "count": 813
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_2_1.geojson",
+      "bbox": [
+        -122.4875,
+        42.865,
+        -122.425,
+        42.9275
+      ],
+      "bytes": 2600119,
+      "sha256": "8e25bf8c9053d0448b42b2bfd41b71a00ae7b2d910eb84b73aa5e5c7d1ae6b50",
+      "count": 368
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_2_2.geojson",
+      "bbox": [
+        -122.55,
+        42.9275,
+        -122.4875,
+        42.99
+      ],
+      "bytes": 1349075,
+      "sha256": "560d1eb94b8a656f47e23f57e7d88052bc7fb8f5e5bbe688fea558bddb4ba645",
+      "count": 183
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_2_3.geojson",
+      "bbox": [
+        -122.4875,
+        42.9275,
+        -122.425,
+        42.99
+      ],
+      "bytes": 2278637,
+      "sha256": "7b1c2e1462445c2dda9314b51cad5903cee81e0cf27759a0c8b1dcc6812e356f",
+      "count": 256
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_06_3.geojson",
+      "bbox": [
+        -122.425,
+        42.865,
+        -122.3,
+        42.99
+      ],
+      "bytes": 3958183,
+      "sha256": "baf07f9c1f7bfd0f86060e499ce289f16262ccfc6e41e938e6ce68eb1f4e39eb",
+      "count": 460
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_07_0.geojson",
+      "bbox": [
+        -122.3,
+        42.74,
+        -122.285,
+        42.865
+      ],
+      "bytes": 63862,
+      "sha256": "2569cfa4338e1a3da94b402c02484c576821299d31c8d490ed421032a5c776a3",
+      "count": 175
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_07_1.geojson",
+      "bbox": [
+        -122.285,
+        42.74,
+        -122.27,
+        42.865
+      ],
+      "bytes": 11212,
+      "sha256": "01a6f480df1637f45bfd5e0d0be91709f6eda04dcfdce1c52477b3a70860f862",
+      "count": 40
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_07_2.geojson",
+      "bbox": [
+        -122.3,
+        42.865,
+        -122.285,
+        42.99
+      ],
+      "bytes": 770805,
+      "sha256": "adfea2844e3a359a3e5d11ed69ed3cdfe3ee33aca2f3da7ceae2096a18be6b9c",
+      "count": 100
+    },
+    {
+      "path": "data/r143/hydrography/tile_03_07_3.geojson",
+      "bbox": [
+        -122.285,
+        42.865,
+        -122.27,
+        42.99
+      ],
+      "bytes": 95327,
+      "sha256": "c5f0469ba8e3eca365e6c1f629d17aa48a988766dddd0074451ba4a0d74a4bea",
+      "count": 29
+    },
+    {
+      "path": "data/r143/hydrography/tile_04_06_1.geojson",
+      "bbox": [
+        -122.425,
+        42.99,
+        -122.3,
+        43.0
+      ],
+      "bytes": 446433,
+      "sha256": "a072fab17a03576b110f8224dbae8258a383210f3b2374385aac2e6aecb3779a",
+      "count": 62
+    },
+    {
+      "path": "data/r143/hydrography/tile_04_07_0.geojson",
+      "bbox": [
+        -122.3,
+        42.99,
+        -122.285,
+        43.0
+      ],
+      "bytes": 51377,
+      "sha256": "86a462d488f6863a85cbf40090e6c0e65ae635672a4d575e98dea9eb76122573",
+      "count": 4
+    }
+  ],
+  "classes": {
+    "Perennial": "Mapped generally year-round flow (not a live gauge)",
+    "Intermittent": "Mapped seasonally flowing water, not proof of current flow",
+    "Ephemeral": "Mapped storm/event-only channels often dry; NOT necessarily paleochannel",
+    "Unknown": "Flow duration unknown; status not invented",
+    "Not Applicable": "Artificial channel or feature without standard stream periodicity"
+  },
+  "caveat": "Does NOT include every current, historical or buried channel; 3DHP may supersede some NHD areas. Hydro alignment approximates map source, not cadastral/engineering accuracy. Dry ancient riverbeds require independent geomorphic study.",
+  "processing": "No contour-derived guesses. Exact source WGS84 lines clipped to official 2025 TIGER county polygons and 0.25-degree cells. No line simplification; vertex count may be rounded by ArcGIS 7-decimal output. Some tiny shoreline segments can touch a tile boundary.",
+  "overview": {
+    "path": "data/r143/hydrography/overview.geojson",
+    "bbox": [
+      -124.05,
+      41.99,
+      -122.27,
+      43.01
+    ],
+    "bytes": 14665983,
+    "sha256": "850c1b61e762e2127a7c99bc20268c73244c4c349652ee052009e2e7222c4364",
+    "count": 631
+  },
+  "lod_strategy": "Original WGS84 vectors preserved and clipped to deterministic 0.125/0.0625 degree cells. At county zoom, subset of exact-source named or long flowlines for performance. All 139,947 source line IDs retained in detailed source cells; close zoom reconstructs source network."
+}

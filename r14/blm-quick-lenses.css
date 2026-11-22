@@ -1,0 +1,364 @@
+/* R14.2: BLM-administered surface gets its own visible map key.
+ * BLM land remains DISTINCT from active claim boundaries and withdrawals.
+ * Five shortcuts are reconciled with the original 33 independent controls.
+ */
+.sg142QuickPanel,.sg142QuickMapPanel{
+ border:1px solid #c5b477;border-radius:12px;padding:10px;
+ background:#133c36;color:#eff8e7;box-sizing:border-box;
+ font:11px/1.45 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+ overflow-x:auto;overflow-y:auto;touch-action:pan-x pan-y
+}
+.sg142QuickPanel{margin:6px 0 11px}
+.sg142QuickMapPanel{margin:0 0 10px}
+.sg142QuickPanel h2,.sg142QuickMapPanel h3{
+ font:800 15px/1.3 system-ui;margin:0 0 6px;color:#fff0ba
+}
+.sg142QuickPanel .sg142Muted,.sg142QuickMapPanel .sg142Muted{
+ margin:4px 0 8px;color:#c7ddcf;font-size:10px;line-height:1.5
+}
+.sg142QuickGrid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;margin:8px 0 3px
+}
+.sg142QuickGrid button{
+ width:100%;border:1px solid #729d8d;border-radius:9px;
+ color:#e8f9e8;background:#2c554b;padding:8px 5px;
+ font:800 11px/1.35 system-ui,-apple-system,sans-serif;
+ min-height:41px;text-align:center;cursor:pointer
+}
+.sg142QuickGrid button[data-active=on]{background:#f5e6ad;border-color:#d4b86c;color:#19372c;
+ box-shadow:inset 0 0 0 2px #2f7056}
+.sg142QuickGrid button:focus-visible,.sg142MapQuickButton:focus-visible,
+.sg142BLMWidget button:focus-visible{
+ outline:3px solid #ffe092;outline-offset:2px
+}
+.sg142QuickGrid button:nth-child(3){grid-column:1 / 2}
+.sg142Warning,.sg142QuickStatus{
+ font:10px/1.45 system-ui;border-radius:7px;padding:7px 8px;margin:9px 0;
+ color:#f5e8c2;background:#294b41;border-left:3px solid #f1b660
+}
+.sg142QuickStatus{color:#c7e6d7;background:#214941;border-color:#83ac9a}
+.sg142MapQuickButton{
+ position:absolute;top:calc(env(safe-area-inset-top,0px) + 66px);
+ right:9px;z-index:320;background:#173e39;border:1px solid #a4c6b1;
+ border-radius:9px;color:#f7f3d8;padding:7px 10px;min-height:32px;
+ font:800 10px/1.3 system-ui;cursor:pointer;box-shadow:0 3px 12px #1028238c
+}
+.sg142MapQuickPanel#sg142MapQuickDock{
+ position:absolute;z-index:320;right:8px;top:calc(env(safe-area-inset-top,0px) + 107px);
+ width:min(280px,calc(100% - 16px));max-height:min(65vh,530px);
+ box-shadow:0 7px 24px #0d2824cc;
+}
+.sg142MapQuickPanel[hidden]{display:none!important}
+.sg142BLMWidget{
+ position:absolute;z-index:310;
+ top:calc(env(safe-area-inset-top,0px) + 11px);
+ left:calc(var(--desk-width,354px) + 16px);
+ display:flex;align-items:center;gap:4px;color:#fff3c7;
+ font:800 10px/1.35 system-ui,-apple-system,sans-serif
+}
+.sg142BLMButton,.sg142BLMInfo{
+ background:#153b35eF;border:1px solid #f7d889;color:#fff2ba;
+ border-radius:9px;padding:6px 9px;min-height:34px;
+ font:800 10px/1.3 system-ui;cursor:pointer;
+ box-shadow:0 3px 12px #061a15a8
+}
+.sg142BLMButton[aria-pressed=false]{border-color:#7b9990;color:#bad8c8}
+.sg142BLMButton{display:flex;align-items:center;gap:7px}
+.sg142BLMInfo{font-size:14px;min-width:29px}
+.sg142Amber{background:#edba53;border:2px solid #fff0a7;box-shadow:0 0 0 1px #18332c}
+.sg142Magenta{background:#e886c0;border:2px solid #ecbdde}
+.sg142Red{background:#bc5c54;border:2px solid #ffa69d}
+.sg142Unknown{background:#7b8381;border:2px solid #b8c5bf}
+.sg142Amber,.sg142Magenta,.sg142Red,.sg142Unknown{
+ display:inline-block;flex:0 0 12px;height:12px;box-sizing:border-box;border-radius:3px
+}
+.sg142BLMLegend{
+ position:absolute;z-index:315;top:40px;left:0;
+ width:min(294px,calc(100vw - 18px));box-sizing:border-box;
+ border:1px solid #efd995;border-radius:11px;padding:10px 12px;
+ background:#123832;color:#edf9ed;
+ font:11px/1.45 system-ui;box-shadow:0 8px 23px #061b17e8;
+ max-height:min(65vh,510px);overflow-x:auto;overflow-y:auto;touch-action:pan-x pan-y
+}
+.sg142BLMLegend[hidden]{display:none!important}
+.sg142LegendRow{display:flex;gap:9px;align-items:center;margin:7px 0;
+ font:11px/1.4 system-ui;color:#eef6e9}
+.sg142BLMLegend small{display:block;margin:9px 0;color:#cfdfcd;font-size:10px}
+.sg142Risk{font:10px/1.5 system-ui;background:#533e37;color:#fbe9df;
+ border-left:3px solid #ffb26c;border-radius:6px;padding:8px}
+body.r13MapOnly .sg142BLMWidget{left:8px;top:calc(env(safe-area-inset-top,0px) + 42px)}
+@media(max-width:750px){
+ .sg142BLMWidget{left:7px;top:calc(env(safe-area-inset-top,0px) + 43px)}
+ .sg142MapQuickButton{right:5px;top:calc(env(safe-area-inset-top,0px) + 181px);
+  font-size:10px;padding:5px 7px;min-height:30px}
+ .sg142MapQuickPanel#sg142MapQuickDock{right:5px;top:calc(env(safe-area-inset-top,0px) + 216px);
+   max-height:55vh}
+ .sg142BLMLegend{top:39px}
+}
+@media(max-width:420px){
+ .sg142QuickGrid button{font-size:10px;padding:7px 4px}
+ .sg142BLMButton{min-height:30px;padding:4px 7px}
+ .sg142BLMInfo{min-height:30px;padding:4px 6px}
+}
+
+/* R14.2 COLLISION CONTROL — safe lanes for floating controls.
+   All controls remain available, but expanded utilities are mutually
+   exclusive to preserve map space and keep legal warning buttons reachable.
+   These overrides are last in the R14.2 stylesheet chain. */
+#r14AnchorInfo{
+ /* The large selected X already carries its RESEARCH PIN label.
+    Retain this explanation for assistive technology without covering
+    map key, MLRS claims toggle or coordinates. */
+ position:absolute!important;width:1px!important;height:1px!important;
+ padding:0!important;margin:0!important;border:0!important;
+ overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important
+}
+#mapTools{
+ top:calc(env(safe-area-inset-top,0px) + 106px)!important;
+ right:15px!important
+}
+#deskQuickPlan{
+ top:calc(env(safe-area-inset-top,0px) + 269px)!important;
+ right:13px!important
+}
+.sg142MapQuickButton{
+ top:calc(env(safe-area-inset-top,0px) + 321px)!important;
+ right:13px!important
+}
+.sg142MapQuickPanel#sg142MapQuickDock{
+ top:calc(env(safe-area-inset-top,0px) + 357px)!important;
+ right:12px!important;left:auto!important;
+ max-height:min(46vh,430px)
+}
+.r13RestoreDock.visible{
+ left:calc(var(--desk-width,354px) + 15px)!important;
+ right:202px!important;bottom:62px!important;
+ max-height:min(23vh,126px)!important
+}
+body.r13MapOnly .r13RestoreDock.visible{
+ left:9px!important;right:202px!important;bottom:65px!important
+}
+body:has(#sg142BLMLegend:not([hidden])) .sg142MapQuickButton{
+ visibility:hidden!important;pointer-events:none!important
+}
+body:has(#sg142BLMLegend:not([hidden])) #r13GlowKey{
+ visibility:hidden!important;pointer-events:none!important
+}
+body:has(#sg142MapQuickDock:not([hidden])) #deskQuickPlan{
+ visibility:hidden!important;pointer-events:none!important
+}
+body.sg142VersionDialogOpen :is(
+ #sg142BLMWidget,#sg142MapQuickButton,#sg142MapQuickDock,
+ #r13ClaimIndicator,#deskQuickPlan,#r13GlowKey,
+ #r13MapOnlyButton,#r13MapLensesButton,#r14AnchorJump,#mapTools
+){
+ visibility:hidden!important;pointer-events:none!important
+}
+/* Keep legend within viewport, independently scrollable in both directions. */
+.sg142BLMLegend{
+ max-height:min(58vh,480px);max-width:calc(100vw - 16px)
+}
+@media(max-width:750px){
+ #mapTools{top:calc(env(safe-area-inset-top,0px) + 96px)!important;right:17px!important}
+ #deskQuickPlan{top:calc(env(safe-area-inset-top,0px) + 303px)!important;right:7px!important}
+ .sg142MapQuickButton{
+  left:8px!important;right:auto!important;
+  top:calc(env(safe-area-inset-top,0px) + 82px)!important;
+  min-height:33px
+ }
+ .sg142MapQuickPanel#sg142MapQuickDock{
+  left:8px!important;right:auto!important;
+  top:calc(env(safe-area-inset-top,0px) + 121px)!important;
+  max-width:min(272px,calc(100vw - 70px))!important;
+  max-height:min(52vh,430px)
+ }
+ .r13RestoreDock.visible{
+  left:8px!important;right:160px!important;bottom:68px!important;
+  max-height:min(22vh,115px)!important
+ }
+ .sg142BLMWidget{left:8px!important;top:calc(env(safe-area-inset-top,0px) + 43px)!important}
+ .sg142BLMLegend{max-height:min(54vh,430px)!important}
+}
+@media(max-width:360px){
+ .sg142MapQuickPanel#sg142MapQuickDock{
+  max-width:min(236px,calc(100vw - 66px))!important
+ }
+ #mapTools{right:9px!important}
+ .r13RestoreDock.visible{right:149px!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #mapTools{top:calc(env(safe-area-inset-top,0px) + 80px)!important}
+ .sg142MapQuickPanel#sg142MapQuickDock{max-height:52vh}
+ .sg142BLMLegend{max-height:48vh!important}
+}
+/* The five-lens launcher occupies the LEFT map rail, not the right zoom/
+   navigation rail. This avoids a collision with zoom and Plan Access. */
+@media(min-width:751px){
+ .sg142MapQuickButton{
+  left:calc(var(--desk-width,354px) + 16px)!important;
+  right:auto!important;
+  top:calc(env(safe-area-inset-top,0px) + 62px)!important
+ }
+ body.r13MapOnly .sg142MapQuickButton{
+  left:8px!important;top:calc(env(safe-area-inset-top,0px) + 82px)!important
+ }
+ .sg142MapQuickPanel#sg142MapQuickDock{
+  left:calc(var(--desk-width,354px) + 16px)!important;
+  right:auto!important;
+  top:calc(env(safe-area-inset-top,0px) + 106px)!important;
+  max-height:min(58vh,480px)!important
+ }
+ body.r13MapOnly .sg142MapQuickPanel#sg142MapQuickDock{
+  left:8px!important;top:calc(env(safe-area-inset-top,0px) + 121px)!important
+ }
+ #deskQuickPlan{top:calc(env(safe-area-inset-top,0px) + 316px)!important}
+}
+body:has(#sg142MapQuickDock:not([hidden])) #r13GlowKey{
+ visibility:hidden!important;pointer-events:none!important
+}
+/* Precision responsive fixes from DOM bounding-box collision audit. */
+body.r13MapOnly .sgBuildWidget{
+ left:8px!important;right:auto!important;
+ top:calc(env(safe-area-inset-top,0px) + 7px)!important;bottom:auto!important
+}
+body.r13MapOnly .sgBuildDialog{
+ left:0!important;right:auto!important;top:36px!important;bottom:auto!important
+}
+@media(min-width:751px) and (max-width:900px){
+ #deskLegendDock{max-width:300px!important;width:min(300px,calc(100vw - var(--desk-width,354px) - 25px))!important}
+}
+@media(max-width:750px){
+ .r13GlowKey:not(.hidden){
+  top:calc(env(safe-area-inset-top,0px) + 125px)!important;
+  left:8px!important;right:auto!important;
+  max-width:min(210px,calc(100vw - 100px))!important
+ }
+ #deskLegendDock{bottom:calc(env(safe-area-inset-bottom,0px) + 171px)!important}
+}
+@media(max-width:360px){
+ .sg142BLMWidget{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
+ .sg142MapQuickButton{top:calc(env(safe-area-inset-top,0px) + 92px)!important}
+ .sg142MapQuickPanel#sg142MapQuickDock{top:calc(env(safe-area-inset-top,0px) + 131px)!important}
+ .r13GlowKey:not(.hidden){top:calc(env(safe-area-inset-top,0px) + 136px)!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+ /* Keep the short-height right control rail clickable: jump first, zoom
+    second, Claims beneath; Access remains available through its tab. */
+ #mapTools{top:calc(env(safe-area-inset-top,0px) + 104px)!important}
+ #deskQuickPlan{display:none!important}
+ body:not(.r13MapOnly) .sgBuildWidget{
+  left:calc(var(--desk-width,354px) + 17px)!important;
+  right:auto!important;top:auto!important;
+  bottom:4px!important
+ }
+ body:not(.r13MapOnly) .sgBuildDialog{
+  left:0!important;right:auto!important;
+  bottom:39px!important;top:auto!important
+ }
+}
+/* Expanded evidence cards: bound long mineral dossiers inside map viewport.
+   Previous laptop CSS left:desk-width+12 gave a 390px-wide POI card at
+   x304 on a 390px phone, making its controls unreachable. */
+#r5ExplorerCard:not(.hidden):not(.r13Minimized){
+ position:absolute!important;box-sizing:border-box!important;
+ top:calc(env(safe-area-inset-top,0px) + 109px)!important;
+ left:calc(var(--desk-width,354px) + 13px)!important;
+ right:auto!important;margin:0!important;
+ width:min(530px,calc(100vw - var(--desk-width,354px) - 181px))!important;
+ min-width:0!important;
+ max-width:calc(100vw - 20px)!important;
+ max-height:min(62vh,calc(100vh - 145px))!important;
+ overflow-x:auto!important;overflow-y:auto!important;
+ overscroll-behavior:contain;touch-action:pan-x pan-y;
+ z-index:315!important
+}
+body:has(#r5ExplorerCard:not(.hidden):not(.r13Minimized)) #r13GlowKey{
+ visibility:hidden!important;pointer-events:none!important
+}
+body:has(#r5ExplorerCard:not(.hidden):not(.r13Minimized)) #sg142MapQuickDock,
+body:has(#r5ExplorerCard:not(.hidden):not(.r13Minimized)) #sg142BLMLegend{
+ visibility:hidden!important;pointer-events:none!important
+}
+@media(max-width:900px) and (min-width:751px){
+ #r5ExplorerCard:not(.hidden):not(.r13Minimized){
+  left:calc(var(--desk-width,354px) + 10px)!important;
+  width:calc(100vw - var(--desk-width,354px) - 159px)!important;
+  max-height:min(64vh,calc(100vh - 145px))!important
+ }
+}
+@media(max-width:750px){
+ #r5ExplorerCard:not(.hidden):not(.r13Minimized){
+  top:calc(env(safe-area-inset-top,0px) + 125px)!important;
+  left:8px!important;right:8px!important;
+  width:calc(100vw - 16px)!important;
+  max-width:calc(100vw - 16px)!important;
+  max-height:min(48vh,380px,calc(100vh - 205px))!important;
+ }
+ body:has(#r5ExplorerCard:not(.hidden):not(.r13Minimized)) #mapTools,
+ body:has(#r5ExplorerCard:not(.hidden):not(.r13Minimized)) #deskQuickPlan{
+  visibility:hidden!important;pointer-events:none!important
+ }
+}
+@media(orientation:landscape) and (max-height:520px){
+ #r5ExplorerCard:not(.hidden):not(.r13Minimized){
+  max-height:min(52vh,calc(100vh - 140px))!important;
+  top:calc(env(safe-area-inset-top,0px) + 100px)!important
+ }
+}
+/* Temporarily yield the duplicate compact map key while a source-backed
+   dossier or restore tray is open; key remains in original Layers/Legend. */
+body:has(#r5ExplorerCard:not(.hidden):not(.r13Minimized)) #deskLegendDock,
+body:has(#r13RestoreDock.visible) #deskLegendDock{
+ visibility:hidden!important;pointer-events:none!important
+}
+/* Original mineral/claim record detail is a flex dialog. The R14 common
+   'position:relative' rule had shifted it to x-16,y-100 on a 390px phone.
+   Restore a bounded absolute window with reachable header and 2-axis scroll. */
+#detail:not(.hidden):not(.r13Minimized){
+ position:absolute!important;box-sizing:border-box!important;
+ top:calc(env(safe-area-inset-top,0px) + 109px)!important;
+ bottom:auto!important;
+ left:calc(var(--desk-width,354px) + 13px)!important;
+ right:auto!important;
+ margin:0!important;
+ width:min(500px,calc(100vw - var(--desk-width,354px) - 167px))!important;
+ min-width:0!important;max-width:calc(100vw - 20px)!important;
+ max-height:min(61vh,calc(100vh - 146px))!important;
+ overflow:hidden!important;z-index:315!important
+}
+#detail:not(.hidden) #detailBody{
+ min-height:0!important;overflow-x:auto!important;overflow-y:auto!important;
+ overscroll-behavior:contain;touch-action:pan-x pan-y
+}
+body:has(#detail:not(.hidden):not(.r13Minimized)) :is(#r13GlowKey,#deskLegendDock,#sg142MapQuickDock,#sg142BLMLegend){
+ visibility:hidden!important;pointer-events:none!important
+}
+/* If both native detail and a research card are open, put the native detail
+   in front while keeping the underlying POI record intact for restoration. */
+body:has(#detail:not(.hidden):not(.r13Minimized)) #r5ExplorerCard:not(.hidden):not(.r13Minimized){
+ visibility:hidden!important;pointer-events:none!important
+}
+@media(max-width:900px) and (min-width:751px){
+ #detail:not(.hidden):not(.r13Minimized){
+  left:calc(var(--desk-width,354px) + 10px)!important;
+  width:calc(100vw - var(--desk-width,354px) - 160px)!important
+ }
+}
+@media(max-width:750px){
+ #detail:not(.hidden):not(.r13Minimized){
+  top:calc(env(safe-area-inset-top,0px) + 125px)!important;
+  left:8px!important;right:8px!important;
+  width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;
+  max-height:min(49vh,390px,calc(100vh - 205px))!important
+ }
+ body:has(#detail:not(.hidden):not(.r13Minimized)) :is(#mapTools,#deskQuickPlan){
+  visibility:hidden!important;pointer-events:none!important
+ }
+}
+@media(orientation:landscape) and (max-height:520px){
+ #detail:not(.hidden):not(.r13Minimized){
+  top:calc(env(safe-area-inset-top,0px) + 100px)!important;
+  max-height:min(52vh,calc(100vh - 140px))!important
+ }
+}

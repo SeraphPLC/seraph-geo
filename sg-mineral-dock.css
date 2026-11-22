@@ -1,0 +1,86 @@
+/* Seraph Geo R14.3.1 desktop mineral and mode dock.
+ * Controls, not map symbology; scientific layer colors remain unchanged.
+ */
+#desktopWorkbench .deskViewStrip{display:none!important}
+#sgMineralDock{
+ position:absolute;z-index:39;top:86px;right:15px;width:284px;
+ background:#0c2848f5;color:#e5f1ff;
+ border:1px solid #6792c1;border-radius:14px;
+ box-shadow:0 12px 35px #07152b9c;
+ font:13px system-ui,-apple-system,sans-serif;
+ overflow:hidden;backdrop-filter:blur(8px);
+}
+#sgMineralDock *{box-sizing:border-box}
+.sgDockHead{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:7px;padding:12px 13px;background:#0a213b;border-bottom:1px solid #375d88;
+}
+.sgDockTitle strong{display:block;font-weight:750;font-size:16px;letter-spacing:.01em}
+.sgDockTitle small{display:block;font-size:10px;color:#a9cbed;padding-top:3px}
+.sgDockFold{background:#214b75;color:#f0f7ff;border:1px solid #5987b5;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+#sgDockContents{padding:11px 12px 12px;max-height:calc(100vh - 154px);overflow-y:auto;overscroll-behavior:contain}
+#sgDockContents h3{color:#dceeff;font-size:12px;text-transform:uppercase;letter-spacing:.055em;margin:4px 0 8px}
+.sgDockModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:13px}
+.sgDockMode{
+ border:1px solid #4674a8;background:#173a63;color:#e4f3ff;
+ border-radius:8px;font-weight:700;font-size:12px;min-height:36px;padding:7px 4px;cursor:pointer
+}
+.sgDockMode[aria-pressed=true]{background:#c1e1ff;color:#102a50;border-color:#deefff;box-shadow:0 0 0 1px #afd7ff}
+.sgDockAerial{margin:0 0 10px;font-size:11px;line-height:1.45;color:#f5ce94;border:1px solid #967441;border-radius:7px;padding:8px;background:#59422970}
+.sgDockAerial[hidden]{display:none}
+.sgDockSectionHead{display:flex;align-items:center;justify-content:space-between}
+#sgMineralSearch{
+ display:block;width:100%;min-height:38px;margin:0 0 8px;
+ padding:8px 10px;background:#e8f3ff;color:#142f4d;
+ border-radius:8px;border:1px solid #7ea4cb;font-size:13px
+}
+.sgDockList{display:block;overflow:auto;max-height:min(38vh,380px);padding-right:3px;overscroll-behavior:contain}
+.sgDockGroupName{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#8cb9ed;margin:10px 0 4px;padding:6px 2px 3px;border-bottom:1px solid #385b7e}
+.sgDockItem{display:flex;align-items:center;gap:9px;min-height:37px;padding:6px 4px;cursor:pointer;border-radius:6px}
+.sgDockItem:hover{background:#25517c}
+.sgDockItem[hidden]{display:none}
+.sgDockItem input{width:18px;height:18px;flex:0 0 18px;accent-color:#6ab6ff;cursor:pointer}
+.sgDockItemText{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex:1;min-width:0}
+.sgDockItemText strong{font-size:13px;color:#eef8ff}
+.sgDockItemText small{font-size:10px;color:#b7d4f2;text-align:right;line-height:1.3;white-space:normal}
+.sgDockItem[data-empty=true] .sgDockItemText small{color:#e5b88a}
+.sgDockActions,.sgDockJump{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 5px}
+.sgDockAction,.sgDockJump button{
+ background:#295581;color:#eff7ff;border:1px solid #6996c7;
+ border-radius:8px;padding:9px 6px;font-size:11px;font-weight:750;min-height:39px;cursor:pointer
+}
+.sgDockClear{background:#163d63}
+.sgDockJump{margin-top:5px}
+.sgDockJump button{background:transparent}
+.sgDockStatus{margin:9px 0 7px;font-size:11px;color:#d4ebff;line-height:1.5;min-height:31px}
+.sgDockCaution{font-size:10px;color:#bfd0df;line-height:1.5;margin:7px 0 0;padding-top:9px;border-top:1px solid #365879}
+#sgMineralDock.sgDockCollapsed{width:190px}
+#sgMineralDock.sgDockCollapsed #sgDockContents{display:none}
+#mapTools{right:307px!important}
+#deskQuickPlan{right:307px!important}
+html[data-seraph-skin=green] #sgMineralDock{background:#102f2beb;border-color:#6b9c88;color:#edffef}
+html[data-seraph-skin=green] .sgDockHead{background:#0c2621;border-color:#416b57}
+html[data-seraph-skin=green] .sgDockMode,
+html[data-seraph-skin=green] .sgDockAction{background:#24594a;border-color:#619d7b}
+html[data-seraph-skin=green] .sgDockMode[aria-pressed=true]{background:#d4f1d9;color:#133e2c}
+html[data-seraph-skin=green] .sgDockTitle small,
+html[data-seraph-skin=green] .sgDockGroupName{color:#a9d5b7}
+html[data-seraph-skin=green] .sgDockItem:hover{background:#285e4c}
+html[data-seraph-skin=green] .sgDockItem input{accent-color:#69c28b}
+html[data-seraph-skin=green] .sgDockItemText small{color:#b9decd}
+html[data-seraph-skin=green] .sgDockItemText strong{color:#f0fff1}
+html[data-seraph-skin=green] .sgDockCaution{color:#c5d7c9;border-color:#426b5b}
+#sgMineralDock button:focus-visible,#sgMineralDock input:focus-visible{outline:2px solid #a6d7ff;outline-offset:2px}
+@media(max-width:1100px){
+ #sgMineralDock{width:246px;right:9px;top:83px}
+ #mapTools{right:270px!important}
+ #deskQuickPlan{right:270px!important}
+ .sgDockModes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sgDockItemText small{font-size:9px}
+}
+@media(max-width:790px){
+ #sgMineralDock{top:80px;width:236px;right:6px}
+ #mapTools{right:255px!important}
+ #deskQuickPlan{right:255px!important}
+ #sgDockContents{max-height:calc(100vh - 130px)}
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "SERAPH_GEO_R19_BLM_SMA_BOUNDARY_SCREENING",
+  "disclaimer": "Surface management agency is NOT ownership, legal permission, private parcel line, or mineral claim status. No polygon means UNKNOWN, not private.",
+  "retrieved_date_utc": "2026-11-09",
+  "source": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1",
+  "provider_migration": "BLM advises migration from /arcgis/ to /natl/ by 2027-02-01. New endpoint returned HTTP403 from this machine and was not used.",
+  "processing": "Source generalized to 50m in EPSG3857 by ArcGIS and clipped to 2025 Census TIGER county boundaries; display scale approximate",
+  "sources": {
+    "BLM": {
+      "objectid": 31,
+      "raw_bytes": 1960635,
+      "raw_sha256": "37823a95b782e2f306f1045fc0a10245ba3cfccdf0030f7f7ab5b74b6144183b",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=31"
+    },
+    "USFS": {
+      "objectid": 468,
+      "raw_bytes": 1101303,
+      "raw_sha256": "3fff9a152cbd8d02d977ede31e5111843aa2d335c7544b08d6104f59f3db9916",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=468"
+    },
+    "BIA": {
+      "objectid": 160,
+      "raw_bytes": 159242,
+      "raw_sha256": "2ed01349bdd0686dc3dbe07b378d0ba716415d5e97b017b22b15e21219b2ca06",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=160"
+    },
+    "NPS": {
+      "objectid": 911,
+      "raw_bytes": 70170,
+      "raw_sha256": "94bf25c334a8f0344d7ab1443671f5596fa2ca11564179b32f0c2c9337ec0009",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=911"
+    },
+    "DOD": {
+      "objectid": 947,
+      "raw_bytes": 9254,
+      "raw_sha256": "238bbcdcaed1d7efd0232e757b1e69a9b0ea93fe4f57f50ed463a4ff101772a8",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=947"
+    },
+    "USBR": {
+      "objectid": 961,
+      "raw_bytes": 217879,
+      "raw_sha256": "c87b08bc37c3aadae416c25c49c73ca69e43702b0d64d54b1c9b6c8ffe12bdf2",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=961"
+    },
+    "USACE": {
+      "objectid": 976,
+      "raw_bytes": 59942,
+      "raw_sha256": "237ba7a2ee90b88eca0f3148e395e69622ad47f29ba8ec9270b06d5f13fa25fa",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=976"
+    },
+    "ST": {
+      "objectid": 1033,
+      "raw_bytes": 1534601,
+      "raw_sha256": "a92ef8256743dc8501031e510dee48f8e29a1a94b51fe726ea527d772c793ebf",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=1033"
+    },
+    "LG": {
+      "objectid": 1058,
+      "raw_bytes": 294769,
+      "raw_sha256": "6683eb968dd3bde6eb7e5544942dc006283af2482076162e91cad56e768d8a6d",
+      "uri": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?objectIds=1058"
+    }
+  },
+  "counties": {
+    "Jackson": {
+      "agency_features": 8,
+      "groups": {
+        "USACE": 1,
+        "USBR": 1,
+        "BLM": 1,
+        "USFS": 1,
+        "ST": 1,
+        "DOD": 1,
+        "NPS": 1,
+        "LG": 1
+      },
+      "bytes": 400413,
+      "sha256": "390dfbe9dcfbfcac9a9910f52d1e01b12a9f357cd400982bae4fd7ee58dc5a13",
+      "path": "data/r19/access/sma/blm_sma_jackson.geojson",
+      "geometry_types": {
+        "MultiPolygon": 7,
+        "Polygon": 1
+      }
+    },
+    "Josephine": {
+      "agency_features": 5,
+      "groups": {
+        "BLM": 1,
+        "USFS": 1,
+        "ST": 1,
+        "NPS": 1,
+        "LG": 1
+      },
+      "bytes": 276612,
+      "sha256": "27048c126848392e6c3099320288e706164e9c72cc1e2c306c4b08ed95fc9d2b",
+      "path": "data/r19/access/sma/blm_sma_josephine.geojson",
+      "geometry_types": {
+        "MultiPolygon": 5
+      }
+    }
+  },
+  "status": "SCREENING_CANDIDATE_NOT_RIGHTS",
+  "postprocess": "Remove non-polygon components from GeoJSON GeometryCollection without inventing land access"
+}

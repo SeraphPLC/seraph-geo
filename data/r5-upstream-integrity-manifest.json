@@ -1,0 +1,43 @@
+{
+  "schema": "seraph-r5-usgs3dhp-verified-offline-pack-v1",
+  "generated_utc": "2026-11-07T04:14:50.547451+00:00",
+  "source": "USGS 3DHP directed flowline network + DOGAMI OGDC-8 mapped bedrock + OSM intersection screen",
+  "source3dhp_url": "https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer/50",
+  "records": {
+    "source_flowlines": 1233,
+    "admitted_directed": 1190,
+    "connected_mainstem_links": 1126,
+    "mapped_contacts": 1048,
+    "eligible_snap_contacts": 19,
+    "dogami_line_samples": 3457,
+    "dem_reaches": 1190,
+    "dem_opposing": 2
+  },
+  "files": [
+    {
+      "role": "network",
+      "url": "./data/r5-directed-upstream-pilot.json",
+      "bytes": 2114440,
+      "sha256": "ffb3b8fe1432f628b455128a3cd05e9ef1cb7256b94104452e8fb48cb35e939b"
+    },
+    {
+      "role": "geology",
+      "url": "./data/r5-upstream-geology-samples.json",
+      "bytes": 245807,
+      "sha256": "05faaabb3877c24265a4a8f2056e36ba6d9a271c8225df171fb2d021a8de6fa7"
+    },
+    {
+      "role": "contacts",
+      "url": "./data/r5-stream-bedrock-contact-screening.geojson",
+      "bytes": 870732,
+      "sha256": "70cc133a332660db9dd81b744079bd55bd569b5fc88a10002de31163bdbfe5ab"
+    },
+    {
+      "role": "dem",
+      "url": "./data/r5-3dep-gradient-sample.json",
+      "bytes": 139191,
+      "sha256": "5fce732bf5688e02e9ad50b3cd3325fa171c049cdc8a75fd2ecbe87ab8856d09"
+    }
+  ],
+  "limits": "No complete watershed, independent DEM-conditioned drainage, verified crystal release, property rights, access or physical iPhone qualification."
+}

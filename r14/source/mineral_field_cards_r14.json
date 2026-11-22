@@ -1,0 +1,839 @@
+{
+  "schema": "SERAPH_GEO_R14_FIELD_GUIDE_V1",
+  "provenance": "Static editorial mineral appearance guide for documented DOGAMI commodities and mapped rock context; never an on-site mineral identification or ore probability.",
+  "offline": true,
+  "visuals": "schematic local illustrations, NOT photographs of actual site material",
+  "as_of": "2026-11-12",
+  "source_links": [
+    {
+      "title": "Utah Geological Survey - How geologists identify minerals",
+      "url": "https://geology.utah.gov/map-pub/survey-notes/glad-you-asked/how-do-geologists-identify-minerals/"
+    },
+    {
+      "title": "BLM Oregon/Washington rock collecting guide",
+      "url": "https://www.blm.gov/sites/default/files/docs/2024-07/orwa-rock-collect-guide.pdf"
+    },
+    {
+      "title": "BLM collecting on public lands",
+      "url": "https://www.blm.gov/Learn/Can-I-Keep-This"
+    },
+    {
+      "title": "US Forest Service collecting on National Forest System lands",
+      "url": "https://www.fs.usda.gov/media/237125"
+    },
+    {
+      "title": "Oregon Department of State Lands collecting and exploration permissions",
+      "url": "https://www.oregon.gov/dsl/lands/pages/authorizations.aspx"
+    }
+  ],
+  "caution": "Mapped active claims, mineral withdrawals, private mineral estates, protected areas and state-owned mineral-rights rules affect collection. A negative map hit does not establish access. Never disturb archaeological or historic mine sites.",
+  "legal_gate": {
+    "unknown": "Ownership and collecting permissions NOT verified. Observe only until checked with land manager/claimholder.",
+    "flagged": "Claim or withdrawal geometry intersects the reference point. No tools for collection without verified current authority and claimholder/land-manager permission.",
+    "not_flagged": "No mapped intersection in this historical screening is NOT evidence of open mineral title. Verify ownership, surface status, local closures and claimholder rights first."
+  },
+  "generic_tools": [
+    "10× hand lens",
+    "Phone/camera and field notebook",
+    "Work gloves and sturdy footwear",
+    "Safety glasses for any authorized sample work"
+  ],
+  "kits": {
+    "observe": [
+      "Phone camera",
+      "10× hand lens (without touching an unknown sample)"
+    ],
+    "surface": [
+      "10× hand lens",
+      "Small padded sample bag",
+      "Soft brush or small water bottle for a *loose* stone"
+    ],
+    "pan": [
+      "Gold pan",
+      "Small hand trowel (only if permitted)",
+      "Fine classifier and specimen vial"
+    ],
+    "rock": [
+      "10× hand lens",
+      "Safety glasses",
+      "Small rock pick and hand chisel (only where explicitly allowed and rock is stable)"
+    ],
+    "fragile": [
+      "10× hand lens",
+      "Soft brush",
+      "Padded specimen box"
+    ],
+    "magnet": [
+      "10× hand lens",
+      "Small magnet",
+      "Specimen bag for already-loose material"
+    ]
+  },
+  "crowbar_note": "Two crowbars are not a minimal recreational kit. A compact folding shovel/pick may help with shallow permitted work; avoid prying slopes, mine openings or intact outcrops without explicit excavation authorization and competent site safety assessment.",
+  "entries": [
+    {
+      "id": "gold",
+      "name": "Gold",
+      "aliases": [
+        "gold",
+        "native gold",
+        "au"
+      ],
+      "appearance": "Soft buttery-yellow dense flakes, flattened nuggets or wiry grains; yellow even in shade.",
+      "lookalike": "Often confused with brassy pyrite (cubic, brittle) or lightweight mica.",
+      "check": "A field pan separates dense loose grains; identity still needs verification.",
+      "kit": "pan",
+      "risk": "ordinary",
+      "diagram": "flakes",
+      "color": "#e4b743",
+      "scope": "record",
+      "caution": "Pan is useful for placer sediment only, not a hard-rock lode."
+    },
+    {
+      "id": "silver",
+      "name": "Silver-bearing ore",
+      "aliases": [
+        "silver",
+        "native silver",
+        "ag"
+      ],
+      "appearance": "Native silver can be tarnished gray wires or dendrites; silver-bearing ore is often dark gray rather than shiny.",
+      "lookalike": "Galena or other lead-gray sulfides may mimic silver; a shiny speck does not establish silver content.",
+      "check": "A laboratory assay, not color alone, distinguishes most silver-bearing ores.",
+      "kit": "rock",
+      "risk": "dust",
+      "diagram": "massive",
+      "color": "#aebcc9",
+      "scope": "record",
+      "caution": "Do not grind ore samples or breathe dust."
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum-group material",
+      "aliases": [
+        "platinum",
+        "palladium",
+        "rhodium",
+        "iridium",
+        "osmium",
+        "ruthenium",
+        "pgm"
+      ],
+      "appearance": "Rare heavy silvery-gray grains may occur with dark sands; visual recognition is unreliable.",
+      "lookalike": "Magnetite and other dark heavy grains look similar in stream sediments.",
+      "check": "High density is not enough; only a qualified assay confirms PGM.",
+      "kit": "magnet",
+      "risk": "dust",
+      "diagram": "grains",
+      "color": "#9eaab8",
+      "scope": "record",
+      "caution": "Do not claim a PGM identification from a visible speck."
+    },
+    {
+      "id": "copper",
+      "name": "Copper-bearing minerals",
+      "aliases": [
+        "copper",
+        "cu",
+        "malachite",
+        "azurite",
+        "chalcopyrite"
+      ],
+      "appearance": "Possible green malachite stains, blue azurite or brassy chalcopyrite grains; actual copper-bearing rock varies.",
+      "lookalike": "Green serpentine and iron staining are not evidence of copper alone.",
+      "check": "Check unweathered texture with a hand lens; laboratory tests confirm composition.",
+      "kit": "rock",
+      "risk": "dust",
+      "diagram": "stained",
+      "color": "#5dad7e",
+      "scope": "record",
+      "caution": "Avoid hammering dusty sulfide rock."
+    },
+    {
+      "id": "chromite",
+      "name": "Chromite / chromium ore",
+      "aliases": [
+        "chromium",
+        "chromite"
+      ],
+      "appearance": "Heavy black to brownish-black granular or metallic-looking grains, sometimes embedded in dark ultramafic rocks.",
+      "lookalike": "Magnetite is often more magnetic; dark appearance alone is not diagnostic.",
+      "check": "Small magnet and streak on a loose sample can narrow possibilities; laboratory ID needed.",
+      "kit": "magnet",
+      "risk": "dust",
+      "diagram": "grains",
+      "color": "#424a51",
+      "scope": "record",
+      "caution": "Avoid making airborne mineral dust."
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel-bearing minerals",
+      "aliases": [
+        "nickel",
+        "pentlandite"
+      ],
+      "appearance": "Yellow-bronze metallic sulfide flecks or dark weathered ultramafic rock; no single reliable appearance.",
+      "lookalike": "Pyrrhotite or chalcopyrite can look similar.",
+      "check": "Mineral testing is required; do not assume visible nickel from the bedrock color.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "grains",
+      "color": "#8e9b77",
+      "scope": "record",
+      "caution": "Nickel sulfide dust can be hazardous. Do not break, grind or collect unknown ore."
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt-bearing minerals",
+      "aliases": [
+        "cobalt",
+        "cobaltite"
+      ],
+      "appearance": "Some cobalt ores are gray metallic crystals or pinkish oxidation coatings; most need analytical confirmation.",
+      "lookalike": "Iron/copper minerals and staining are common lookalikes.",
+      "check": "Record a photograph; color is insufficient for identification.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "grains",
+      "color": "#8a87bd",
+      "scope": "record",
+      "caution": "Avoid contact, dust and field processing of unknown cobalt-bearing ore."
+    },
+    {
+      "id": "iron",
+      "name": "Iron oxides / iron ore",
+      "aliases": [
+        "iron",
+        "hematite",
+        "magnetite",
+        "limonite"
+      ],
+      "appearance": "Hematite may be red-brown or steel-gray and gives a reddish-brown streak; magnetite is black and strongly magnetic.",
+      "lookalike": "Black chromite or manganese oxides can resemble magnetite.",
+      "check": "A small magnet and streak of a *loose* specimen distinguish some types.",
+      "kit": "magnet",
+      "risk": "dust",
+      "diagram": "stained",
+      "color": "#9b604e",
+      "scope": "record",
+      "caution": "Use only non-destructive checks when a specimen or site is protected."
+    },
+    {
+      "id": "manganese",
+      "name": "Manganese minerals",
+      "aliases": [
+        "manganese",
+        "pyrolusite"
+      ],
+      "appearance": "Black to charcoal coatings, earthy lumps or branching dendritic patterns on rock.",
+      "lookalike": "Iron oxides and natural black coatings can look similar.",
+      "check": "Document the pattern; visual identification is only preliminary.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "dendrite",
+      "color": "#42404c",
+      "scope": "record",
+      "caution": "Do not inhale black oxide dust or abrade manganese coatings."
+    },
+    {
+      "id": "tungsten",
+      "name": "Tungsten minerals",
+      "aliases": [
+        "tungsten",
+        "scheelite",
+        "wolframite"
+      ],
+      "appearance": "Scheelite may form heavy pale cream, honey or brown grains; wolframite may be dark bladed crystals.",
+      "lookalike": "Quartz, feldspar and other dark oxides can look similar.",
+      "check": "Some scheelite fluoresces under suitable UV, but absence/presence is not proof.",
+      "kit": "rock",
+      "risk": "dust",
+      "diagram": "blades",
+      "color": "#8c7761",
+      "scope": "record",
+      "caution": "Avoid unsupported night exploration and do not stare into UV lights."
+    },
+    {
+      "id": "molybdenum",
+      "name": "Molybdenite / molybdenum ore",
+      "aliases": [
+        "molybdenum",
+        "molybdenite"
+      ],
+      "appearance": "Soft lead-gray to silvery platy flakes with a slightly greasy metallic luster.",
+      "lookalike": "Graphite and mica are common lookalikes.",
+      "check": "Photograph loose platy grains, do not rub suspected mineral powders.",
+      "kit": "observe",
+      "risk": "dust",
+      "diagram": "plates",
+      "color": "#7d8590",
+      "scope": "record",
+      "caution": "Avoid dust; site association requires confirmation."
+    },
+    {
+      "id": "lead",
+      "name": "Lead-bearing ore (galena)",
+      "aliases": [
+        "lead",
+        "galena",
+        "pb"
+      ],
+      "appearance": "Galena can be very heavy, lead-gray, metallic, with flat cubic cleavage faces.",
+      "lookalike": "Silver ore or graphite may appear gray and reflective.",
+      "check": "Only a source-aware mineral test or assay can confirm lead content.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "cubes",
+      "color": "#626c78",
+      "scope": "record",
+      "caution": "Toxic lead dust: no scraping, grinding, dry brushing, or collecting without appropriate authority."
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc-bearing ore (sphalerite)",
+      "aliases": [
+        "zinc",
+        "sphalerite"
+      ],
+      "appearance": "Sphalerite may look honey-yellow, reddish-brown or nearly black, sometimes with a resinous shine.",
+      "lookalike": "Brown garnet, dark glass and other sulfides can look similar.",
+      "check": "Hardness and crystal shape on an already loose sample help, but assay is decisive.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "crystals",
+      "color": "#7e604b",
+      "scope": "record",
+      "caution": "Possible heavy-metal dust: observe without disturbing."
+    },
+    {
+      "id": "antimony",
+      "name": "Antimony minerals (stibnite)",
+      "aliases": [
+        "antimony",
+        "stibnite"
+      ],
+      "appearance": "Stibnite may make lead-gray metallic needles or radiating bladed clusters.",
+      "lookalike": "Other silvery sulfides or dark needle-shaped minerals can resemble it.",
+      "check": "Use photographs and source records; no scraping or touch identification.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "needles",
+      "color": "#666f86",
+      "scope": "record",
+      "caution": "Potentially toxic antimony compounds; do not break or collect unknown material."
+    },
+    {
+      "id": "arsenic",
+      "name": "Arsenic-bearing minerals",
+      "aliases": [
+        "arsenic",
+        "arsenopyrite",
+        "realgar",
+        "orpiment"
+      ],
+      "appearance": "Arsenopyrite may be tin-white to steel-gray metallic grains; realgar can be red-orange and orpiment yellow.",
+      "lookalike": "Pyrite, quartz-stained coatings and other sulfides may resemble these.",
+      "check": "Appearance cannot establish safety or mineral identity; qualified analysis required.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "grains",
+      "color": "#cc8e57",
+      "scope": "record",
+      "caution": "Potentially poisonous material. Do not touch, break, wash, heat or collect."
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury-bearing minerals (cinnabar)",
+      "aliases": [
+        "mercury",
+        "cinnabar",
+        "quicksilver"
+      ],
+      "appearance": "Cinnabar can form red to scarlet earthy coatings or small crystals; liquid mercury may look like silver droplets.",
+      "lookalike": "Red iron oxide, realgar and dyed material are lookalikes.",
+      "check": "Document from a distance; do not perform streak or heating tests.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "stained",
+      "color": "#bf4250",
+      "scope": "record",
+      "caution": "Mercury-bearing ore is a toxic exposure hazard. No excavation, crushing, heating or handling."
+    },
+    {
+      "id": "uranium",
+      "name": "Uranium-bearing material",
+      "aliases": [
+        "uranium",
+        "uraninite",
+        "autunite"
+      ],
+      "appearance": "Some secondary minerals form yellow or green crusts or thin plates; many uranium ores are dark and unremarkable.",
+      "lookalike": "Yellow/green crusts also occur in harmless common minerals; color cannot determine radioactivity.",
+      "check": "Use official records and professional radiological analysis, not appearance alone.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "plates",
+      "color": "#9aab3e",
+      "scope": "record",
+      "caution": "Potential radiological and chemical hazard. Do not handle, disturb, collect, transport or process."
+    },
+    {
+      "id": "pyrite",
+      "name": "Pyrite",
+      "aliases": [
+        "pyrite",
+        "fools gold",
+        "iron sulfide"
+      ],
+      "appearance": "Bright brass-yellow metallic cubes or striated grains that can crumble under force.",
+      "lookalike": "Gold is deeper yellow, denser and malleable, rarely forms the same sharp cubes.",
+      "check": "Observe crystal faces with a hand lens; avoid scratching valuable specimens.",
+      "kit": "surface",
+      "risk": "dust",
+      "diagram": "cubes",
+      "color": "#b99547",
+      "scope": "record",
+      "caution": "Sulfide dust and drainage can be hazardous; avoid crushing."
+    },
+    {
+      "id": "sulfur",
+      "name": "Sulfur",
+      "aliases": [
+        "sulfur",
+        "sulphur"
+      ],
+      "appearance": "Bright lemon-yellow waxy crystals or crusts, often relatively soft and brittle.",
+      "lookalike": "Yellow iron stains, orpiment and pollen-like coatings are common lookalikes.",
+      "check": "Use only visual documentation where an unknown yellow crust might be hazardous.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "crystals",
+      "color": "#edca53",
+      "scope": "record",
+      "caution": "Do not heat or breathe unknown yellow crusts; some lookalikes are toxic."
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz / rock crystal",
+      "aliases": [
+        "quartz",
+        "rock crystal",
+        "quartz crystal",
+        "silica vein"
+      ],
+      "appearance": "Clear, smoky or milky glassy crystals, commonly six-sided prisms with pointed terminations; massive quartz breaks irregularly.",
+      "lookalike": "Calcite is softer and cleaves into rhombs; glass often has bubbles or curved fracture.",
+      "check": "Mohs ~7; scratches ordinary glass, but do not damage protected sites or valued specimens.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "prism",
+      "color": "#d1e4e9",
+      "scope": "record",
+      "caution": "A crystal pocket is NOT implied by a quartz-rich map label."
+    },
+    {
+      "id": "calcite",
+      "name": "Calcite",
+      "aliases": [
+        "calcite",
+        "optical calcite"
+      ],
+      "appearance": "White, clear or honey-colored rhombohedral cleavage pieces; some form crystal clusters.",
+      "lookalike": "Quartz is harder, lacks rhombohedral cleavage, and scratches glass readily.",
+      "check": "Mohs ~3: copper coin can scratch a loose non-valuable sample; do not use acid on unknown material.",
+      "kit": "fragile",
+      "risk": "ordinary",
+      "diagram": "rhomb",
+      "color": "#e6d6b8",
+      "scope": "record",
+      "caution": "Calcite is fragile; avoid prying apart host rock."
+    },
+    {
+      "id": "serpentine",
+      "name": "Serpentine / serpentinite",
+      "aliases": [
+        "serpentine",
+        "serpentinite",
+        "serpentinized"
+      ],
+      "appearance": "Mottled green to green-black waxy or soapy-looking rock; sometimes polished-looking surfaces.",
+      "lookalike": "Jade or chlorite-rich rocks may look similar.",
+      "check": "Use color, texture and mapped unit context, not a single scratch test.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "mottled",
+      "color": "#73996e",
+      "scope": "record",
+      "caution": "Fibrous veins can contain asbestos minerals. Never hammer, saw, break or create dust."
+    },
+    {
+      "id": "feldspar",
+      "name": "Feldspar",
+      "aliases": [
+        "feldspar",
+        "orthoclase",
+        "plagioclase"
+      ],
+      "appearance": "White, cream or pink blocky crystals, often with two flat cleavage directions.",
+      "lookalike": "Quartz is glassier and lacks clean cleavage planes.",
+      "check": "Mohs about 6; use cleavage and a hand lens on a detached natural piece.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "blocks",
+      "color": "#d6b9a8",
+      "scope": "record",
+      "caution": "Map association does not prove collectible crystals."
+    },
+    {
+      "id": "zeolite",
+      "name": "Zeolite group",
+      "aliases": [
+        "zeolite",
+        "heulandite",
+        "stilbite",
+        "natrolite"
+      ],
+      "appearance": "Possible pale needles, fan-like blades, sheaves or tiny plates in volcanic rock cavities; group forms vary widely.",
+      "lookalike": "Calcite, gypsum and other pale fragile cavity crystals look similar.",
+      "check": "Hand lens and crystal habit are informative, but species identification often needs lab methods.",
+      "kit": "fragile",
+      "risk": "ordinary",
+      "diagram": "needles",
+      "color": "#e9dfc5",
+      "scope": "record",
+      "caution": "Fragile cavity minerals; never pry unstable cliffs or cavities."
+    },
+    {
+      "id": "agate",
+      "name": "Agate",
+      "aliases": [
+        "agate",
+        "banded chalcedony"
+      ],
+      "appearance": "Rounded/waxy pebbles, often partly translucent with curved parallel color bands.",
+      "lookalike": "Banded calcite is softer; jasper is usually more opaque.",
+      "check": "Wet a naturally loose pebble to reveal bands; hardness ~6.5–7.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "bands",
+      "color": "#ba956d",
+      "scope": "candidate",
+      "caution": "Presence requires independent confirmation; a map alone does not locate agate."
+    },
+    {
+      "id": "jasper",
+      "name": "Jasper",
+      "aliases": [
+        "jasper"
+      ],
+      "appearance": "Opaque waxy red, yellow, brown or green silica with irregular patches or patterns.",
+      "lookalike": "Iron-stained sandstone may resemble jasper but is often grainier/softer.",
+      "check": "Look for dense fine-grained texture and conchoidal edges in naturally broken specimens.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "pebble",
+      "color": "#b95647",
+      "scope": "candidate",
+      "caution": "A colored rock is not automatically jasper."
+    },
+    {
+      "id": "chalcedony",
+      "name": "Chalcedony",
+      "aliases": [
+        "chalcedony",
+        "chrysoprase"
+      ],
+      "appearance": "Waxy translucent to opaque silica, sometimes pale blue, gray or apple-green.",
+      "lookalike": "Opal, agate and glass can look similar.",
+      "check": "Microcrystalline silica is tough and commonly curves at fractures.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "pebble",
+      "color": "#a0caba",
+      "scope": "candidate",
+      "caution": "Reported context alone cannot establish a deposit."
+    },
+    {
+      "id": "opal",
+      "name": "Opal",
+      "aliases": [
+        "opal"
+      ],
+      "appearance": "Waxy or glassy silica, sometimes milky or translucent; play-of-color occurs only in certain opal varieties.",
+      "lookalike": "Quartz and chalcedony look similar; not all opal displays rainbow flashes.",
+      "check": "Hydration and precise optical behavior require expert checking, not field assumptions.",
+      "kit": "fragile",
+      "risk": "ordinary",
+      "diagram": "glassy",
+      "color": "#e3dbe2",
+      "scope": "candidate",
+      "caution": "Keep fragile specimens cushioned; avoid heat."
+    },
+    {
+      "id": "garnet",
+      "name": "Garnet",
+      "aliases": [
+        "garnet",
+        "almandine"
+      ],
+      "appearance": "Hard red-brown, burgundy, orange or green crystals, often roughly 12-sided and glassy.",
+      "lookalike": "Dark iron oxides and rounded glass pebbles may be mistaken for garnet.",
+      "check": "Crystal habit and ~6.5–7.5 hardness help only with loose samples.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "crystals",
+      "color": "#9f5764",
+      "scope": "candidate",
+      "caution": "No crystal pocket is implied by regional metamorphic mapping."
+    },
+    {
+      "id": "jade",
+      "name": "Jade / nephrite",
+      "aliases": [
+        "jade",
+        "nephrite"
+      ],
+      "appearance": "Tough dense green to gray-green, waxy or slightly fibrous-looking stone with smooth edges.",
+      "lookalike": "Serpentine can be very similar; true identification requires mineral testing.",
+      "check": "Toughness and texture are clues, not proof of jade.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "mottled",
+      "color": "#57937e",
+      "scope": "candidate",
+      "caution": "Do not saw or grind unknown green rock; fibrous minerals may be hazardous."
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "aliases": [
+        "obsidian",
+        "volcanic glass"
+      ],
+      "appearance": "Black to smoky-brown glassy volcanic rock with curved shell-like fractures and very sharp edges.",
+      "lookalike": "Industrial glass and dark chalcedony may resemble it.",
+      "check": "Glass-like luster and conchoidal fractures are cues; avoid touching sharp edges.",
+      "kit": "surface",
+      "risk": "sharp",
+      "diagram": "glassy",
+      "color": "#353f50",
+      "scope": "candidate",
+      "caution": "Sharp freshly fractured edges; wear gloves and avoid making new flakes."
+    },
+    {
+      "id": "petrified-wood",
+      "name": "Petrified wood",
+      "aliases": [
+        "petrified wood",
+        "silicified wood"
+      ],
+      "appearance": "Stone retaining wood-grain patterns, growth rings or bark-like texture; colors vary.",
+      "lookalike": "Iron-banded sedimentary rocks can mimic wood texture.",
+      "check": "Check whether the texture repeats like grain; do not collect without site-specific authorization.",
+      "kit": "surface",
+      "risk": "ordinary",
+      "diagram": "wood",
+      "color": "#b78e67",
+      "scope": "candidate",
+      "caution": "Separate location quotas and protected fossil/cultural restrictions may apply."
+    },
+    {
+      "id": "barite",
+      "name": "Barite / barium minerals",
+      "aliases": [
+        "barite",
+        "baryte",
+        "barium"
+      ],
+      "appearance": "Heavy white, honey or gray bladed/tabular crystals; often much denser than expected.",
+      "lookalike": "Calcite and gypsum can look similar but are generally less dense.",
+      "check": "A loose piece's unusual heaviness and blade shape are useful clues.",
+      "kit": "fragile",
+      "risk": "dust",
+      "diagram": "blades",
+      "color": "#d5c9ad",
+      "scope": "record",
+      "caution": "Avoid dust from unknown industrial minerals."
+    },
+    {
+      "id": "limestone",
+      "name": "Limestone (rock context)",
+      "aliases": [
+        "limestone",
+        "carbonate rock"
+      ],
+      "appearance": "Usually gray, tan or creamy fine-grained sedimentary stone, sometimes with shell-like fossils.",
+      "lookalike": "Dolomite and marble may look similar.",
+      "check": "Calcite-rich rock often softer than quartz-rich rock; mapped unit only, not a collectible deposit.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "layered",
+      "color": "#adb0a6",
+      "scope": "context",
+      "caution": "No fossils should be removed where protected, and no access is implied."
+    },
+    {
+      "id": "basalt",
+      "name": "Basalt (rock context)",
+      "aliases": [
+        "basalt",
+        "basaltic"
+      ],
+      "appearance": "Dark gray to nearly black fine-grained volcanic rock; occasional small bubble cavities.",
+      "lookalike": "Andesite and dark industrial slag can resemble basalt.",
+      "check": "Check uniform fine grain and vesicles; bedrock label does not prove open cavity crystals.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "rock",
+      "color": "#4e5a65",
+      "scope": "context",
+      "caution": "Basalt host rock does not guarantee zeolites or gems."
+    },
+    {
+      "id": "andesite",
+      "name": "Andesite (rock context)",
+      "aliases": [
+        "andesite",
+        "augite andesite"
+      ],
+      "appearance": "Medium- to dark-gray volcanic rock, sometimes with visible light feldspar specks.",
+      "lookalike": "Basalt and altered volcanic rocks can look similar.",
+      "check": "A mapped lithology is a broad field context, not a specimen-level ID.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "speckle",
+      "color": "#747b79",
+      "scope": "context",
+      "caution": "No collectible ore species can be inferred from 'andesite' alone."
+    },
+    {
+      "id": "granite",
+      "name": "Granite / diorite (rock context)",
+      "aliases": [
+        "granite",
+        "diorite",
+        "granodiorite"
+      ],
+      "appearance": "Salt-and-pepper to coarse speckled intrusive rock with visible interlocking light/dark minerals.",
+      "lookalike": "Gabbro or altered volcanic rocks can look similar.",
+      "check": "Check grain size and interlocking crystals, then consult geologic map.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "speckle",
+      "color": "#c1b9ab",
+      "scope": "context",
+      "caution": "Rock name alone does not certify crystal pockets or gem quality."
+    },
+    {
+      "id": "marble",
+      "name": "Marble / metamorphic carbonate",
+      "aliases": [
+        "marble",
+        "metamorphosed limestone"
+      ],
+      "appearance": "White, gray, cream or veined crystalline rock, often with sugary texture.",
+      "lookalike": "Quartzite and massive vein quartz may resemble marble.",
+      "check": "Calcite-rich marble is softer and cleaves differently from quartzite.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "rock",
+      "color": "#d8d0c7",
+      "scope": "context",
+      "caution": "Rock unit is mapped, not sampled at the clicked point."
+    },
+    {
+      "id": "schist",
+      "name": "Schist / metamorphic rock",
+      "aliases": [
+        "schist",
+        "phyllite",
+        "metasedimentary",
+        "metavolcanic"
+      ],
+      "appearance": "Layered or foliated rock with shiny mica flakes, sometimes folded or banded.",
+      "lookalike": "Shale, slate and streaked igneous rocks can resemble it.",
+      "check": "Foliation and mineral alignment are clues; not evidence of visible gemstones.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "layered",
+      "color": "#93989a",
+      "scope": "context",
+      "caution": "Do not dig in potentially unstable foliated outcrops."
+    },
+    {
+      "id": "sandstone",
+      "name": "Sandstone / sedimentary rock",
+      "aliases": [
+        "sandstone",
+        "conglomerate",
+        "sedimentary rocks",
+        "gravel",
+        "sand deposit"
+      ],
+      "appearance": "Grainy layered tan, red, gray or brown rock; conglomerate contains rounded pebbles.",
+      "lookalike": "Weathered granite or cemented industrial fill can look similar.",
+      "check": "Use grain size, bedding and natural breaks; rock label does not guarantee agates or gold.",
+      "kit": "observe",
+      "risk": "dust",
+      "diagram": "layered",
+      "color": "#c3a481",
+      "scope": "context",
+      "caution": "Stream-bank disturbance may require separate waterway permissions."
+    },
+    {
+      "id": "silica-sand",
+      "name": "Silica sand and pebbles",
+      "aliases": [
+        "silica sand",
+        "silica sand and pebbles",
+        "industrial sand"
+      ],
+      "appearance": "Loose pale quartz-rich sand and rounded pebbles; quartz grains are hard, glassy under a lens.",
+      "lookalike": "Many sand mixtures contain feldspar and other minerals; silica content is not visible reliably.",
+      "check": "Hand lens helps observe grain shape; laboratory analysis determines silica content.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "grains",
+      "color": "#cbb99b",
+      "scope": "record",
+      "caution": "Respirable crystalline silica dust is hazardous; no dry sieving or crushing."
+    },
+    {
+      "id": "gemstone",
+      "name": "Unspecified gemstone material",
+      "aliases": [
+        "gemstone",
+        "gemstones",
+        "gem material",
+        "gemstone material"
+      ],
+      "appearance": "Appearance cannot be predicted: gemstones vary from opaque pebbles to clear crystals.",
+      "lookalike": "Many ordinary minerals and glass resemble gems.",
+      "check": "No reliable field identification without a documented species and testing.",
+      "kit": "observe",
+      "risk": "ordinary",
+      "diagram": "unknown",
+      "color": "#89b2b0",
+      "scope": "record",
+      "caution": "This historical commodity label does not identify a particular gemstone."
+    },
+    {
+      "id": "energy",
+      "name": "Unspecified energy minerals",
+      "aliases": [
+        "energy minerals",
+        "energy mineral"
+      ],
+      "appearance": "No reliable visible appearance can be determined from this category alone.",
+      "lookalike": "Some energy minerals pose radiological or toxic risks.",
+      "check": "Treat as unknown until a specific verified source identifies the species.",
+      "kit": "observe",
+      "risk": "high",
+      "diagram": "unknown",
+      "color": "#9f9a65",
+      "scope": "record",
+      "caution": "Do not collect or disturb unspecified energy-bearing material."
+    }
+  ]
+}

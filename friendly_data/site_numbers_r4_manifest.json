@@ -1,0 +1,17 @@
+{
+  "files": {
+    "site_numbers": {
+      "bytes": 636863,
+      "name": "site_numbers_r4.json",
+      "sha256": "8d9a4d1fba6f7ba7f7f7bc9382af6806f24b96242ae7e6a2dff1b33f03f233d3"
+    }
+  },
+  "flow_count": 119,
+  "measurement_date_explicit_known_count": 0,
+  "schema": "SERAPH_GEO_SITE_NUMBERS_MANIFEST_R4",
+  "source_record_count": 690,
+  "source_snapshot_sha256": "4f0c2d35084460585ead6bd32fc5b7bcfe269515297965442f6f59e51491278d",
+  "source_url": "https://gis.dogami.oregon.gov/arcgis/rest/services/Public/GTILO2/MapServer/1",
+  "status": "Historical source records, no live readings",
+  "temperature_count": 493
+}

@@ -1,0 +1,47 @@
+{
+  "attribution": "OpenStreetMap contributors via Geofabrik Oregon",
+  "bbox": [
+    -124.22,
+    41.95,
+    -122.05,
+    43.12
+  ],
+  "bytes": 4588791,
+  "features": 18293,
+  "geometry_generalization": "Ramer-Douglas-Peucker on equirectangular XY, tolerance 0.00035 degrees (~39m latitude), vertices rounded to six decimals; endpoints retained.",
+  "license": "ODbL-1.0",
+  "output": "./data/r5-osm-regional-overview.geojson",
+  "road_selection": [
+    "motorway",
+    "motorway_link",
+    "primary",
+    "primary_link",
+    "residential",
+    "secondary",
+    "secondary_link",
+    "tertiary",
+    "tertiary_link",
+    "trunk",
+    "trunk_link",
+    "unclassified"
+  ],
+  "roads": 15267,
+  "schema": "seraph-geo-r5-offline-regional-overview-v1",
+  "sha256": "949fbc6d12b2e784e6e6705f1a4ba4975843e9c8beb249193de1b54e93b8529e",
+  "source": "OpenStreetMap via Geofabrik Oregon 2026-11-05",
+  "sources": [
+    {
+      "features": 69018,
+      "sha256": "8345008747d2392834f669cce41dc3ccc70d6a182e6e4bb61a6fd62420c92882",
+      "url": "./data/osm_sw_oregon_roads.geojson"
+    },
+    {
+      "features": 52258,
+      "sha256": "9cbdf49caed7035e4ebddf265d760cf65e28b58816a29ab4fd68360e38baccd6",
+      "url": "./data/osm_sw_oregon_waterways.geojson"
+    }
+  ],
+  "warning": "Source-backed cartographic preview only, not complete regional coverage of road types, watercourses or geology. Local ODbL attribution required; no legal access, route, slope or field safety guarantee.",
+  "water_selection": "river plus OSM stream if bounding-box longitude-span + latitude-span >= 0.014 degrees",
+  "waterways": 3026
+}

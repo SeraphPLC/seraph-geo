@@ -1,0 +1,28 @@
+.r5Evidence{margin:16px 0;padding:11px 12px;border:1px solid #729989;background:#183b38;border-radius:11px}
+.r5Evidence h3{font-size:16px;margin:0 0 9px;color:#dbffe5}
+.r5Evidence h4{font-size:13px;margin:14px 0 6px;color:#d5f3df}
+.r5EvidenceProvenance{font-size:12px;color:#b7d5c8}
+.r5EvidenceLine{margin:6px 0;line-height:1.45;font-size:13px}
+.r5EvidenceLine strong{color:#deffe7}
+.r5EvidenceReference{font-size:12px;overflow-wrap:anywhere;line-height:1.45}
+.r5GuideCard{border-top:1px solid #416b5c;padding:11px 0 4px}
+.r5GuideCard>strong{color:#d3eedb}
+.r5EvidenceButton{width:100%;margin:10px 0 6px}
+.r5EvidenceLink{color:#b4f6e1;text-decoration:underline;text-underline-offset:2px}
+.r5AssaySection{margin:23px 0 12px;padding:11px 12px;border:1px solid #537f6f;border-radius:12px}
+.r5AssaySection h3{margin:4px 0 8px}
+.r5AssaySection>.secondary{width:100%}
+.r5AssayControls{margin-top:12px}
+.r5AssayControls .fieldLabel{margin-top:12px}
+.r5AssayResults{display:grid;gap:11px;margin:12px 0 15px}
+.r5AssayCard{padding:12px;background:#214940;border:1px solid #568778;border-radius:11px;line-height:1.45;overflow-wrap:anywhere}
+.r5AssayCard>strong{display:block;color:#e0ffec;margin-bottom:7px}
+.r5AssayCard .r5EvidenceLine{font-size:12px}
+.r5AssayMeasurements{margin:6px 0 0;padding-left:19px;font-size:12px}
+.r5AssayMeasurements li{margin:3px 0}
+@media(max-width:420px){.r5AssayCard{padding:9px}.r5Evidence{padding:10px}.r5AssaySection{padding:10px}}
+
+.r5OfficialDocs{margin:7px 0 14px;padding:5px 9px;border-left:2px solid #a8dfbe}
+.r5OfficialDocLink{display:flex;flex-direction:column;gap:3px;margin:9px 0!important;font-size:13px}
+.r5OfficialDocLink small{color:#adc9bc;font-size:11px}
+.r5OfficialDocs .secondary{width:100%}

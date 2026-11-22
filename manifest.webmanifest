@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Seraph Geo — Southwest Oregon Field Atlas",
+  "short_name": "Seraph Geo",
+  "description": "Private-first GPS geological field atlas for Southwest Oregon",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "background_color": "#102526",
+  "theme_color": "#102526",
+  "orientation": "any",
+  "icons": [
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

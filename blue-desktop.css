@@ -1,0 +1,27 @@
+/* R14.3.1 public blue skin. UI only; geological data layer symbology remains unchanged. */
+:root{--desk-bg:#0b213b;--desk-panel:#103251;--desk-ink:#e9f3ff;--desk-muted:#b1cced}
+#desktopWorkbench{background:#0b213b;color:#e9f3ff;border-right-color:#345d8d;box-shadow:7px 0 30px #05112480}
+.deskHeader,#deskFooter{background:#081a32;border-color:#31547b;color:#c5dfff}
+.deskHeader .deskMark{border-color:#78b7fa;color:#c9e4ff}
+.deskHeader small,.deskMuted{color:#a8c9ec}
+.deskTabs{background:#102b4b;border-bottom-color:#426d9b}
+.deskTabs button{color:#c8dff8}
+.deskTabs button[aria-selected=true]{background:#c7e3ff;color:#112d52}
+.deskPanel h2,.deskPanel h3{color:#e5f1ff}
+.deskPanel label,.deskPanel p,.deskPanel span{color:inherit}
+.deskPanel input[type=search],.deskPanel input[type=number],.deskPanel select,.deskPanel textarea{background:#ebf5ff;border-color:#7da7d5;color:#122e4a}
+.deskAction{background:#aedaff;border-color:#d3ebff;color:#0c3157}
+.deskGhost,.deskResults .deskResult{background:#164064;border-color:#477bac;color:#e5f3ff}
+.deskGhost:hover,.deskResult:hover,.deskResult:focus-visible{background:#1d5484}
+.deskCheckbox label{border-color:#365f89}
+.deskCheckbox input{accent-color:#75baff}
+#deskProfile{background:#092541;border-color:#426d9e}
+.deskMetric,.deskHealth{background:#193b61;border-color:#4676a7}
+.deskMetric span,.deskResult span{color:#b3d5f4}
+#deskCompare{background:#0b2b4c;border-color:#5588b8}
+.deskCompareHead button{background:#1a517b;border-color:#77a7d1}
+.r13MapOnlyButton{background:#0c2e50ed;color:#e4f3ff;border-color:#78b6e8}
+.r13MapOnlyButton[aria-pressed=true]{background:#d2e8ff;color:#113a67}
+#r143LayerMixer,.r143LayerGroup{accent-color:#66b5ff}
+#topbar{background:linear-gradient(90deg,#0c2440eb,#0c2440bd)}
+/* No filter, hue-rotation, or recoloring is applied to the map canvas or scientific geometries. */

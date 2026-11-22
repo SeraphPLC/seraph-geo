@@ -1,0 +1,16 @@
+/* R5 mineral priority/filter controls, mobile-safe and offline. */
+.r5MineralFilterPanel{margin:8px 0 12px;padding:12px;border:1px solid #587f70;border-radius:12px;background:#1b3c39}
+.r5MineralFilterPanel h3{margin:0 0 9px!important;font-size:16px}
+.r5MineralFilterPanel .subtle{margin:8px 0;line-height:1.45}
+.r5MineralSelectLabel{margin-top:10px}
+.r5MineralFilterRow{display:flex;align-items:stretch;gap:7px;width:100%}
+.r5MineralFilterRow select{min-width:0;flex:1;height:48px;border:1px solid #96b7a9;border-radius:9px;padding:6px 9px;background:#e7eee8;color:#142c25;font-size:13px}
+.r5MineralFilterRow .r5MineralArrow{flex:0 0 45px;min-height:48px;min-width:45px;padding:3px}
+.r5MineralColorLegend{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px}
+.r5MineralLegendItem{display:flex;align-items:center;gap:7px;min-height:29px;padding:4px 5px;border:1px solid transparent;border-radius:5px;font-size:11px;line-height:1.15}
+.r5MineralLegendItem.r5SelectedMineral{border-color:#d7f6df;background:#285a4c}
+.r5MineralSwatch{display:inline-block;flex:0 0 15px;width:15px;height:15px;border:1.5px solid #fafcf0aa;border-radius:50%}
+.r5MineralMapKey{position:absolute;z-index:15;top:calc(var(--sat) + 119px);left:12px;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 91px);padding:6px 10px;border:1px solid #54776b;border-radius:18px;background:#143530f2;color:#f7fffa;box-shadow:0 2px 12px #0003;font-size:11px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r5MineralMapKey span{overflow:hidden;text-overflow:ellipsis}
+.r5MineralCycle{font-size:25px;line-height:1}
+@media(max-width:380px){.r5MineralColorLegend{grid-template-columns:1fr 1fr}.r5MineralLegendItem{font-size:10px}.r5MineralFilterPanel{padding:10px}}

@@ -1,0 +1,82 @@
+{
+  "schema": "SERAPH_GEO_R14_ORIGINAL_SOURCE_LIBRARY_V1",
+  "warning": "Original document catalog is links to official repositories. This build stores GIS extracts locally but has NOT downloaded each linked historical PDF or individual source scan.",
+  "entries": [
+    {
+      "id": "DOGAMI-MILO4",
+      "title": "Mineral Information Layer for Oregon (MILO-4)",
+      "publisher": "DOGAMI",
+      "release_year": 2026,
+      "record_dates": "Individual record establishment dates unavailable unless explicitly provided",
+      "url": "https://www.oregon.gov/dogami/pubs/Pages/dds/p-MILO-4.aspx",
+      "api": "https://gis.dogami.oregon.gov/arcgis/rest/services/Public/MILO/MapServer",
+      "local_path": "data/milo4_josephine_jackson_source.geojson",
+      "offline": "Local GIS extract only",
+      "data_license": "Verify DOGAMI source conditions"
+    },
+    {
+      "id": "DOGAMI-RECORDS",
+      "title": "DOGAMI original scanned historical mine documents",
+      "publisher": "DOGAMI",
+      "release_year": null,
+      "record_dates": "Scans contain historical dates; not checked per location",
+      "url": "https://www.oregon.gov/dogami/milo/pages/index-miningrecords.aspx",
+      "offline": "not individually downloaded",
+      "data_license": "Original scans subject to source-use conditions"
+    },
+    {
+      "id": "DOGAMI-MINEMAPS",
+      "title": "DOGAMI original historic mine maps",
+      "publisher": "DOGAMI",
+      "release_year": null,
+      "record_dates": "Map-specific, not compiled",
+      "url": "https://www.oregon.gov/dogami/milo/pages/index-minemaps.aspx",
+      "offline": "not individually downloaded",
+      "data_license": "Original scans subject to source-use conditions"
+    },
+    {
+      "id": "DOGAMI-OGDC8",
+      "title": "Oregon Geologic Data Compilation 8",
+      "publisher": "DOGAMI",
+      "release_year": 2025,
+      "record_dates": "Map-unit age is geologic age, NOT publication or mine establishment date",
+      "url": "https://www.oregon.gov/dogami/pubs/pages/dds/p-ogdc-8.aspx",
+      "local_path": "data/r18/ogdc8_counties_units_display.geojson",
+      "offline": "Local simplified 11,013-unit polygon display",
+      "data_license": "Verify DOGAMI source conditions"
+    },
+    {
+      "id": "BLM-MLRS",
+      "title": "BLM Mineral & Land Records System",
+      "publisher": "BLM",
+      "release_year": null,
+      "record_dates": "2026-11 source snapshots are NOT legal location or claim filing dates",
+      "url": "https://mlrs.blm.gov/",
+      "local_path": "data/r20/blm_mlrs_active_claim_screen_r20.geojson",
+      "offline": "1,944 source-screened approximate mapped case polygons; current status not guaranteed",
+      "data_license": "US Federal public record"
+    },
+    {
+      "id": "OSM-OREGON",
+      "title": "OSM Oregon Geofabrik road and waterway extract",
+      "publisher": "OpenStreetMap contributors",
+      "release_year": null,
+      "record_dates": "Last downloaded 2026-11-06, road dates/conditions unverified",
+      "url": "https://www.openstreetmap.org/copyright",
+      "local_path": "data/osm_sw_oregon_roads.geojson",
+      "offline": "Local roads and water geometry",
+      "data_license": "ODbL 1.0; credit OSM contributors and share any adapted database as required"
+    },
+    {
+      "id": "USGS-3DEP",
+      "title": "USGS National Map 3DEP terrain and topo",
+      "publisher": "USGS",
+      "release_year": null,
+      "record_dates": "Terrain survey/acquisition dates vary",
+      "url": "https://www.usgs.gov/tools/download-data-maps-national-map",
+      "local_path": "data/r19/terrain/terrain_r19.bin",
+      "offline": "USGS locally packed ~30 m terrain, not latest area LiDAR",
+      "data_license": "US Federal public-domain data"
+    }
+  ]
+}

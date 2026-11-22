@@ -1,0 +1,73 @@
+/* Seraph Geo R14 — research-coordinate X, offline dossier, imported routes.
+ * Additive to unchanged R13 layout. Data layers/lenses preserved.
+ */
+.r14AnchorCanvas,.r14RouteCanvas{
+ position:absolute;display:block;pointer-events:none!important;touch-action:none;
+ width:100%;height:100%
+}
+.r14RouteCanvas{z-index:32}
+.r14AnchorCanvas{z-index:37}
+.r14AnchorInfo{
+ position:absolute;z-index:39;left:calc(var(--desk-width,385px) + 14px);
+ bottom:calc(var(--sab,0px) + 36px);max-width:min(360px,calc(100% - 450px));
+ border:1px solid #dfd6a9;border-radius:9px;background:#163b39e6;
+ color:#fff3c5;font:750 10px/1.35 system-ui,-apple-system,sans-serif;
+ padding:5px 10px;pointer-events:none
+}
+.r14AnchorJump{
+ position:absolute;top:calc(var(--sat,0px) + 62px);right:10px;z-index:75;
+ color:#16352a;background:#fff1b9;border:1px solid #caa85b;border-radius:10px;
+ padding:8px 10px;font:800 11px system-ui;min-height:36px;
+ box-shadow:0 4px 15px #101e1a7d
+}
+.r14Dossier{
+ border:1px solid #86afa0;border-radius:12px;background:#0f3936;
+ color:#edfdf7;margin:12px 0;padding:10px 12px;font:11px/1.5 system-ui;
+ overflow-x:auto;overflow-y:auto;touch-action:pan-x pan-y;max-width:100%;min-width:0;
+ overscroll-behavior:contain
+}
+.r14Dossier h3{font-size:16px;font-weight:850;line-height:1.4;margin:1px 0 7px;color:#f9e8ba}
+.r14Dossier p{font-size:11px;line-height:1.5;margin:5px 0;color:inherit}
+.r14Dossier strong{font-weight:850}
+.r14Dossier .r14DossierSummary{font-weight:750;color:#e7edd6}
+.r14DossierCaveat{padding:7px 9px;background:#244f48;color:#f9e9bf!important;
+ border-left:3px solid #dfb671;border-radius:4px}
+.r14DossierAlert{padding:9px;background:#632e3a;color:#fff4ee!important;
+ border:1px solid #dca6ac;border-radius:7px;font-weight:800}
+.r14DossierSection{border:1px solid #688e82;border-radius:9px;padding:6px 9px;margin:8px 0;background:#1c4a42}
+.r14DossierSection summary{font-weight:850;font-size:12px;cursor:pointer;color:#f5ead0;padding:5px}
+.r14DossierSection p{overflow-wrap:anywhere;padding:3px 0;border-bottom:1px solid #365c53}
+.r14DossierSection a{color:#b6defb;text-decoration:underline;line-height:1.5}
+.r14DossierSection li{font-size:10px;line-height:1.45;margin:5px 0}
+.r14DossierActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:7px;margin:12px 0}
+.r14DossierActions button,.r14RouteActions button{background:#dff0e5;color:#193e37;border:1px solid #94bcae;border-radius:8px;
+ padding:8px 9px;min-height:39px;line-height:1.35;font:750 11px system-ui}
+.r14DossierLength{display:block;font:10px/1.4 system-ui;color:#aecac0;margin:7px 0}
+.r14DossierLoading{color:#c6dcce;font-size:11px;border-left:3px solid #deb87c;padding:8px}
+.r14RoutePanel{background:#163c37;color:#eafff2;padding:10px;border:1px solid #8abca6;
+ border-radius:10px;margin:10px 0;overflow-x:auto;overflow-y:auto;touch-action:pan-x pan-y}
+.r14RoutePanel h3{margin:2px 0 8px;font-size:15px;color:#f9e9c5}
+.r14RoutePanel .r14Subtle{font-size:10px;line-height:1.5;color:#c8ddd1}
+.r14RouteTarget{padding:7px;border:1px solid #638b7e;border-radius:6px;font-size:11px}
+.r14RoutePanel input[type=file]{display:block;width:100%;font-size:11px;color:#eafff2;margin:10px 0}
+.r14RouteActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
+.r14RouteStatus{background:#285349;padding:7px;border-radius:7px;font-size:10px;line-height:1.4}
+body.r13MapOnly .r14AnchorInfo{left:8px;bottom:8px;max-width:min(280px,calc(100vw - 100px))}
+body.r13MapOnly .r14AnchorCanvas,body.r13MapOnly .r14RouteCanvas{left:0!important;top:0!important;width:100%!important;height:100%!important}
+@media(max-width:680px){
+ .r14Dossier{padding:8px;max-height:64vh}
+ .r14AnchorJump{top:calc(var(--sat,0px) + 53px);right:6px;font-size:10px;min-height:33px}
+ .r14AnchorInfo{left:7px;max-width:165px;bottom:calc(var(--sab,0px) + 60px);font-size:9px}
+ .r14RouteActions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r14Dossier h3{font-size:14px}
+}
+
+/* Keep floating evidence windows ABOVE X; no crosshair drawn over text. */
+#r5ExplorerCard,#detail,#r4CandidateDetail,#r5StreamPopup,#r5UpstreamInfo{position:relative;z-index:90!important}
+/* Keep the full dossier window's header/close/minimize visible instead of
+   growing it upwards beyond the viewport when 8K-character dossiers appear. */
+#r5ExplorerCard:not(.hidden){top:calc(var(--sat,0px) + 12px)!important;
+ bottom:auto!important;max-height:min(74vh,calc(100% - 68px))!important;
+ overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:contain}
+@media(max-width:680px){#r5ExplorerCard:not(.hidden){top:calc(var(--sat,0px) + 44px)!important;
+ max-height:min(64vh,calc(100% - 80px))!important}}

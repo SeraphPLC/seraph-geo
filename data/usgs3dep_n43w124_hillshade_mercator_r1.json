@@ -1,0 +1,25 @@
+{
+  "bytes": 3884839,
+  "data_class": "USGS_PUBLIC_DOMAIN_ELEVATION_DERIVED_VISUAL",
+  "filename": "usgs3dep_n43w124_hillshade_mercator_r1.png",
+  "generated_utc": "2026-11-07T21:25:11.486990+00:00",
+  "geo_bounds_deg": {
+    "east": -122.99833333281651,
+    "north": 43.00166666638444,
+    "south": 41.9983333330178,
+    "west": -124.00166666708247
+  },
+  "limit": "Single 1-degree pilot. No contour lines, legal access, complete topography, route passability or field navigation assurance. No physical iPhone validation.",
+  "method": "Grayscale Lambertian hillshade from ~30 m USGS DEM with 315 degree NW sun azimuth, 45 degree solar elevation; approximate metres per degree; resampled into WebMercator x/y; visual use only.",
+  "output_size_pixels": [
+    2048,
+    2778
+  ],
+  "render_crs": "EPSG:3857 WebMercator",
+  "schema": "seraph-geo-usgs3dep-1arcsec-mercator-hillshade-v1",
+  "sha256": "af7b37c0aea7c00ee72d9f091c98843552452c28255bc8f841a5490a56444108",
+  "source": "USGS 3DEP 1-arcsecond n43w124 20260818 GeoTIFF",
+  "source_crs": "EPSG:4269 NAD83 geographic; approximated in WGS84 WebMercator at ~30 m pixel scale",
+  "source_sha256": "a09e023d72684f2798c1fe228d0984689a197a0b6a38f55d590005bec7d698a2",
+  "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n43w124/USGS_1_n43w124_20260818.tif"
+}

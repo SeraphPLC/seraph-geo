@@ -1,0 +1,81 @@
+/* Seraph Geo R20: desktop-only layout; does not alter the mobile index.html. */
+:root{--desk-width:385px;--desk-bg:#102b2b;--desk-panel:#153b3a;--desk-ink:#e9f3ed;--desk-muted:#b6d0c6}
+#desktopWorkbench{position:absolute;z-index:39;left:0;top:0;bottom:0;width:var(--desk-width);
+ background:var(--desk-bg);border-right:1px solid #396e60;color:var(--desk-ink);display:flex;flex-direction:column;
+ box-shadow:7px 0 30px #061a1980;overflow:hidden}
+.deskHeader{padding:19px 17px 15px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #31544d;background:#0b2424}
+.deskHeader .deskMark{font:700 25px Georgia,serif;border:2px solid #80be9c;width:41px;height:41px;border-radius:11px;display:grid;place-items:center;color:#d5f4d9}
+.deskHeader strong{display:block;font:700 25px Georgia,serif;line-height:1.1}.deskHeader small{font-size:10px;letter-spacing:.13em;color:#8dc6b0;font-weight:800}
+.deskTabs{display:flex;gap:4px;padding:9px 10px;background:#153332;border-bottom:1px solid #315a51}
+.deskTabs button{flex:1;border:0;border-radius:7px;background:transparent;color:#bacfc5;font-size:12px;font-weight:750;padding:11px 3px}
+.deskTabs button[aria-selected=true]{background:#d4eed6;color:#143e31}
+.deskScroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.deskPanel{padding:21px 18px 18px}.deskPanel h2{font:700 23px Georgia,serif;color:#edf9f0;margin:0 0 11px}
+.deskPanel h3{font-size:15px;margin:22px 0 8px;color:#c3f0df}
+.deskPanel p{line-height:1.5}.deskMuted{font-size:12px;color:var(--desk-muted);line-height:1.55}
+.deskPanel label{display:block;font-size:12px;font-weight:750;color:#d6efdf;margin:15px 0 7px}
+.deskPanel input[type=search],.deskPanel input[type=number],.deskPanel select,.deskPanel textarea{width:100%;background:#e7f0e8;border:1px solid #91ad9d;border-radius:8px;color:#12392e;padding:10px 11px;font-size:13px;min-height:40px}
+.deskPanel textarea{resize:vertical;min-height:92px}
+.deskRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deskRow>div{min-width:0}.deskButtonRow{display:flex;gap:8px;margin:13px 0;flex-wrap:wrap}
+.deskButtonRow button{flex:1}.deskAction,.deskGhost{font-weight:750;font-size:12px;border-radius:9px;min-height:39px;padding:8px 11px;line-height:1.3}
+.deskAction{background:#c0e9c9;border:1px solid #d3f7da;color:#163e30}
+.deskGhost{background:#1b4945;border:1px solid #658c7e;color:#f1fbf5}
+.deskGhost:disabled{opacity:.38;cursor:not-allowed}
+.deskCheckbox label{display:flex;align-items:center;gap:8px;margin:13px 0;padding-bottom:9px;border-bottom:1px solid #285247;font-size:12px}
+.deskCheckbox input{width:17px;height:17px;accent-color:#c3e7d3}
+.deskResults{margin-top:12px;display:grid;gap:7px}
+.deskResult{width:100%;padding:11px;text-align:left;background:#173b38;border:1px solid #386a5e;border-radius:9px;color:#e9f5eb}
+.deskResult:hover,.deskResult:focus-visible{background:#215249}
+.deskResult strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deskResult span{display:block;color:#b1d4c6;font-size:11px;margin-top:5px;line-height:1.35}
+#deskFooter{font-size:9px;line-height:1.4;letter-spacing:.035em;text-align:center;color:#c7dcd2;background:#0b2222;border-top:1px solid #275147;padding:10px}
+.deskHidden{display:none!important}
+#map{left:var(--desk-width)!important;right:0;width:calc(100% - var(--desk-width))!important}
+#deskSketchLayer{position:absolute;top:0;bottom:0;left:var(--desk-width);right:0;width:calc(100% - var(--desk-width));height:100%;z-index:19;pointer-events:none}
+.r5ExplorerPaths,.r5ExplorerPoints{left:var(--desk-width)!important;right:0;height:100%!important}
+.r5ExplorerMapKey{left:calc(var(--desk-width) + 12px)!important;right:70px;top:155px}
+.r5ExplorerCard{left:calc(var(--desk-width) + 12px)!important;margin:0;bottom:90px}
+#topbar{left:var(--desk-width);padding:9px 17px}
+#topStatus{left:calc(var(--desk-width) + 15px);top:72px;max-width:calc(100% - var(--desk-width) - 95px)}
+#mapTools{top:78px}
+#bottomControls{display:none}
+#footline{left:calc(var(--desk-width) + 16px);bottom:34px}
+.attribution{left:calc(var(--desk-width) + 12px);max-width:calc(100vw - var(--desk-width) - 35px)}
+.detail{left:auto;right:16px;bottom:100px;max-width:440px}
+#deskProfile{display:block;width:100%;height:157px;background:#0a2929;border:1px solid #41776b;border-radius:7px;margin:14px 0}
+.deskMetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.deskMetric{background:#1e4842;border-radius:8px;padding:8px;border:1px solid #37685d}
+.deskMetric span{display:block;font-size:10px;color:#adcebd}.deskMetric strong{display:block;font-size:15px;color:#e1ffe9;margin-top:4px}
+.deskWarning{border-left:3px solid #e8a45e;background:#5f40283b;padding:9px 10px;color:#ffe6c9;font-size:11px;line-height:1.5}
+.deskDataList{padding-left:17px;color:#c9e5d5;font-size:12px;line-height:1.6}
+#deskCompare{position:absolute;z-index:20;right:16px;bottom:76px;width:min(450px,calc(100vw - var(--desk-width) - 75px));
+ background:#123534;color:#ebf7f1;border:1px solid #7ea394;box-shadow:0 10px 32px #09252488;border-radius:13px;overflow:hidden;padding:0 0 9px}
+.deskCompareHead{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:12px}
+.deskCompareHead button{background:#1c554b;border:1px solid #72988b;color:#fff;border-radius:7px;font-size:16px;padding:4px 10px}
+#deskCompareMap{height:295px;background:#cbd4cd;position:relative;overflow:hidden}
+#deskCompareMap img{position:absolute;max-width:none;user-select:none;pointer-events:none}
+#deskCompare>p{padding:0 12px;margin:8px 0 1px}
+.deskHealth{border:1px solid #557e72;background:#20443d;border-radius:9px;padding:12px;font-size:12px;line-height:1.7;color:#dcf8e6}
+.deskPresets button{flex-basis:70px}
+#deskPointStatus{min-height:34px}
+#map.deskPicking{cursor:crosshair}
+@media(max-width:1100px){:root{--desk-width:330px}#deskCompare{width:345px}#deskCompareMap{height:225px}.deskHeader strong{font-size:22px}}
+@media(max-width:850px){:root{--desk-width:300px}#deskCompare{width:300px}.deskPanel{padding:15px 12px}}
+#deskCompareMap>p{color:#173b33!important;background:#d8e7dd;padding:17px 21px!important;margin:0!important;font-size:13px;line-height:1.7;font-weight:650}
+#deskHealth>div{display:block;margin-top:5px;padding:3px 0;border-top:1px solid #375d50}
+
+.deskHeatSection{border:1px solid #547d66;background:#1b4440;border-radius:12px;padding:12px 13px;margin:20px 0}.deskHeatSection h3{margin-top:4px}.deskHeatSection .deskMuted{line-height:1.5}
+
+.deskTabs button{font-size:11px;padding:11px 2px}
+.deskDossier{margin:18px 0;background:#1c413d;border:1px solid #557c71;border-radius:10px;padding:10px 12px;font-size:12px}
+.deskDossier h3{margin:5px 0 10px;font-size:17px}
+.deskDossier h4{font-size:13px;color:#dcf6de;margin:14px 0 6px}
+.deskSourceEntry{background:#163831;border:1px solid #3c6658;padding:9px;border-radius:8px;margin:8px 0}
+.deskSourceEntry strong{font-size:12px}.deskSourceEntry p{font-size:11px;margin:5px 0}
+.deskSourceEntry a,.deskSourceLinks a{color:#b4f4d3;font-size:11px;text-decoration:underline}
+.deskSourceLinks{display:grid;gap:8px;margin:14px 0}
+
+.deskLidarProbe{margin:18px 0;padding:12px 13px;border:1px solid #567e78;border-radius:12px;background:#1b443e}
+.deskLidarProbe h3{margin:3px 0 9px}
+.deskLidarProbe .deskAction:disabled{opacity:.42;cursor:not-allowed}

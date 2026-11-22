@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+node_modules/
+qa/
+evidence/
+private/
+internal/
+secrets/
+.cache/

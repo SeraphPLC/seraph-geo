@@ -1,0 +1,439 @@
+{
+  "schema": "SERAPH_GEO_R143_BLM_ORWA_OWNERSHIP_POLY_OFFLINE_R0",
+  "source": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_OR_Management_Ownership_Polygon_Hub/FeatureServer/0/query",
+  "source_organization": "Bureau of Land Management, Oregon State Office",
+  "source_edit_date": "2026-09-14",
+  "acquired_utc": "2026-11-18T04:12:36Z",
+  "county_source": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip",
+  "county_fips": [
+    "41029",
+    "41033"
+  ],
+  "county_source_sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763",
+  "original_r14_2_source_sha256": "e80451b6f2a2e61906db17d6e43025f465a1ee8462109f83d66509ec6720b348",
+  "query_bounds": [
+    -124.05,
+    41.99,
+    -122.27,
+    43.01
+  ],
+  "source_matched_bbox_features": 11250,
+  "county_intersected_source_features": 8268,
+  "source_feature_categories": {
+    "PV": 3453,
+    "BLM": 2652,
+    "USFS": 1801,
+    "LG": 89,
+    "UND": 14,
+    "BR": 49,
+    "COE": 80,
+    "STF": 35,
+    "WATER": 29,
+    "NPS": 33,
+    "ST": 17,
+    "STP": 13,
+    "STL": 1,
+    "DOD": 2
+  },
+  "status_explanations": {
+    "BLM": "BLM-administered surface context",
+    "USFS": "US Forest Service",
+    "PV": "Private-status on BLM surface-jurisdiction screen, NOT verified deed",
+    "BIA": "Bureau of Indian Affairs",
+    "ST": "State",
+    "NPS": "National Park Service",
+    "LG": "Local government",
+    "UND": "Undetermined"
+  },
+  "spatial_reference": "EPSG:4326 WGS84 longitude/latitude GeoJSON, transformed by source query",
+  "processing": "Geometry intersections with official 2025 TIGER counties and 0.25 degree static grid cells; NO visual simplification or invented infill. Coordinate output serialized directly from source clipping. Some coast/county edges may be topologically normalized. Not survey/cadastral accuracy.",
+  "legal_warning": "Mapped surface jurisdiction is NOT verified legal title, mineral estate, public access, current mining claim absence, or collecting authorization. Private and unknown statuses are mapping codes, not parcel deed certificates.",
+  "tile_count": 32,
+  "tile_total_bytes": 5327228,
+  "tiles": [
+    {
+      "path": "data/r143/landstatus/cell_00_00.geojson",
+      "bbox": [
+        -124.05,
+        41.99,
+        -123.8,
+        42.24
+      ],
+      "bytes": 34163,
+      "sha256": "ad0ade99a4f000c1dcf979322c386925f9e4606baff9dc23f7cbd53b030a50c0",
+      "count": 42
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_01.geojson",
+      "bbox": [
+        -123.8,
+        41.99,
+        -123.55,
+        42.24
+      ],
+      "bytes": 225917,
+      "sha256": "1866e7cfdad8c9926b208c79312969a2621c6de1f124fd30fe22d236b9197be0",
+      "count": 418
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_02.geojson",
+      "bbox": [
+        -123.55,
+        41.99,
+        -123.3,
+        42.24
+      ],
+      "bytes": 249133,
+      "sha256": "5f05a9aeec5df8476cfbcdecb0daac7dfa35516c0c61df6d0a7f8a12d9726589",
+      "count": 367
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_03.geojson",
+      "bbox": [
+        -123.3,
+        41.99,
+        -123.05,
+        42.24
+      ],
+      "bytes": 238830,
+      "sha256": "e40ec7a97f68ab499882e10efafc3bb9be1b21d98343fc1bfc1ec0027a3843fc",
+      "count": 387
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_04.geojson",
+      "bbox": [
+        -123.05,
+        41.99,
+        -122.8,
+        42.24
+      ],
+      "bytes": 247905,
+      "sha256": "6481d5d0acd2c4cb6cf7332c0e80dfc92f0a79c10295db2f60913e23ca473e7a",
+      "count": 398
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_05.geojson",
+      "bbox": [
+        -122.8,
+        41.99,
+        -122.55,
+        42.24
+      ],
+      "bytes": 361647,
+      "sha256": "155a7d82790d407bbf768bbe69e610fb0884978e17a832f36133dd2303c352bb",
+      "count": 490
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_06.geojson",
+      "bbox": [
+        -122.55,
+        41.99,
+        -122.3,
+        42.24
+      ],
+      "bytes": 237400,
+      "sha256": "abf36ba82ec24c3482c177c2039e6ff8632586b673ab1dffef2bda4b3313f16d",
+      "count": 446
+    },
+    {
+      "path": "data/r143/landstatus/cell_00_07.geojson",
+      "bbox": [
+        -122.3,
+        41.99,
+        -122.27,
+        42.24
+      ],
+      "bytes": 20475,
+      "sha256": "95991371defeb7aa837afc6f7621816277a90a98803fd8b68bb397ba7f24d2e1",
+      "count": 40
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_00.geojson",
+      "bbox": [
+        -124.05,
+        42.24,
+        -123.8,
+        42.49
+      ],
+      "bytes": 129614,
+      "sha256": "9a51cc7b274a8cd6193bd913eaa4ab2ba26695592ded2451b29aebc755a8c641",
+      "count": 156
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_01.geojson",
+      "bbox": [
+        -123.8,
+        42.24,
+        -123.55,
+        42.49
+      ],
+      "bytes": 203075,
+      "sha256": "b74fa200932ea6df58cdea653fdbbcf233aa5fdbd992cb1ea05ec44e2a4ba14c",
+      "count": 355
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_02.geojson",
+      "bbox": [
+        -123.55,
+        42.24,
+        -123.3,
+        42.49
+      ],
+      "bytes": 280725,
+      "sha256": "3c41a4f4604b28702be42e7eb0cc32a788dcf78df38f9704f75a8a51b9d0e2da",
+      "count": 508
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_03.geojson",
+      "bbox": [
+        -123.3,
+        42.24,
+        -123.05,
+        42.49
+      ],
+      "bytes": 317150,
+      "sha256": "7ab3e17a6ee61a3fb171cd1a738ddb19cfb254d23f5065ec53342dec1fa18080",
+      "count": 606
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_04.geojson",
+      "bbox": [
+        -123.05,
+        42.24,
+        -122.8,
+        42.49
+      ],
+      "bytes": 341564,
+      "sha256": "2918053514fff902c04280f817ccf1fb517fada996f3a0cd037f0533b67eb486",
+      "count": 629
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_05.geojson",
+      "bbox": [
+        -122.8,
+        42.24,
+        -122.55,
+        42.49
+      ],
+      "bytes": 217448,
+      "sha256": "3b35730afcec7a009b553d36d4a48d8836b64732f78e202ab9c28761e0799367",
+      "count": 439
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_06.geojson",
+      "bbox": [
+        -122.55,
+        42.24,
+        -122.3,
+        42.49
+      ],
+      "bytes": 199008,
+      "sha256": "b60360a0af5f672da4cab207537b418b459d01c8d7449b6c1783922a60815899",
+      "count": 397
+    },
+    {
+      "path": "data/r143/landstatus/cell_01_07.geojson",
+      "bbox": [
+        -122.3,
+        42.24,
+        -122.27,
+        42.49
+      ],
+      "bytes": 23450,
+      "sha256": "d84ecab8cc184815d1917c76476da9c28f7de2863960e31b685c572c9691ff0d",
+      "count": 45
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_00.geojson",
+      "bbox": [
+        -124.05,
+        42.49,
+        -123.8,
+        42.74
+      ],
+      "bytes": 74684,
+      "sha256": "c4e15b804336688dbf2b47dcfbcbf393ce1109d7d07da85a81e336587b01f37f",
+      "count": 68
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_01.geojson",
+      "bbox": [
+        -123.8,
+        42.49,
+        -123.55,
+        42.74
+      ],
+      "bytes": 287526,
+      "sha256": "a3c33e8f8c89696471cf6c5e989f16b725a9501227c05d72e8bf587d0540979d",
+      "count": 406
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_02.geojson",
+      "bbox": [
+        -123.55,
+        42.49,
+        -123.3,
+        42.74
+      ],
+      "bytes": 383223,
+      "sha256": "726c84af3c00d59c0584062c12c1c7d982ca8cfb4b99c1d25db5da7a9b54ccaf",
+      "count": 526
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_03.geojson",
+      "bbox": [
+        -123.3,
+        42.49,
+        -123.05,
+        42.74
+      ],
+      "bytes": 211508,
+      "sha256": "5f9b71d0c76021bf5e1a8d96e979fd829cf8e8f63021e1e4efc1c85be67c4ec4",
+      "count": 418
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_04.geojson",
+      "bbox": [
+        -123.05,
+        42.49,
+        -122.8,
+        42.74
+      ],
+      "bytes": 222590,
+      "sha256": "4bd7b9ca0ce025136485b23c64b406b4c84b7fb03f31981ec012a97b5dff298e",
+      "count": 415
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_05.geojson",
+      "bbox": [
+        -122.8,
+        42.49,
+        -122.55,
+        42.74
+      ],
+      "bytes": 272824,
+      "sha256": "21273a6d1d54f23e390f2472e35370e756c928e50ea6adb63b2c41f972c5061c",
+      "count": 545
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_06.geojson",
+      "bbox": [
+        -122.55,
+        42.49,
+        -122.3,
+        42.74
+      ],
+      "bytes": 176320,
+      "sha256": "7c1e90e1716528e03e3ea0389648ce7612c18eb0b6de95023e97ce8300603d04",
+      "count": 354
+    },
+    {
+      "path": "data/r143/landstatus/cell_02_07.geojson",
+      "bbox": [
+        -122.3,
+        42.49,
+        -122.27,
+        42.74
+      ],
+      "bytes": 21410,
+      "sha256": "fc80bac8356f97bb55587ec6b5675f2e09f027e31eac54d370b6abf8c837460b",
+      "count": 38
+    },
+    {
+      "path": "data/r143/landstatus/cell_03_01.geojson",
+      "bbox": [
+        -123.8,
+        42.74,
+        -123.55,
+        42.99
+      ],
+      "bytes": 13240,
+      "sha256": "59771176e68290918daa687c7e899b2da326ccf9341f156127cf24922973aaac",
+      "count": 12
+    },
+    {
+      "path": "data/r143/landstatus/cell_03_03.geojson",
+      "bbox": [
+        -123.3,
+        42.74,
+        -123.05,
+        42.99
+      ],
+      "bytes": 5718,
+      "sha256": "f06dc53a32c6076d3bb2d57d1ea2bd2d998c6ecd0b0de4109fd5149112d50c4b",
+      "count": 9
+    },
+    {
+      "path": "data/r143/landstatus/cell_03_04.geojson",
+      "bbox": [
+        -123.05,
+        42.74,
+        -122.8,
+        42.99
+      ],
+      "bytes": 26390,
+      "sha256": "3fb7b3d808887b8bb5e02be3206bc249187f22af8e0eee6c4d617a7a7a34299b",
+      "count": 49
+    },
+    {
+      "path": "data/r143/landstatus/cell_03_05.geojson",
+      "bbox": [
+        -122.8,
+        42.74,
+        -122.55,
+        42.99
+      ],
+      "bytes": 116938,
+      "sha256": "a15334392de1f43dc064b1996d92e496ec0a22a19feccad64189738766640dff",
+      "count": 206
+    },
+    {
+      "path": "data/r143/landstatus/cell_03_06.geojson",
+      "bbox": [
+        -122.55,
+        42.74,
+        -122.3,
+        42.99
+      ],
+      "bytes": 153243,
+      "sha256": "893bdd53f2aaf70f4009a6549f28d1ee649b54cad86501bc983c9c711409d5bb",
+      "count": 286
+    },
+    {
+      "path": "data/r143/landstatus/cell_03_07.geojson",
+      "bbox": [
+        -122.3,
+        42.74,
+        -122.27,
+        42.99
+      ],
+      "bytes": 27440,
+      "sha256": "151c4f0121f1ff8730d2f7996e32a351b76343991dad5681d3fda56087d9fc20",
+      "count": 43
+    },
+    {
+      "path": "data/r143/landstatus/cell_04_06.geojson",
+      "bbox": [
+        -122.55,
+        42.99,
+        -122.3,
+        43.01
+      ],
+      "bytes": 4622,
+      "sha256": "458e0d7f8fa5110d6c813cf924cf6f0b1dd13d16e511449d3b324e0e98e53038",
+      "count": 8
+    },
+    {
+      "path": "data/r143/landstatus/cell_04_07.geojson",
+      "bbox": [
+        -122.3,
+        42.99,
+        -122.27,
+        43.01
+      ],
+      "bytes": 2048,
+      "sha256": "8149a01e0515c670416bf0e68228f715292488cd5feacd362955337c53970ccd",
+      "count": 4
+    }
+  ]
+}
