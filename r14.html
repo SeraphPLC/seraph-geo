@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102526">
-  <meta name="seraph-geo-build" content="SG-R14.3.1-WEB-2026-323-09-CANDIDATE">
+  <meta name="seraph-geo-build" content="SG-R14.3.1-WEB-2026-323-09-CANDIDATE-LAYER-LOGIC-R3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Seraph Geo">
@@ -41,6 +41,7 @@
 #seraphPublicPreview span{color:#f5dc91}
 @media (max-width:600px){#seraphPublicPreview{font-size:10px;padding:5px 7px;left:4px;bottom:4px;max-width:calc(100vw - 8px)}}
 </style>
+  <script>window.SERAPH_GEO_PUBLIC_PREVIEW=true;</script>
 </head>
 <body>
   <div id="seraphPublicPreview" role="note" aria-label="Research preview and field safety warning"><span>PUBLIC RESEARCH PREVIEW</span> — Map data and claims may be outdated or incomplete. No property, mineral, access, road or GPS certification. Verify official sources before field decisions.</div>
@@ -192,10 +193,10 @@
             <button type="button" class="deskGhost" data-desk-preset="satellite">Satellite</button>
             <button type="button" class="deskGhost" data-desk-preset="access">Access</button>
           </div>
-          <label for="deskBasemap">Basemap</label><select id="deskBasemap"><option value="topo">USGS topo</option><option value="street">OpenStreetMap streets</option><option value="aerial">USGS satellite / NAIP</option></select>
+          <label for="deskBasemap">Basemap</label><select id="deskBasemap"><option value="topo-saved">Saved offline USGS topo (coarse overview)</option><option value="topo">USGS topographic (online opt-in)</option><option value="street">OpenStreetMap streets (online opt-in)</option><option value="aerial">USGS aerial imagery (online opt-in)</option></select>
           <label for="deskTerrain">Offline terrain</label><select id="deskTerrain"><option value="hillshade">Hillshade</option><option value="slope">Steepness screen</option><option value="both">Hillshade + slope</option><option value="none">Off</option></select>
           <label for="deskLidar">Online DOGAMI lidar</label><select id="deskLidar"><option value="none">Off</option><option value="bare-earth">Bare-earth</option><option value="canopy">Canopy</option><option value="slope-detail">Slope</option><option value="multi" disabled>Multiple selected in Layer Mixer</option></select>
-          <div class="deskCheckbox"><label><input id="deskConsent" type="checkbox" checked> Allow external map imagery (ON by default; shares viewed map tiles; opt out anytime)</label></div>
+          <div class="deskCheckbox"><label><input id="deskConsent" type="checkbox"> Permit third-party imagery for this session</label></div>
           <p class="deskMuted">Enabling imagery shares the viewed tile coordinates with USGS, OSM, or DOGAMI. This choice resets when the page is reopened.</p>
           <div class="deskCheckbox"><label><input id="deskRoads" type="checkbox" checked> USFS MVUM road segments</label></div>
           <div class="deskCheckbox"><label><input id="deskTrails" type="checkbox" checked> USFS trails</label></div>
@@ -295,7 +296,7 @@
       <div class="sheethead"><div><h2 id="drawerTitle">Map layers</h2><p>Combine unlimited map lenses; claims always on</p></div><button type="button" id="closeDrawer" class="close" aria-label="Close menu">×</button></div>
       <div class="panelContent">
         <label class="fieldLabel" for="baseSelect">Basemap</label>
-        <select id="baseSelect"><option value="topo">USGS topographic (external tiles)</option><option value="street">OpenStreetMap streets (external tiles)</option><option value="aerial">USGS aerial imagery (requires opt-in)</option></select>
+        <select id="baseSelect"><option value="topo-saved">Saved offline USGS topo (coarse overview)</option><option value="topo">USGS topographic (online opt-in)</option><option value="street">OpenStreetMap streets (online opt-in)</option><option value="aerial">USGS aerial imagery (online opt-in)</option></select>
         <label class="fieldLabel" for="r19LidarMode">Oregon high-resolution lidar (online / consent only)</label>
         <select id="r19LidarMode"><option value="none">Off</option><option value="bare-earth">Bare-earth lidar hillshade (see ground under trees)</option><option value="canopy">Canopy-height lidar hillshade</option><option value="slope-detail">Lidar bare-earth steepness shading</option><option value="multi" disabled>Multiple selected in Layer Mixer</option></select>
         <p id="r19LidarStatus" class="subtle">DOGAMI imagery online only. Source coverage, dates, resolution and route safety vary. Not cached offline.</p>
@@ -330,7 +331,7 @@
         <p class="subtle">Locations are research references, not surveyed collecting sites. Verify property, claims, restrictions, weather and road access before traveling. Keep an offline map backup. GPS can be inaccurate in canyons and under trees.</p>
         <p class="subtle">Home base: starts at central Grants Pass unless you load your personal private preset. Set a precise home base from GPS on the phone itself; it is stored only in browser storage.
         </p><p class="subtle">Privacy: GPS stays in the browser; this app has no account, analytics or location-upload API. External tile imagery is OFF until you opt in for this session; closing/reopening resets that permission. If you turn it on, tile providers can infer the viewed area and may receive location-related browsing information. DOGAMI receives map-view bounds only when you enable its layer. Saved marks remain on this device.</p>
-        <p class="subtle">Offline: the app interface and 23 atlas features are saved after first online visit. A small SHA-verified OSM regional road/river overview is included; the separate 63 MiB detailed OSM region pack is optional. R19 supplies a countywide 30m-class offline 3DEP pack; legacy relief remains a one-degree fallback; iOS may evict storage. Aerial imagery is allowed by default as requested; tile providers receive viewed map coordinates (including a saved-home view if centered there). Turn it OFF in Layer Mixer to persistently opt out. Offline mode sends no new map-tile requests. High-resolution DOGAMI imagery is online-only and not a complete offline LiDAR pack. Image capture dates vary; a visible track does not establish a public trail, passable route, wildlife usage, or lawful access.</p>
+        <p class="subtle">Offline: the app interface and 23 atlas features are saved after first online visit. A small SHA-verified OSM regional road/river overview is included; the separate 63 MiB detailed OSM region pack is optional. R19 supplies a countywide 30m-class offline 3DEP pack; legacy relief remains a one-degree fallback; iOS may evict storage. External imagery starts OFF and requires explicit opt-in for this page. When enabled, providers receive viewed tile coordinates. Turn it OFF in Layer Mixer to stop new tile requests; reopening resets permission. Offline mode sends no new map-tile requests. High-resolution DOGAMI imagery is online-only and not a complete offline LiDAR pack. Image capture dates vary; a visible track does not establish a public trail, passable route, wildlife usage, or lawful access.</p>
         <div class="sheetActions"><button type="button" id="sourceBtn" class="secondary">Sources and evidence</button><button type="button" id="installBtn" class="secondary">Install instructions</button></div>
         <p class="version">Seraph Geo R14.3 Layer Mixer · 2026-321 · External aerial default OFF · Claims ALWAYS ON · Private pilot, not iPhone accepted</p>
       </div>
@@ -351,17 +352,18 @@
     <div id="backdrop" class="backdrop hidden"></div>
     <div id="toast" class="toast hidden" role="alert"></div>
   </main>
-  <script src="./r5-mineral-filter.js?b=R1431-2026-323-geo05" defer></script>
+  <script src="./r5-mineral-filter.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./r19-terrain.js" defer></script>
   <!-- R13 Studio preview does not advertise unqualified R20 high-zoom DEM API. The source-preserved USGS 3DEP 30m packed terrain stays active. -->
 
-  <script src="./laptop-source-intel.js" defer></script>
+  <script src="./laptop-source-intel.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./laptop-claim-research.js" defer></script>
   <script src="./r19-lidar.js" defer></script>
   <script src="./r19-sma.js" defer></script>
   <script src="./r19-access.js" defer></script>
   <script src="./r19-proximity.js" defer></script>
-  <script src="./app.js?b=R1431-2026-323-topo-grid08" defer></script>
+  <script src="./app.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
+  <script src="./r9-web-offline-topo.js?b=R9-RECOVERY-1" defer></script>
   <script src="./r4-layer.js" defer></script>
   <script src="./r5-offline-roads.js" defer></script>
   <script src="./r5-offline-pack.js" defer></script>
@@ -372,27 +374,27 @@
   <script src="./r5-explorer-core.js?b=R1431-2026-323-geo05" defer></script>
   <script src="./r5-explorer.js?b=R1431-2026-323-geo05" defer></script>
   <script>window.SERAPH_GEO_R13_LOCAL_UI_ONLY=true;</script>
-  <script src="./laptop.js" defer></script>
-  <script src="./laptop-clarity.js?b=R1431-2026-323-topo-grid08" defer></script>
+  <script src="./laptop.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
+  <script src="./laptop-clarity.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./laptop-layer-catalog.js?b=R1431-2026-323-topo-grid08" defer></script>
-  <script src="./laptop-access.js" defer></script>
+  <script src="./laptop-access.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./r13/classic-glow.js" defer></script>
   <script src="./r13/claims-first.js" defer></script>
   <script src="./r13/saved-lenses.js" defer></script>
-  <script src="./r13/map-first-ui.js" defer></script>
+  <script src="./r13/map-first-ui.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./r13/offline-packs.js" defer></script>
   <script src="./r14/field-guide.js" defer></script>
   <script src="./r14/knowledge-ui.js" defer></script>
   <script src="./r14/directions.js" defer></script>
   <script src="./r14/anchor-x.js?b=R1431-2026-323-zoomx6" defer></script>
   <script src="./r14/version-stamp.js?b=R1431-2026-323-zoomx6" defer></script>
-  <script src="./r14/blm-quick-lenses.js?b=R14.3-2026-321-01" defer></script>
+  <script src="./r14/blm-quick-lenses.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./r143/land-status.js?b=R14.3-2026-321-01" defer></script>
   <script src="./r143/hydrography.js?b=R14.3-2026-321-01" defer></script>
 <script src="./r143/fossil-layer.js?b=R1431-2026-323-foss1" defer></script>
-  <script src="./r143/layer-mixer.js?b=R14.3-2026-321-01" defer></script>
-  <script src="./sg-mineral-dock.js?b=R1431-2026-323-foss1" defer></script>
+  <script src="./r143/layer-mixer.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
+  <script src="./sg-mineral-dock.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
 <script src="./sg-panel-layout.js?b=R1431-2026-323-ux2" defer></script>
-<script src="./sg-mobile-controls.js?b=R1431-2026-323-mobile3" defer></script>
+<script src="./sg-mobile-controls.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
 </body>
 </html>

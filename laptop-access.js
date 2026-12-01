@@ -114,6 +114,13 @@
   if(Number.isFinite(center.lat)&&Number.isFinite(center.lon))API.setView(center.lat,center.lon,zoom);
  }
  async function plan(dest){
+  if(window.SERAPH_GEO_PUBLIC_PREVIEW===true||window.SERAPH_GEO_R13_LOCAL_UI_ONLY===true||!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+   error='Local route comparison unavailable in the public preview';
+   result=null;planning=false;arm(false);
+   $('deskAccessResults').replaceChildren();
+   screenText(error+'; no coordinates sent. Use the map evidence and independently verify access.');
+   return false;
+  }
   if(!origin)setOrigin();
   target=dest;requestId++;const serial=requestId;
   result=null;error=null;planning=true;

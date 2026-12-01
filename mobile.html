@@ -25,6 +25,7 @@
 #seraphPublicPreview span{color:#f5dc91}
 @media (max-width:600px){#seraphPublicPreview{font-size:10px;padding:5px 7px;left:4px;bottom:4px;max-width:calc(100vw - 8px)}}
 </style>
+  <script>window.SERAPH_GEO_PUBLIC_PREVIEW=true;</script>
 </head>
 <body>
   <div id="seraphPublicPreview" role="note" aria-label="Research preview and field safety warning"><span>PUBLIC RESEARCH PREVIEW</span> — Map data and claims may be outdated or incomplete. No property, mineral, access, road or GPS certification. Verify official sources before field decisions.</div>
@@ -51,7 +52,7 @@
       <div class="sheethead"><div><h2 id="drawerTitle">Map layers</h2><p>Keep the field map simple</p></div><button type="button" id="closeDrawer" class="close" aria-label="Close menu">×</button></div>
       <div class="panelContent">
         <label class="fieldLabel" for="baseSelect">Basemap</label>
-        <select id="baseSelect"><option value="topo">USGS topographic (online opt-in)</option><option value="street">OpenStreetMap streets (online opt-in)</option><option value="aerial">USGS aerial imagery (online opt-in)</option></select>
+        <select id="baseSelect"><option value="topo-saved">Saved offline USGS topo (coarse overview)</option><option value="topo">USGS topographic (online opt-in)</option><option value="street">OpenStreetMap streets (online opt-in)</option><option value="aerial">USGS aerial imagery (online opt-in)</option></select>
         <label class="fieldLabel" for="r19LidarMode">Oregon high-resolution lidar (online / consent only)</label>
         <select id="r19LidarMode"><option value="none">Off</option><option value="bare-earth">Bare-earth lidar hillshade (see ground under trees)</option><option value="canopy">Canopy-height lidar hillshade</option><option value="slope-detail">Lidar bare-earth steepness shading</option></select>
         <p id="r19LidarStatus" class="subtle">DOGAMI imagery online only. Source coverage, dates, resolution and route safety vary. Not cached offline.</p>
@@ -107,13 +108,14 @@
     <div id="backdrop" class="backdrop hidden"></div>
     <div id="toast" class="toast hidden" role="alert"></div>
   </main>
-  <script src="./r5-mineral-filter.js" defer></script>
+  <script src="./r5-mineral-filter.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
   <script src="./r19-terrain.js" defer></script>
   <script src="./r19-lidar.js" defer></script>
   <script src="./r19-sma.js" defer></script>
   <script src="./r19-access.js" defer></script>
   <script src="./r19-proximity.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?b=GEO-LAYER-LOGIC-R3-20261130" defer></script>
+  <script src="./r9-web-offline-topo.js?b=R9-RECOVERY-1" defer></script>
   <script src="./r4-layer.js" defer></script>
   <script src="./r5-offline-roads.js" defer></script>
   <script src="./r5-offline-pack.js" defer></script>

@@ -187,12 +187,12 @@
    emit();
    return true;
  }
- function setActiveFamilies(ids){
+ function setActiveFamilies(ids,activate=true){
    if(!Array.isArray(ids)||ids.some(id=>!byId[id]))return false;
    exactMaterials.clear();
    activeFamilies=new Set(ids);
    selected=activeFamilies.size===1?[...activeFamilies][0]:'all';
-   if(!milo.checked){milo.checked=true;milo.dispatchEvent(new Event('change',{bubbles:true}));}
+   if(activate&&!milo.checked){milo.checked=true;milo.dispatchEvent(new Event('change',{bubbles:true}));}
    emit();return true;
  }
  function setExactMaterials(ids,activate=true){
@@ -201,8 +201,13 @@
    if(activate&&ids.length&&!milo.checked){milo.checked=true;milo.dispatchEvent(new Event('change',{bubbles:true}));}
    emit();return true;
  }
- const toggleFamily=(id,on)=>byId[id]?setActiveFamilies(
-   on?[...new Set([...activeFamilies,id])]:[...activeFamilies].filter(v=>v!==id)):false;
+ const toggleFamily=(id,on)=>{
+   if(!byId[id])return false;
+   if(!on&&!activeFamilies.has(id))return true;
+   const next=on?[...new Set([...activeFamilies,id])]:[...activeFamilies].filter(v=>v!==id);
+   if(!next.length&&milo.checked){milo.checked=false;milo.dispatchEvent(new Event('change',{bubbles:true}));}
+   return setActiveFamilies(next,next.length>0);
+ };
  const choices=['all',...groups.map(g=>g.id)];
  const cycle=step=>{const n=choices.indexOf(selected);setSelected(choices[(n+step+choices.length)%choices.length]);};
  prev.addEventListener('click',()=>cycle(-1));

@@ -52,7 +52,8 @@
   select.addEventListener('change',()=>{
    const orig=$('baseSelect');if(!orig)return;
    orig.value=select.value;orig.dispatchEvent(new Event('change',{bubbles:true}));
-   message('Background changed; all geologic and land overlays stay selected.');
+   select.value=orig.value;
+   message(select.value==='topo-saved'&&!get()?.getOnlineTiles?.()?'Saved offline background retained; enable online imagery before selecting an online map.':'Background changed; all geologic and land overlays stay selected.');
   });
   live.push(()=>{const orig=$('baseSelect');if(orig&&select.value!==orig.value)select.value=orig.value;});
   wrap.append(l,select);parent.append(wrap);
@@ -160,9 +161,12 @@
   row(g,'rockunits','Mapped rock units','DOGAMI source lithology; not assay/ore classification.',
     ()=>existingRead('geologyToggle'),on=>existingCheckbox('geologyToggle',on));
   row(g,'gold','Gold mineral lens','Can stay on alongside Crystals/Agates.',
-    ()=>rock()?.hasFamily?.('gold')===true,on=>rock()?.toggleFamily?.('gold',on)===true);
+    ()=>window.SeraphGeoR142Quick?.getState?.().active?.gold??(rock()?.hasFamily?.('gold')===true),
+    on=>window.SeraphGeoMineralDock?window.SeraphGeoR142Quick?.toggle?.('gold',on)===true:rock()?.toggleFamily?.('gold',on)===true);
   row(g,'gems','Crystals & agates lens','Historical gem/rock crystal family references, not confirmed specimens.',
-    ()=>rock()?.hasFamily?.('gem')===true,on=>{const ok=rock()?.toggleFamily?.('gem',on)===true;
+    ()=>window.SeraphGeoR142Quick?.getState?.().active?.gems??(rock()?.hasFamily?.('gem')===true),
+    on=>{if(window.SeraphGeoMineralDock)return window.SeraphGeoR142Quick?.toggle?.('gems',on)===true;
+      const ok=rock()?.toggleFamily?.('gem',on)===true;
       if(ok&&on)existingCheckbox('r5CrystalEnable',true);return ok;});
   row(g,'milo','All historical mineral occurrences','DOGAMI MILO-4 records, separate from grouped mineral lens selection.',
     ()=>existingRead('miloToggle'),on=>existingCheckbox('miloToggle',on));
@@ -222,7 +226,7 @@
   refresh();
   const timer=setInterval(()=>{if(!document.hidden)refresh();},1700);
   window.addEventListener('pagehide',()=>clearInterval(timer));
-  for(const evt of ['seraph-geo-r19-refresh','seraph-geo-mineral-filter-change','seraph-geo-r143-tiles-change','seraph-geo-laptop-view-change','seraph-geo-r14-2-blm-change']){
+  for(const evt of ['seraph-geo-r19-refresh','seraph-geo-mineral-filter-change','seraph-geo-mineral-dock-change','seraph-geo-r143-tiles-change','seraph-geo-laptop-view-change','seraph-geo-r14-2-blm-change']){
     window.addEventListener(evt,()=>refresh());
   }
  }

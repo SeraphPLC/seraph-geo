@@ -541,7 +541,15 @@
   $('buildingsToggle').checked=state.buildings;
   $('buildingsToggle').addEventListener('change',e=>{state.buildings=!!e.target.checked;menuPrefs();queueDraw();});
   $('baseSelect').value=state.base;$('grayToggle').checked=state.gray;$('zonesToggle').checked=state.zones;$('stopsToggle').checked=state.stops;$('geologyToggle').checked=state.geology;$('contactsToggle').checked=state.contacts;
-  $('baseSelect').addEventListener('change',e=>{state.base=e.target.value;menuPrefs();queueDraw();});
+  $('baseSelect').addEventListener('change',e=>{
+    const requested=e.target.value;
+    if(!['topo-saved','topo','street','aerial'].includes(requested)||(!tilesAllowed&&requested!=='topo-saved')){
+      state.base='topo-saved';e.target.value=state.base;
+      for(const id of ['deskBasemap','r143Base']){const n=$(id);if(n)n.value=state.base;}
+      toast('Online basemaps require session opt-in. Saved offline topography retained.');
+    }else state.base=requested;
+    menuPrefs();queueDraw();
+  });
   for(const [id,key] of [['grayToggle','gray'],['stopsToggle','stops'],['zonesToggle','zones'],['geologyToggle','geology'],['contactsToggle','contacts']])$(id).addEventListener('change',e=>{state[key]=e.target.checked;menuPrefs();queueDraw();});
   $('miloToggle').addEventListener('change',e=>{state.milo=e.target.checked;menuPrefs();if(!state.milo){state.miloAbort?.abort();state.miloFeatures=[];$('miloStatus').textContent='DOGAMI layer is off.';queueDraw();}else loadMilo();});
   window.addEventListener('seraph-geo-mineral-filter-change',()=>{if(state.milo)loadMilo();refreshSites();queueDraw();});

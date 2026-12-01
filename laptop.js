@@ -6,6 +6,7 @@
 (()=>{
   const $=id=>document.getElementById(id);
   const API=window.SeraphGeoTest;
+  const staticPreview=window.SERAPH_GEO_PUBLIC_PREVIEW===true||window.SERAPH_GEO_R13_LOCAL_UI_ONLY===true||!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   if(!API||!$('desktopWorkbench')||!$('map'))return;
   const SOURCE={
     occurrences:{url:'./data/milo4_josephine_jackson_source.geojson',
@@ -368,6 +369,11 @@
     profileGraph(data.profile);
   }
   async function analyze(){
+    if(staticPreview){
+      lastAnalysis=null;setText('deskAnalysisStatus','Local DEM analysis is unavailable in the public preview. No coordinates were sent.');
+      $('deskAnalysisResults').replaceChildren();profileGraph(null);
+      $('deskExportTransect').disabled=true;$('deskExportReport').disabled=true;return false;
+    }
     $('deskAnalyze').disabled=true;
     lastAnalysis=null;
     setText('deskAnalysisStatus','Sampling the local DEM and checking mapped obstacles...');
@@ -511,11 +517,11 @@
   async function health(){
     // R13 map-first Studio static preview is intentionally source-backed but
     // does not pretend the qualified R20 desktop DEM/proximity API is running.
-    if(window.SERAPH_GEO_R13_LOCAL_UI_ONLY){
+    if(staticPreview){
       const elem=$('deskHealth');
       if(elem){elem.replaceChildren();
-        elem.append(text('strong','Studio local source map · R13 Classic Preview'));
-        elem.append(text('div','Local, SHA-pinned 30m USGS terrain overview, DOGAMI/BLM datasets and saved lenses active.'));
+        elem.append(text('strong','Static research preview · local GIS API unavailable'));
+        elem.append(text('div','SHA-pinned 30m USGS terrain overview, DOGAMI/BLM datasets and saved lenses are available where verified.'));
         elem.append(text('div','Advanced zoom-level DEM and routing engine not qualified on this standalone preview.'));
         elem.append(text('div','External map imagery stays OFF unless explicitly enabled.'));
       }

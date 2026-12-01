@@ -88,7 +88,7 @@
  }
  function changeMapOnly(on){
   mapOnly=!!on;document.body.classList.toggle('r13MapOnly',mapOnly);
-  if(button){button.textContent=mapOnly?'Restore windows':'Clear map';button.setAttribute('aria-pressed',String(mapOnly));}
+  if(button){button.textContent=mapOnly?'Restore panels':'Hide panels';button.setAttribute('aria-pressed',String(mapOnly));}
   try{localStorage.setItem(KEY,mapOnly?'on':'off');}catch{}
   // Desktop sidebar width changes require a fresh map canvas resize pass.
   window.dispatchEvent(new Event('resize'));

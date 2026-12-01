@@ -4,6 +4,7 @@
    Warmup required: docs/transfer_packets/SERAPH_MASTER_WARM_HANDOFF.md.
 */
 (()=>{
+ if(window.SERAPH_GEO_PUBLIC_PREVIEW===true||window.SERAPH_GEO_R13_LOCAL_UI_ONLY===true||!['localhost','127.0.0.1','[::1]'].includes(location.hostname))return;
  const MAX_TILES=175,MAX_PENDING=10;
  const tiles=new Map(),errors=new Set();
  let requests=0;

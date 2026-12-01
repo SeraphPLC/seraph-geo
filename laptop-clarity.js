@@ -45,8 +45,19 @@
    note.append(go);
   }
  }
-  function applyView(id,save=true){
+  function applyView(id,save=true,{preserveLayers=false}={}){
    if(!validViews.has(id))return false;
+   if(preserveLayers){
+    if(id!=='minerals')return false;
+    const claims=window.SeraphGeoR13Claims?.getState?.();
+    const legal=window.SeraphGeoLaptopClaimResearch?.getState?.();
+    if(claims?.desired!==true||legal?.visible?.claims!==true)return false;
+    view=id;document.body.dataset.geoLaptopView=id;
+    if(save)try{localStorage.setItem(storageKey,id);}catch{}
+    viewButtons();aerialWarning();lastLegendSignature='';updateLegend(true);
+    window.dispatchEvent(new CustomEvent('seraph-geo-laptop-view-change',{detail:{view:id,preserveLayers:true}}));
+    return true;
+   }
    const previous=view;
    view=id;document.body.dataset.geoLaptopView=id;
    // If clearing fails, do not mislabel a cluttered map as Clean.
@@ -242,7 +253,7 @@
   $('deskConsent')?.addEventListener('change',()=>{
     if(view==='satellite'){
       if(API.getOnlineTiles()){
-        select('baseSelect','aerial');select('r19TerrainMode','none');
+        select('baseSelect','aerial'); // Retain the separately selected terrain layer.
       }else{select('baseSelect','topo-saved');select('r19TerrainMode','hillshade');}
       aerialWarning();updateLegend(true);
     }
