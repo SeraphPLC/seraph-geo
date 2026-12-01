@@ -12,7 +12,7 @@
  const shaMilo='2f27e9d0ec3a938a85d64cda609e2b51f0d1a0a0a88150cbd660e0567aca96e1';
  const shaAtlas='804e8c00403193886458ec10e5430d1ac0e122fde8ac4205e5c0b2ed63fb5d84';
  const create=(tag,text,css)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(css)n.className=css;return n;};
- let selected=new Set(),rows=new Map(),records=[],atlas=[],ready=false,problem='',collapsed=false,countsCache=null;
+ let selected=new Set(),rows=new Map(),records=[],atlas=[],ready=false,problem='',collapsed=false,countsCache=null,ownFilterChange=false,waypointScope=null,writingWaypoints=false;
  try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))selected=new Set(a.filter(x=>ids.has(x)));}catch{}
  try{collapsed=localStorage.getItem(HIDE_KEY)==='1';}catch{}
  const root=create('aside',null,'sgMineralDock');root.id='sgMineralDock';
@@ -57,7 +57,7 @@
  mineralHead.append(create('h3','Show these minerals'));
  const search=create('input');search.type='search';search.id='sgMineralSearch';search.placeholder='Find a mineral…';
  search.setAttribute('aria-label','Find a mineral in this selector');
- contents.append(mineralHead,search);
+ contents.append(mineralHead,search,create('p','Exact mineral choices replace the legacy commodity-family filter; other map layers stay as chosen.','sgDockCaution'));
  const list=create('div',null,'sgDockList');list.id='sgDockList';list.setAttribute('aria-label','Reported minerals and rockhounding leads');
  let lastGroup=null;
  for(const item of options){
@@ -80,18 +80,18 @@
  all.type='button';all.id='sgDockShowAll';
  all.addEventListener('click',()=>{
   if(!ready){status();return;}
-  selected.clear();save();syncRows();
-  filter.setExactMaterials([],false);
-  window.SeraphGeoLaptopClarity?.setView('minerals',true);
-  setChecked('stopsToggle',false);status();
+  const previous=new Set(selected);
+  selected.clear();
+  if(window.SeraphGeoLaptopClarity?.setView?.('minerals',true,{preserveLayers:true})!==true){
+   selected=previous;syncRows();status();return;
+  }
+  save();syncRows();status();notifySelection();
  });
- const clear=create('button','Clear map','sgDockAction sgDockClear');
+ const clear=create('button','Clear minerals','sgDockAction sgDockClear');
  clear.type='button';clear.id='sgDockClear';
  clear.addEventListener('click',()=>{
-  selected.clear();save();syncRows();
-  filter.setExactMaterials([],false);
-  window.SeraphGeoFossils?.setEnabled?.(false);
-  window.SeraphGeoLaptopClarity?.setView('clean',true);status();
+  if(!ready){status();return;}
+  selected.clear();clearMineralLayer();save();syncRows();status();notifySelection();
  });
  actions.append(all,clear);contents.append(actions);
  const controls=create('div',null,'sgDockJump');
@@ -142,22 +142,45 @@
  fossilToggle.addEventListener('change',()=>{
   const fossils=window.SeraphGeoFossils,requested=fossilToggle.checked;
   if(!fossils?.getState?.().ready){syncFossils();return;}
-  if(requested&&view()==='clean'){
-   if(window.SeraphGeoLaptopClarity?.setView?.('minerals',true)!==true){syncFossils();return;}
-  }
   if(fossils.setEnabled(requested)!==true){syncFossils();return;}
   syncFossils();
  });
  fossilChoice.addEventListener('change',()=>{
   const id=fossilChoice.value;if(!id)return;
-  if(view()==='clean'&&window.SeraphGeoLaptopClarity?.setView?.('minerals',true)!==true){syncFossils();return;}
   if(window.SeraphGeoFossils?.focusById?.(id)!==true){syncFossils();return;}
   syncFossils();
  });
  window.addEventListener('seraph-geo-fossils-change',syncFossils);
  syncFossils();
+ function setExact(materials,activate){
+  ownFilterChange=true;
+  try{return filter.setExactMaterials(materials,activate);}
+  finally{ownFilterChange=false;}
+ }
+ function effectiveSelected(){
+  return ready&&$('miloToggle')?.checked?filter.getExactMaterials():[];
+ }
  function matchesAtlas(feature){
-  return !selected.size||[...selected].some(id=>filter.matchesExactAtlas(feature,id));
+  const active=effectiveSelected();
+  return !active.length||active.some(id=>filter.matchesExactAtlas(feature,id));
+ }
+ function notifySelection(){
+  window.dispatchEvent(new CustomEvent('seraph-geo-mineral-dock-change',{
+   detail:{activeView:view(),materials:[...selected],visible:effectiveSelected().length>0}
+  }));
+ }
+ function writeWaypoints(on){
+  writingWaypoints=true;
+  try{setChecked('stopsToggle',on);}finally{writingWaypoints=false;}
+ }
+ function releaseWaypoints(restore=true){
+  if(waypointScope!==null&&restore)writeWaypoints(waypointScope);
+  waypointScope=null;
+ }
+ function clearMineralLayer(){
+  setChecked('miloToggle',false);
+  releaseWaypoints();
+  setExact([],false);
  }
  function countAtlasSelected(){return ready&&selected.size?atlas.filter(matchesAtlas).length:0;}
  function renderCounts(){
@@ -176,27 +199,28 @@
   }
  }
  function syncRows(){
-  const visible=ready&&view()==='minerals';
+  const active=new Set(effectiveSelected());
   for(const [id,row] of rows){
-   row.input.checked=visible&&selected.has(id);
-   row.label.dataset.saved=selected.has(id)&&!visible?'true':'false';
+   row.input.checked=active.has(id);
+   row.label.dataset.saved=selected.has(id)&&!active.has(id)?'true':'false';
   }
  }
  function status(){
   const which=view();
   for(const [id,b] of modeButtons)b.setAttribute('aria-pressed',String(id===which));
   aerial.hidden=which!=='satellite'||!!window.SeraphGeoTest?.getOnlineTiles();
-  const names=[...selected].map(id=>options.find(o=>o.id===id)?.label||id);
+  const active=effectiveSelected();
+  const names=active.map(id=>options.find(o=>o.id===id)?.label||id);
    if(problem){state.textContent='Mineral source verification failed: '+problem+'. Material selection is disabled.';return;}
    if(!ready){state.textContent='Verifying public source records before enabling mineral selections…';return;}
-  if(which!=='minerals')
-   state.textContent=which==='clean'?'Clean view: research overlays off; topo, roads and claims screening remain unless roads were turned off.':'Showing '+which+' map view; choose a mineral to switch to its records.';
-  else if(!selected.size)
-   state.textContent='The source contains 3,131 historical DOGAMI records. Markers are shown only at zoom 9+ where within view.';
+  if(!$('miloToggle')?.checked)
+   state.textContent='No historical mineral markers selected. Your other map layers stay as chosen. Select a mineral or All historical.';
+  else if(!active.length)
+   state.textContent=filter.getActiveFamilies().length?'Showing selected historical commodity families. Other map layers are unchanged.':'The source contains 3,131 historical DOGAMI records. Markers appear at supported zoom and within view.';
   else if(!ready)
    state.textContent=names.join(' + ')+': filtering source records; waypoint counts loading.';
   else {
-   const n=records.filter(f=>[...selected].some(id=>filter.matchesExactFeature(f,id))).length;
+   const n=records.filter(f=>active.some(id=>filter.matchesExactFeature(f,id))).length;
    const a=countAtlasSelected();
    state.textContent=names.length>4
     ?names.length+' selected mineral types: '+n.toLocaleString()+' official records'+(a?' + '+a+' research leads':'')+'.'
@@ -207,40 +231,43 @@
  }
  function syncResearchWaypoints(){
   if(!ready)return;
-  const show=view()==='minerals'&&selected.size>0&&countAtlasSelected()>0;
-  setChecked('stopsToggle',show);
+  if(!effectiveSelected().length){releaseWaypoints();return;}
+  if(waypointScope===null)waypointScope=!!$('stopsToggle')?.checked;
+  writeWaypoints(waypointScope||countAtlasSelected()>0);
  }
  function applyCurrent(){
   if(!ready){
-   filter.setExactMaterials([...selected],false);
+   setExact([...selected],false);
    setChecked('miloToggle',false);setChecked('stopsToggle',false);
    status();return;
   }
   if(view()==='minerals'){
-   filter.setExactMaterials([...selected],true);
+   setExact([...selected],true);
    setChecked('miloToggle',true);
    syncResearchWaypoints();
   }else{
-   filter.setExactMaterials([...selected],false);
+   releaseWaypoints(false);
+   setExact([...selected],false);
   }
   syncRows();status();
  }
  function setMaterials(materials,on){
   if(!ready||!Array.isArray(materials)||materials.some(id=>!ids.has(id))){syncRows();status();return false;}
-  const previous=new Set(selected),next=new Set(selected);
+  const previous=new Set(selected),active=effectiveSelected(),next=new Set(active);
   for(const id of materials){if(on)next.add(id);else next.delete(id);}
+  if(next.size===active.length&&active.every(id=>next.has(id))){syncRows();status();return true;}
   selected=next;
-  const goal=selected.size?'minerals':'clean';
-  const applied=window.SeraphGeoLaptopClarity?.setView?.(goal,true);
-  if(applied!==true||view()!==goal){
-   selected=previous;syncRows();status();
-   state.textContent='Selection not applied. The required claim-screen source has not completed verification.';
-   return false;
+  if(next.size){
+   const applied=window.SeraphGeoLaptopClarity?.setView?.('minerals',true,{preserveLayers:true});
+   if(applied!==true){
+    selected=previous;syncRows();status();
+    state.textContent='Selection not applied. Required claim screening is unavailable.';
+    return false;
+   }
+  }else{
+   clearMineralLayer();
   }
-  save();syncRows();status();
-  window.dispatchEvent(new CustomEvent('seraph-geo-mineral-dock-change',{
-   detail:{activeView:view(),materials:[...selected],visible:view()==='minerals'}
-  }));
+  save();syncRows();status();notifySelection();
   return true;
  }
  function choose(id,on){return setMaterials([id],on);}
@@ -268,7 +295,12 @@
   if(!detail.classList.contains('hidden')&&!collapsed){collapsed=true;foldState();}
  }).observe(detail,{attributes:true,attributeFilter:['class']});
  window.addEventListener('seraph-geo-laptop-view-change',applyCurrent);
- window.addEventListener('seraph-geo-mineral-filter-change',()=>{if(view()==='minerals')status();});
+ window.addEventListener('seraph-geo-mineral-filter-change',()=>{
+  if(!ownFilterChange&&ready){selected=new Set(filter.getExactMaterials());save();if(!effectiveSelected().length)releaseWaypoints();}
+  syncRows();status();
+ });
+ $('miloToggle')?.addEventListener('change',()=>{if(ready&&!$('miloToggle').checked)releaseWaypoints();syncRows();status();notifySelection();});
+ $('stopsToggle')?.addEventListener('change',()=>{if(!writingWaypoints&&waypointScope!==null)waypointScope=!!$('stopsToggle').checked;});
  async function verifiedJSON(path,expected,count){
   const resp=await fetch(path,{cache:'no-store'});if(!resp.ok)throw Error(path+' HTTP '+resp.status);
   const bytes=await resp.arrayBuffer();
@@ -298,8 +330,8 @@
  }
  window.SeraphGeoMineralDock={
   matchesAtlas,choose,setMaterials,showAll:()=>all.click(),clear:()=>clear.click(),
-  hasSelected:()=>selected.size>0,
-  getState:()=>({selected:[...selected],visibleSelected:ready&&view()==='minerals'?[...selected]:[],view:view(),ready,
+  hasSelected:()=>effectiveSelected().length>0,
+  getState:()=>({selected:[...selected],visibleSelected:effectiveSelected(),view:view(),ready,
    counts:ready?Object.fromEntries(options.map(x=>[x.id,{
     official:countsCache[x.id].official,research:countsCache[x.id].leads}])):null,
    visibleResearch:countAtlasSelected(),fossils:window.SeraphGeoFossils?.getState?.()||null,collapsed,problem})

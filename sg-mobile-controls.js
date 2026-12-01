@@ -68,7 +68,7 @@
  add('Map & minerals · fossil records',openMaterials);
  add('Research lenses','#r13MapLensesButton');
  add('Quick lenses','#sg142MapQuickButton, .sg142MapQuickButton');
- add('Clear map / restore windows','#r13MapOnlyButton');
+ add('Hide / restore map panels','#r13MapOnlyButton');
  add('Jump to research X','#r14AnchorJump');
  add('Plan access','#deskQuickPlan');
  add('Build information','#sg-build-pill');

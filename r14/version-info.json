@@ -14,7 +14,7 @@
   "physical_iphone_validation": false,
   "description": "USGS Topo on every startup, all historic overlay and missing-tile checkerboard visual grids removed, and iOS Safari Map & minerals opens with Close focused instead of automatically opening keyboard and shifting modal offscreen.",
   "input_source_zip_sha256": "e80451b6f2a2e61906db17d6e43025f465a1ee8462109f83d66509ec6720b348",
-  "external_tiles_default_enabled": true,
+  "external_tiles_default_enabled": false,
   "claims_always_on": true,
   "source_stress_pr_head": "54c24253e8169b0d3d07d4996350c9b84bcada4a",
   "hosting_security": "Static site, no Mac Studio server/backend/SSH ingress or private Mesh credentials",

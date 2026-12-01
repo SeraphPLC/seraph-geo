@@ -217,6 +217,10 @@
  async function queryExactLidar(){
   const checkbox=$('deskLidarPointConsent'),button=$('deskLidarPointQuery'),
         result=$('deskLidarPointResult');
+  if(window.SERAPH_GEO_PUBLIC_PREVIEW===true||window.SERAPH_GEO_R13_LOCAL_UI_ONLY===true||!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+   if(result)result.textContent='Exact-point local DOGAMI comparison is unavailable in the public preview. No coordinates were sent.';
+   if(checkbox)checkbox.checked=false;if(button)button.disabled=true;return false;
+  }
   if(!checkbox?.checked){if(result)result.textContent='Explicit exact coordinate consent not enabled.';return false;}
   const point=window.SeraphGeoTest?.getState();
   if(!point||!Number.isFinite(point.lat)||!Number.isFinite(point.lon)){

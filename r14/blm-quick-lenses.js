@@ -33,7 +33,7 @@
  }
  function source(){
   const s=S()?.getState?.(),r=R()?.getState?.(),m=M(),dock=window.SeraphGeoMineralDock?.getState?.();
-  const onMap=dock?.ready===true&&dock.view==='minerals'&&$('miloToggle')?.checked===true;
+  const onMap=$('miloToggle')?.checked===true;
   const exact=dock?.ready===true?dock.visibleSelected||[]:m?.getExactMaterials?.()||[];
   const families=m?.getActiveFamilies?.()||[];
   const gems=gemIds(),mappedGems=exact.filter(id=>gems.includes(id));
@@ -42,8 +42,8 @@
     window.SeraphGeoR143LandStatus.getState().selected.BLM:!!s?.visible?.blm,
    claims:!!r?.desired,claimsReady:!!r?.ready,
    road:C()?.isOn?.('r19RoadToggle')===true&&C()?.isOn?.('r19TrailToggle')===true,
-   gold:dock?.ready===true?onMap&&exact.includes('gold'):families.includes('gold')&&$('miloToggle')?.checked===true,
-   gem:dock?.ready===true?(onMap&&mappedGems.length>0)||crystals:families.includes('gem')||crystals,
+   gold:onMap&&(exact.includes('gold')||families.includes('gold')),
+   gem:(onMap&&(mappedGems.length>0||families.includes('gem')))||crystals,
    gemPartial:dock?.ready===true&&onMap&&mappedGems.length>0&&mappedGems.length<gems.length,
    dockReady:!!dock?.ready};
  }
@@ -129,7 +129,9 @@
     const dock=window.SeraphGeoMineralDock;
     if(dock){
      if(!dock.getState?.().ready){status('Mineral sources still verifying. No change applied.');return false;}
-     ok=dock.setMaterials(key==='gold'?['gold']:gemIds(),!!flag)===true;
+     const family=key==='gold'?'gold':'gem';
+     if(!flag&&M()?.hasFamily?.(family))ok=M()?.toggleFamily?.(family,false)===true;
+     else ok=dock.setMaterials(key==='gold'?['gold']:gemIds(),!!flag)===true;
     }else{
      ok=M()?.toggleFamily?.(key==='gold'?'gold':'gem',!!flag)===true;
     }
