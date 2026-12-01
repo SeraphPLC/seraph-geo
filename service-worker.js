@@ -1,7 +1,7 @@
 /* Seraph Geo v2: app-shell precache and on-demand-only bounded map-tile cache. */
 'use strict';
 const CACHE_PREFIX='seraph-geo-';
-const SHELL='seraph-geo-shell-r1431-r9-r10-source-integrity-v23-layer-logic';
+const SHELL='seraph-geo-shell-r1431-r9-r10-source-integrity-v24-layer-logic';
 const TILES='seraph-geo-tiles-r1';
 const REGION='seraph-geo-region-r5-v1';
 const EXPLORER='seraph-geo-explorer-r5-v1';
@@ -61,6 +61,9 @@ self.addEventListener('install',event=>{
    for(let i=0;i<INSTALL_FILES.length;i+=4){
      await cache.addAll(INSTALL_FILES.slice(i,i+4));
    }
+   // A 200 response is not evidence of intact source bytes. Reject corrupted
+   // critical offline datasets BEFORE activating and retiring the old shell.
+   await verifyInstallSources(cache);
    await self.skipWaiting();
  })());
 });
@@ -114,6 +117,23 @@ async function r10Sources(){
     return index;
   })().catch(error=>{r10SourceIndexPromise=null;throw error;});
   return r10SourceIndexPromise;
+}
+async function verifyInstallSources(cache){
+  // r10Sources verifies the exact registry bytes and schema. Every registered
+  // source included in the bounded shell must also match its pinned bytes.
+  const index=await r10Sources();
+  const fossilURL=new URL('./data/r143/fossils_jackson_josephine_pbdb_20261119.geojson',self.location.href).href;
+  const fossil={bytes:25833,sha256:'dfb845a5fbcff9c3556e229c0b56ed10013c36492e271a3504ff7a016ef20a7f'};
+  for(const rel of INSTALL_FILES){
+    const url=new URL(rel,self.location.href).href;
+    const expected=index.get(url)||(url===fossilURL?fossil:null);
+    if(!expected)continue;
+    const response=await cache.match(url);
+    if(!response)throw Error('Required offline source missing: '+rel);
+    const bytes=await response.arrayBuffer();
+    if(bytes.byteLength!==expected.bytes||!await sha256Matches(bytes,expected.sha256))
+      throw Error('Precache offline source integrity mismatch: '+rel);
+  }
 }
 async function r10SourceFetch(request,item){
   try{
